@@ -1848,6 +1848,44 @@ var DG_THUMBS={}, DG_THUMB_BASE="./thumbs/";
     if(e.key === "Escape" && sheet.classList.contains("open")) closeSheet();
   });
 
+  /* ── 주소 파라미터 (?id=카탈로그id · ?q=검색어) ── */
+  function urlParams(){
+    var out = {};
+    var s = "";
+    try{ s = String((window.location && window.location.search) || ""); }catch(e){ s = ""; }
+    if(s.charAt(0) === "?") s = s.slice(1);
+    if(!s) return out;
+    s.split("&").forEach(function(kv){
+      if(!kv) return;
+      var i = kv.indexOf("=");
+      var k = i < 0 ? kv : kv.slice(0, i);
+      var v = i < 0 ? "" : kv.slice(i + 1);
+      try{ k = decodeURIComponent(k.replace(/\+/g, " ")); v = decodeURIComponent(v.replace(/\+/g, " ")); }catch(e){}
+      if(k) out[k] = v;
+    });
+    return out;
+  }
+  function findById(id){
+    if(!id) return null;
+    if(BYID[id]) return BYID[id];
+    var low = String(id).toLowerCase();
+    for(var k in BYID){ if(String(k).toLowerCase() === low) return BYID[k]; }
+    return null;
+  }
+  function applyUrlParams(){
+    var params = urlParams();
+    if(params.q){
+      state.q = params.q;
+      var qEl = $("q");
+      if(qEl) qEl.value = params.q;
+      drawGrid();
+    }
+    if(params.id){
+      var hit = findById(String(params.id).trim());
+      if(hit) openSheet(hit.id);
+    }
+  }
+
   /* ── 시작 ───────────────────────────────── */
   function boot(){
     try{
@@ -1855,6 +1893,7 @@ var DG_THUMBS={}, DG_THUMB_BASE="./thumbs/";
       var payload = JSON.parse(node.textContent);
       if(!payload || !payload.items || !payload.items.length) throw new Error("empty");
       setData(payload);
+      applyUrlParams();
     }catch(e){
       if(window.console) console.warn(e);
       emptyState("도감 자료를 읽지 못했어요. 파일이 온전한지 확인해 주세요.");
