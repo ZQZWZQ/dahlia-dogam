@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E8F5E9">
+<meta name="robots" content="noindex">
+<title>2027 텃밭 작물 목록</title>
+<style>
+  :root{
+    --paper:#E8F5E9; --paper-2:#D2EAD6; --card:#FFFFFF;
+    --ink:#16301E; --ink-2:#33553F; --ink-3:#64846E;
+    --line:#C3E0CA; --line-2:#9FC9AB;
+    --accent:#1F6E3C; --accent-2:#17562F; --accent-soft:#D8F0DD; --on-accent:#FFFFFF;
+    --soil:#8B5E3C; --soil-2:#6E4729; --soil-soft:#F6EBDC; --soil-line:#E3CBAA;
+    --sun:#D99A1E;
+    --serif:'Hahmlet', Georgia, 'Times New Roman', serif;
+    --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', system-ui, sans-serif;
+    --num:'Barlow Condensed', 'Pretendard', sans-serif;
+    --grain:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#0F1D14; --paper-2:#16291D; --card:#16291D;
+      --ink:#E9F5EC; --ink-2:#B9D4C1; --ink-3:#84A390;
+      --line:#22402D; --line-2:#34593F;
+      --accent:#62B47E; --accent-2:#8FD2A6; --accent-soft:#1B3A26; --on-accent:#08140C;
+      --soil:#C89A6E; --soil-2:#DBB48C; --soil-soft:#2C2218; --soil-line:#4E3C28;
+      --sun:#E8B44C;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{background:var(--paper)}
+  body{
+    background:var(--paper) var(--grain); background-repeat:repeat; background-size:160px 160px;
+    color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.55;
+    -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:100%; min-height:100vh;
+  }
+  @media (prefers-color-scheme: dark){ body{background-blend-mode:overlay} }
+  h1,h2,h3{font-family:var(--serif); font-weight:600; margin:0; letter-spacing:-.01em}
+  button{font-family:inherit; color:inherit}
+  a{color:inherit}
+  .page{max-width:820px; margin:0 auto; padding:0 16px calc(34px + env(safe-area-inset-bottom))}
+
+  /* ── 상단 ─────────────────────────────── */
+  .topbar{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:16px 2px 0}
+  .back{
+    display:inline-flex; align-items:center; gap:6px; text-decoration:none;
+    font-size:12.5px; font-weight:600; letter-spacing:.01em;
+    color:var(--accent-2); background:var(--card); border:1px solid var(--line-2);
+    border-radius:999px; padding:7px 13px 7px 10px;
+    box-shadow:0 6px 14px -12px rgba(44,94,35,.55);
+  }
+  .back svg{width:14px; height:14px}
+  .back:active{transform:translateY(1px)}
+  .stamp{font-family:var(--num); font-size:11px; letter-spacing:.18em; color:var(--ink-3); text-transform:uppercase}
+
+  .mast{padding:18px 2px 0}
+  .kicker{
+    display:flex; align-items:center; gap:7px; font-family:var(--num); font-size:11.5px;
+    letter-spacing:.22em; text-transform:uppercase; color:var(--accent-2); font-weight:600;
+  }
+  .kicker svg{width:15px; height:15px; color:var(--accent); flex:0 0 auto}
+  .mast h1{font-size:28px; line-height:1.2; margin:8px 0 0; letter-spacing:-.025em; word-break:keep-all}
+  .lede{margin:7px 0 0; font-size:13.5px; color:var(--ink-2); word-break:keep-all}
+  .rule{margin-top:13px; border-top:1.5px solid var(--ink); border-bottom:.6px solid var(--ink); height:3px; opacity:.75}
+
+  /* ── 밭 요약 배너 ─────────────────────── */
+  .fieldcard{
+    position:relative; display:flex; align-items:center; gap:14px; margin-top:16px;
+    padding:14px 15px; border-radius:14px; overflow:hidden;
+    background:
+      radial-gradient(circle at 92% 8%, rgba(255,255,255,.55), transparent 42%),
+      linear-gradient(135deg, #CFEBD5 0%, #A9DAB7 100%);
+    border:1px solid var(--line-2);
+    box-shadow:0 1px 0 rgba(30,46,27,.04), 0 16px 28px -26px rgba(30,60,25,.65);
+  }
+  @media (prefers-color-scheme: dark){
+    .fieldcard{background:radial-gradient(circle at 92% 8%, rgba(98,180,126,.18), transparent 46%), linear-gradient(135deg, #1A3222 0%, #1F3D2A 100%)}
+  }
+  .field-art{
+    position:relative; flex:0 0 auto; width:72px; height:72px; border-radius:12px;
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.0) 0 9px, rgba(255,255,255,.55) 9px 10px),
+      linear-gradient(140deg, #5C9A47 0%, #3E7D32 100%);
+    box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45), 0 8px 14px -10px rgba(30,60,25,.8);
+    overflow:hidden;
+  }
+  .field-art i{position:absolute; top:0; bottom:0; width:2px; background:rgba(255,255,255,.7)}
+  .field-art i:nth-child(1){left:33.3%}
+  .field-art i:nth-child(2){left:66.6%}
+  .field-art svg{position:absolute; right:5px; bottom:4px; width:22px; height:22px; color:#F3FBEC; opacity:.9}
+  .field-info{min-width:0; flex:1}
+  .field-k{font-family:var(--num); font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:#17562F; font-weight:600}
+  @media (prefers-color-scheme: dark){ .field-k{color:var(--accent-2)} }
+  .field-title{font-family:var(--serif); font-size:19px; line-height:1.25; margin-top:3px; word-break:keep-all}
+  .field-title small{font-size:13px; color:var(--ink-2); font-weight:400; margin-left:2px}
+  .field-tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+  .ftag{
+    display:inline-flex; align-items:center; gap:5px; font-size:11.5px; line-height:1.2;
+    padding:5px 9px; border-radius:999px; background:rgba(255,255,255,.72); color:var(--ink-2);
+    border:1px solid rgba(60,110,45,.18); white-space:nowrap;
+  }
+  @media (prefers-color-scheme: dark){ .ftag{background:rgba(18,30,16,.6); border-color:var(--line-2)} }
+  .ftag svg{width:12px; height:12px; color:var(--accent)}
+  .ftag b{color:var(--accent-2); font-weight:700}
+
+  /* ── 검색·필터 ─────────────────────────── */
+  .tools{margin-top:16px; background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:12px; box-shadow:0 1px 0 rgba(30,46,27,.04), 0 14px 26px -24px rgba(30,46,27,.5)}
+  .field{position:relative}
+  .field svg{position:absolute; left:12px; top:50%; transform:translateY(-50%); width:15px; height:15px; color:var(--ink-3); pointer-events:none}
+  .field input{
+    width:100%; border:1px solid var(--line-2); background:var(--paper); border-radius:999px;
+    padding:10px 14px 10px 35px; font:inherit; font-size:13.5px; color:var(--ink); outline:none;
+    -webkit-appearance:none; appearance:none;
+  }
+  .field input::placeholder{color:var(--ink-3)}
+  .field input:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+  .chips{display:flex; gap:6px; flex-wrap:wrap; padding:10px 1px 2px; margin:0 -1px}
+  .chip{
+    flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; cursor:pointer;
+    border:1px solid var(--line-2); background:transparent; color:var(--ink-2); border-radius:999px;
+    padding:6px 11px; font-size:12.5px; line-height:1.2; letter-spacing:.01em;
+  }
+  .chip .n{font-family:var(--num); font-size:11px; design:num; opacity:.75; margin-left:1px}
+  .chip[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:var(--on-accent)}
+  .chip[aria-pressed="true"] .n{opacity:.9}
+  .countline{margin:9px 2px 0; font-size:11.5px; color:var(--ink-3); letter-spacing:.02em}
+  .countline b{color:var(--ink-2); font-weight:600}
+
+  /* ── 카드 그리드 ───────────────────────── */
+  .grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:12px}
+  @media (min-width:520px){ .grid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px} }
+  @media (min-width:760px){ .grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  .card{
+    display:flex; flex-direction:column; padding:0; text-align:left; font:inherit; color:inherit; cursor:pointer;
+    background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; min-width:0;
+    box-shadow:0 1px 0 rgba(30,46,27,.04), 0 12px 22px -20px rgba(30,46,27,.48);
+    transition:transform .14s ease, border-color .14s ease;
+  }
+  .card:active{transform:scale(.985); border-color:var(--accent)}
+  .card .tile{
+    position:relative; display:flex; align-items:flex-end; justify-content:flex-start;
+    width:100%; height:82px; padding:9px;
+    background:
+      radial-gradient(circle at 82% 16%, rgba(255,255,255,.7), transparent 46%),
+      repeating-linear-gradient(0deg, transparent 0 9px, rgba(255,255,255,.35) 9px 10px),
+      linear-gradient(140deg, #D6EEDC 0%, #B4DFC0 100%);
+    overflow:hidden;
+  }
+  @media (prefers-color-scheme: dark){
+    .card .tile{background:radial-gradient(circle at 82% 16%, rgba(98,180,126,.2), transparent 46%), repeating-linear-gradient(0deg, transparent 0 9px, rgba(255,255,255,.06) 9px 10px), linear-gradient(140deg, #1B3425 0%, #22432F 100%)}
+  }
+  .card .tile svg.art{position:absolute; right:8px; top:50%; transform:translateY(-50%); width:44px; height:44px; color:var(--accent); opacity:.75}
+  .card .cat{
+    position:relative; z-index:1; display:inline-flex; align-items:center; gap:4px;
+    font-size:10.5px; font-weight:600; letter-spacing:.02em; line-height:1;
+    color:var(--accent-2); background:rgba(255,255,255,.82); border:1px solid var(--line-2);
+    border-radius:999px; padding:4px 8px; white-space:nowrap;
+  }
+  @media (prefers-color-scheme: dark){ .card .cat{background:rgba(16,25,15,.72)} }
+  .card .price-tag{
+    position:absolute; right:8px; bottom:8px; z-index:1;
+    font-family:var(--num); font-size:12.5px; font-weight:600; letter-spacing:.03em;
+    color:var(--on-accent); background:var(--accent); border-radius:999px; padding:4px 9px; line-height:1;
+    box-shadow:0 6px 10px -8px rgba(30,60,25,.8);
+  }
+  @media (prefers-color-scheme: dark){ .card .price-tag{color:#0E1A0C} }
+  .card .plate{display:block; padding:9px 10px 11px; border-top:1px solid var(--line)}
+  .card .nm{
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+    font-family:var(--serif); font-size:16px; line-height:1.25; word-break:keep-all;
+  }
+  .card .line{
+    display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden;
+    margin-top:5px; font-size:10.5px; color:var(--ink-3); line-height:1.4;
+  }
+  .card .line b{color:var(--accent-2); font-weight:600; margin-right:3px}
+  .badges{display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; min-height:18px}
+  .badge{
+    display:inline-flex; align-items:center; gap:4px; font-size:10px; line-height:1; letter-spacing:.02em;
+    border-radius:999px; padding:4px 7px; border:1px solid var(--line-2); color:var(--ink-2); background:var(--paper);
+    white-space:nowrap;
+  }
+  .badge.qty{background:var(--accent-soft); border-color:transparent; color:var(--accent-2); font-weight:600}
+  .empty{margin-top:26px; padding:34px 12px; text-align:center; color:var(--ink-3); font-size:13px; line-height:1.7; display:none}
+  .empty.on{display:block}
+  .empty svg{width:34px; height:34px; color:var(--line-2); display:block; margin:0 auto 8px}
+
+  .foot{margin-top:30px; padding-top:13px; border-top:1px solid var(--line); font-size:11px; color:var(--ink-3); line-height:1.7}
+  .foot b{color:var(--ink-2); font-weight:600}
+  .foot a{color:var(--accent-2); text-decoration:none; font-weight:600}
+
+  /* ── 상세 시트 ─────────────────────────── */
+  .sheet{position:fixed; inset:0; z-index:60; display:none}
+  .sheet.open{display:flex; align-items:flex-end; justify-content:center}
+  @media (min-width:700px){ .sheet.open{align-items:center; padding:24px} }
+  .sheet .veil{position:absolute; inset:0; background:rgba(18,30,15,.5); backdrop-filter:blur(3px)}
+  .sheet-panel{
+    position:relative; width:100%; max-width:540px; max-height:92vh; overflow:auto; -webkit-overflow-scrolling:touch;
+    background:var(--paper); border:1px solid var(--line); border-radius:18px 18px 0 0;
+    padding:6px 16px calc(22px + env(safe-area-inset-bottom));
+    animation:rise .24s cubic-bezier(.2,.8,.2,1);
+  }
+  @media (min-width:700px){ .sheet-panel{border-radius:14px; max-height:88vh; padding-bottom:20px} }
+  @keyframes rise{from{transform:translateY(24px); opacity:.5} to{transform:none; opacity:1}}
+  .grab{width:36px; height:3px; border-radius:3px; background:var(--line-2); margin:4px auto 11px}
+  .xbtn{
+    position:absolute; right:10px; top:10px; width:32px; height:32px; border-radius:50%;
+    border:1px solid var(--line-2); background:var(--card); color:var(--ink-2); cursor:pointer;
+    display:grid; place-items:center; z-index:3;
+  }
+  .xbtn svg{width:13px; height:13px}
+  .hero{
+    position:relative; display:flex; align-items:flex-end; height:110px; border-radius:12px; overflow:hidden;
+    padding:10px; border:1px solid var(--line-2);
+    background:
+      radial-gradient(circle at 84% 12%, rgba(255,255,255,.75), transparent 44%),
+      repeating-linear-gradient(0deg, transparent 0 11px, rgba(255,255,255,.38) 11px 12px),
+      linear-gradient(140deg, #D6EEDC 0%, #AEDCBA 100%);
+  }
+  @media (prefers-color-scheme: dark){
+    .hero{background:radial-gradient(circle at 84% 12%, rgba(98,180,126,.22), transparent 44%), repeating-linear-gradient(0deg, transparent 0 11px, rgba(255,255,255,.06) 11px 12px), linear-gradient(140deg, #1B3425 0%, #234731 100%)}
+  }
+  .hero svg.art{position:absolute; right:12px; bottom:6px; width:74px; height:74px; color:var(--accent); opacity:.6}
+  .hero .hero-tag{
+    position:relative; z-index:1; font-size:10.5px; font-weight:600; letter-spacing:.04em;
+    background:rgba(255,255,255,.86); color:var(--accent-2); border:1px solid var(--line-2);
+    border-radius:999px; padding:4px 9px; backdrop-filter:blur(2px);
+  }
+  @media (prefers-color-scheme: dark){ .hero .hero-tag{background:rgba(16,25,15,.75)} }
+  .card-top{display:flex; align-items:center; gap:7px; margin:16px 0 0; font-family:var(--num);
+    font-size:11px; letter-spacing:.16em; color:var(--ink-3)}
+  .card-top .rule2{flex:1; height:1px; background:var(--line)}
+  .sheet-panel h2{font-size:25px; line-height:1.18; margin-top:6px; padding-right:30px; word-break:keep-all}
+  .pills{display:flex; flex-wrap:wrap; gap:5px; margin-top:9px}
+  .pill{font-size:10.5px; letter-spacing:.03em; color:var(--ink-2); border:1px solid var(--line-2);
+    border-radius:999px; padding:3px 8px; font-family:var(--serif)}
+  .pill.hot{background:var(--accent-soft); border-color:transparent; color:var(--accent-2); font-family:var(--num); font-weight:600; letter-spacing:.05em}
+  .pill.price{background:var(--accent); border-color:var(--accent); color:var(--on-accent); font-family:var(--num); font-weight:600}
+  @media (prefers-color-scheme: dark){ .pill.price{color:#0E1A0C} }
+  .specs{margin-top:15px; border-top:1px solid var(--line)}
+  .spec{display:flex; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); align-items:baseline}
+  .spec .k{flex:0 0 74px; font-size:10.5px; letter-spacing:.07em; color:var(--ink-3)}
+  .spec .v{flex:1; font-size:13px; display:flex; align-items:center; gap:5px; flex-wrap:wrap; word-break:keep-all}
+  .spec .v.dim{color:var(--ink-3)}
+
+  .secs{margin-top:14px}
+  .sec{border:1px solid var(--line); background:var(--card); border-radius:12px; padding:11px 12px 12px; margin-top:8px}
+  .sec .cap{display:flex; align-items:center; gap:6px; font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--accent-2); margin-bottom:5px}
+  .sec .cap .dot{width:7px; height:7px; border-radius:50%; background:var(--accent); flex:0 0 auto}
+  .sec .txt{white-space:pre-wrap; font-size:13px; line-height:1.72; color:var(--ink-2); word-break:keep-all}
+  .sec.warn{border-color:var(--soil-line); background:var(--soil-soft)}
+  .sec.warn .cap{color:var(--soil-2)}
+  .sec.warn .cap .dot{background:var(--soil)}
+  .sec.warn .txt{color:var(--ink-2)}
+  .sec.note{border-style:dashed}
+  .sec.note .cap{color:var(--ink-2)}
+  .sec.note .cap .dot{background:var(--sun)}
+  .sec.emptysec .txt{color:var(--ink-3)}
+  .hintline{margin-top:12px; font-size:11px; color:var(--ink-3); line-height:1.65}
+  body.sheet-on{overflow:hidden}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important; transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sprout" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 21v-9"/>
+      <path d="M12 12c0-3.6 2.6-6.2 6.5-6.2 0 3.8-2.6 6.2-6.5 6.2z"/>
+      <path d="M12 14.5c0-2.8-2.1-4.9-5.2-4.9 0 3 2.1 4.9 5.2 4.9z"/>
+    </g>
+  </symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 19c0-8 5-13 14-14 0 9-4.8 14-14 14z"/>
+      <path d="M5 19c3-4.5 6.5-8 11-11"/>
+    </g>
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></g>
+  </symbol>
+  <symbol id="i-left" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M14.5 5l-7 7 7 7"/>
+  </symbol>
+  <symbol id="i-x" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+  </symbol>
+  <symbol id="i-people" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/>
+      <circle cx="16.5" cy="9" r="2.4"/><path d="M15 14.6c2.6-.2 4.6 1.2 5.3 4"/>
+    </g>
+  </symbol>
+</svg>
+
+<div class="page">
+  <div class="topbar">
+    <a class="back" id="back-link" href="../"><svg><use href="#i-left"/></svg>다알리아 도감</a>
+    <span class="stamp">2027 Garden</span>
+  </div>
+
+  <header class="mast">
+    <div class="kicker"><svg><use href="#i-sprout"/></svg>2027 텃밭 작물</div>
+    <h1>2027 텃밭 작물 목록</h1>
+    <p class="lede">내년 텃밭에 심을 작물의 파종·수확·관리 정보를 한눈에 모아 둔 목록이에요. 카드를 누르면 자세한 내용을 볼 수 있어요.</p>
+    <div class="rule"></div>
+  </header>
+
+  <section class="fieldcard" aria-label="밭 정보">
+    <div class="field-art" aria-hidden="true"><i></i><i></i><svg><use href="#i-sprout"/></svg></div>
+    <div class="field-info">
+      <div class="field-k">Our Field · 2027</div>
+      <div class="field-title">270평 <small>(약 892㎡)</small> 직사각형 밭</div>
+      <div class="field-tags">
+        <span class="ftag"><svg><use href="#i-people"/></svg>3인 공동 텃밭</span>
+        <span class="ftag"><svg><use href="#i-leaf"/></svg>작물 <b id="banner-count">0</b>종</span>
+        <span class="ftag" id="built-at-tag"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="tools" aria-label="검색과 필터">
+    <div class="field">
+      <svg><use href="#i-search"/></svg>
+      <input id="q" type="search" placeholder="작물명·구입처·파종시기 검색" autocomplete="off" enterkeyhint="search" aria-label="작물명·구입처·파종시기 검색">
+    </div>
+    <div class="chips" id="cat-chips" role="group" aria-label="분류 필터"></div>
+    <div class="countline" id="result-count"></div>
+  </section>
+
+  <main>
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <div class="empty" id="empty">
+      <svg><use href="#i-sprout"/></svg>
+      조건에 맞는 작물이 없어요.<br>검색어나 분류를 바꿔 보세요.
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div><b>2027 텃밭 작물 목록</b> · 다알리아 도감은 <a href="../">여기</a>에서 볼 수 있어요.</div>
+    <div>작물 정보는 노션 ‘2027 텃밭 작물 목록’에서 관리돼요. 구입처·가격은 3인 공동 텃밭 메모용으로 함께 표시해요.</div>
+  </footer>
+</div>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="veil" data-close="1"></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="grab"></div>
+    <button class="xbtn" id="sheet-x" type="button" aria-label="닫기"><svg><use href="#i-x"/></svg></button>
+    <div id="sheet-body"></div>
+  </div>
+</div>
+
+<script type="application/json" id="garden-data">{"v":1,"builtAt":"2026-12-19","count":1,"items":[{"id":"43a2da79-7796-81e5-8ff3-d99eb8554612","name":"히카마","cat":"채소","vendor":"곤이와정이님·숫돌바위농장님 나눔","price":700,"priceText":"700원","qty":"약 30알","sow":"· 노지 직파: 5월 상순~6월 상순, 서리가 완전히 끝나고 지온 18~20℃ 이상일 때(남부는 4월 말~5월 초, 중부는 5월 중순 이후 안전)\n· 육묘: 4월 초~중순 트레이 파종(발아 20~25℃, 25~30일 육묘) → 본잎 2~3장 때 정식. 하우스는 4월 하순~5월 초 파종\n· 팁: 미지근한 물(20~25℃)에 8~12시간 불렸다가 1~2cm 깊이로 심으면 발아가 빠르고 고름. 직파가 구근 모양이 좋고(모종은 구근이 갈라지기 쉬움), 검정 비닐 멀칭이 보온·잡초 억제에 좋음","spacing":"· 이랑(두둑) 90~120cm, 포기 30~40cm. 높은 두둑(30cm 이상) 필수\n· 지주 1줄: 조간 100cm·주간 30cm / 무지주 2줄: 조간 60cm·주간 30cm / 밀식: 20~25cm. 국내 시험에서 50×30cm가 100×30cm보다 수확량 30% 많음\n· 30알 기준: 평당 15~17립 → 약 2평(약 6.6㎡). 이랑 90~100cm·포기 30cm 1줄이면 약 6~7m, 2줄 밀식이면 약 3m 길이","harvest":"· 첫서리 전(보통 10월~11월 초) 반드시 수확. 파종 후 약 120~150일(조생종 100~130일, 중생종 130~150일; 자료에 따라 150~180일)\n· 덩이뿌리가 굵어져 두둑이 갈라지고 잎·줄기가 누렇게 시드는 때가 적기. 너무 늦으면 땅속에서 터지고, 서리 맞으면 상하므로 주의\n· 수확 후 통풍 잘되는 곳에서 5~7일 말린 뒤 12~16℃ 어두운 곳에 보관하면 2개월 이상 저장 가능","fert":"· 밑거름: 파종 2주 전 퇴비·유기질비료 적당히(300평 기준 가축분퇴비 20kg 30포+복합비료 2포). 콩과 작물이라 질소질 비료는 거의 불필요 — 질소 과다 시 잎만 무성해지고 덩이뿌리가 안 굵어짐\n· 웃거름: 1차 본잎 5~6장 때(6월 말) 인산·칼륨 중심 복합비료, 2차 8월 말 구근 비대기 때 칼륨·칼슘 비료\n· 꽃·꼬투리 제거: 꽃이 보이면 바로 따고(8월 중순~9월), 7월 하순~8월에 줄기를 1.2~1.5m(무지주 30~50cm)에서 적심. 꽃 제거만으로 수확량 30% 이상 증가","caution":"· 콩과(Fabaceae) 1년생 덩굴작물. 자가수정 위주이나 곤충에 의한 타가수분 가능 → 채종 시 다른 히카마·얌빈 품종과 3~5m 이상(가급적 멀리) 격리하거나 한 품종만 채종. 씨앗은 꼬투리가 갈색으로 익으면(하우스에서 10~12월) 채취\n· 연작: 콩과 작물이므로 콩과 연작은 피하고 벼·옥수수·잎채소 등으로 돌려짓기. 과습·배수 불량 시 뿌리썩음병이 생기니 높은 두둑과 배수로 필수","note":"· 덩이뿌리(껍질 벗긴 흰 속)만 식용 가능. 잎·줄기·꼬투리·씨앗·뿌리 껍질에는 로테논 성분이 있어 먹으면 안 됨\n· 30알 기준 예상 면적: 약 2~3평(약 6.6~10㎡). 이랑 100cm·포기 30cm 1줄 약 7~9m 또는 2줄 밀식 약 3~4.5m\n· 배수 잘 되는 사질양토·햇볕 좋은 곳, 흑색 비닐 멀칭 권장. 병충해 적음. 껍질이 얇아 수확 시 상처 주의"}]}</script>
+<script>
+(function(){
+  'use strict';
+  var DATA = JSON.parse(document.getElementById('garden-data').textContent);
+  var ITEMS = DATA.items || [];
+  var BUILT = DATA.builtAt || '';
+  var CATS = ['채소', '과수', '다알리아·꽃', '허브·기타'];
+
+  var grid = document.getElementById('grid');
+  var emptyBox = document.getElementById('empty');
+  var qEl = document.getElementById('q');
+  var chipsEl = document.getElementById('cat-chips');
+  var countEl = document.getElementById('result-count');
+  var sheet = document.getElementById('sheet');
+  var sheetBody = document.getElementById('sheet-body');
+  var lastFocus = null;
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function norm(s){ return String(s || '').replace(/\s+/g, '').toLowerCase(); }
+  function firstLine(s){
+    var t = String(s || '').split('\n')[0] || '';
+    return t.replace(/^[·•\-\s]+/, '').trim();
+  }
+
+  // ── 머리 수치 ──
+  document.getElementById('banner-count').textContent = String(ITEMS.length);
+  document.getElementById('built-at-tag').textContent = BUILT ? ('기준일 ' + BUILT) : '기준일';
+
+  // ── 분류 필터 칩 ──
+  var counts = {};
+  CATS.forEach(function(c){ counts[c] = 0; });
+  var extraCats = [];
+  ITEMS.forEach(function(it){
+    if (it.cat && CATS.indexOf(it.cat) < 0 && extraCats.indexOf(it.cat) < 0) extraCats.push(it.cat);
+    counts[it.cat] = (counts[it.cat] || 0) + 1;
+  });
+  var allCats = CATS.concat(extraCats);
+  var chipHtml = ['<button type="button" class="chip" data-cat="" aria-pressed="true">전체<span class="n">' + ITEMS.length + '</span></button>'];
+  allCats.forEach(function(c){
+    chipHtml.push('<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="false">' + esc(c) + '<span class="n">' + (counts[c] || 0) + '</span></button>');
+  });
+  chipsEl.innerHTML = chipHtml.join('');
+
+  // ── 상태 ──
+  var state = { q: '', cat: '' };
+
+  function hayOf(it){
+    return norm([
+      it.name, it.cat, it.vendor, it.qty, it.priceText,
+      it.sow, it.spacing, it.harvest, it.fert, it.caution, it.note
+    ].join(' '));
+  }
+  ITEMS.forEach(function(it){ it._hay = hayOf(it); });
+
+  function matches(it){
+    if (state.cat && it.cat !== state.cat) return false;
+    var nq = norm(state.q);
+    if (nq && it._hay.indexOf(nq) < 0) return false;
+    return true;
+  }
+
+  function cardHtml(it, idx){
+    var sow = firstLine(it.sow);
+    var harv = firstLine(it.harvest);
+    var badges = '';
+    if (it.qty) badges += '<span class="badge qty">' + esc(it.qty) + '</span>';
+    if (it.vendor) badges += '<span class="badge">' + esc(it.vendor) + '</span>';
+    return '<button type="button" class="card" data-idx="' + idx + '" data-name="' + esc(it.name) +
+      '" data-cat="' + esc(it.cat) + '">' +
+      '<span class="tile">' +
+        '<span class="cat">' + esc(it.cat || '분류 없음') + '</span>' +
+        '<svg class="art" aria-hidden="true"><use href="#i-sprout"/></svg>' +
+        (it.priceText ? '<span class="price-tag">' + esc(it.priceText) + '</span>' : '') +
+      '</span>' +
+      '<span class="plate">' +
+        '<span class="nm">' + esc(it.name) + '</span>' +
+        (sow ? '<span class="line"><b>파종</b>' + esc(sow) + '</span>' : '') +
+        (harv ? '<span class="line"><b>수확</b>' + esc(harv) + '</span>' : '') +
+        '<span class="badges">' + badges + '</span>' +
+      '</span>' +
+    '</button>';
+  }
+
+  function apply(){
+    var shown = [];
+    ITEMS.forEach(function(it, i){ if (matches(it)) shown.push([it, i]); });
+    grid.innerHTML = shown.map(function(pair){ return cardHtml(pair[0], pair[1]); }).join('');
+    emptyBox.classList.toggle('on', shown.length === 0);
+    countEl.innerHTML = (shown.length === ITEMS.length)
+      ? '전체 <b>' + ITEMS.length + '</b>작물을 보고 있어요'
+      : '전체 ' + ITEMS.length + '작물 중 <b>' + shown.length + '</b>작물';
+    grid.setAttribute('data-shown', String(shown.length));
+  }
+
+  qEl.addEventListener('input', function(){ state.q = qEl.value; apply(); });
+  chipsEl.addEventListener('click', function(ev){
+    var btn = ev.target.closest ? ev.target.closest('.chip') : null;
+    if (!btn) return;
+    state.cat = btn.getAttribute('data-cat') || '';
+    Array.prototype.forEach.call(chipsEl.querySelectorAll('.chip'), function(b){
+      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+    });
+    apply();
+  });
+
+  // ── 상세 시트 ──
+  function specRow(k, html, dim){
+    return '<div class="spec"><div class="k">' + esc(k) + '</div><div class="v' + (dim ? ' dim' : '') + '">' + html + '</div></div>';
+  }
+  function secBlock(cap, text, cls){
+    var empty = !text;
+    return '<div class="sec ' + (cls || '') + (empty ? ' emptysec' : '') + '">' +
+      '<div class="cap"><span class="dot"></span>' + esc(cap) + '</div>' +
+      '<div class="txt">' + (empty ? '아직 기록이 없어요.' : esc(text)) + '</div>' +
+    '</div>';
+  }
+
+  function openSheet(it){
+    lastFocus = document.activeElement;
+    var hero = '<div class="hero"><span class="hero-tag">' + esc(it.cat || '분류 없음') + '</span>' +
+      '<svg class="art" aria-hidden="true"><use href="#i-sprout"/></svg></div>';
+
+    var pills = '';
+    if (it.cat) pills += '<span class="pill hot">' + esc(it.cat) + '</span>';
+    if (it.qty) pills += '<span class="pill">' + esc(it.qty) + '</span>';
+    if (it.priceText) pills += '<span class="pill price">' + esc(it.priceText) + '</span>';
+
+    var rows = '';
+    rows += specRow('분류', esc(it.cat) || '미입력', !it.cat);
+    rows += specRow('구입처', esc(it.vendor) || '미입력', !it.vendor);
+    rows += specRow('가격', esc(it.priceText) || '미입력', !it.priceText);
+    rows += specRow('수량', esc(it.qty) || '미입력', !it.qty);
+
+    var secs = '';
+    secs += secBlock('파종시기', it.sow, '');
+    secs += secBlock('심는간격', it.spacing, '');
+    secs += secBlock('수확시기', it.harvest, '');
+    secs += secBlock('추비방법', it.fert, '');
+    secs += secBlock('교잡·연작주의', it.caution, 'warn');
+    secs += secBlock('비고', it.note, 'note');
+
+    sheetBody.innerHTML =
+      hero +
+      '<div class="card-top"><span>2027 GARDEN</span><span class="rule2"></span><span>' + esc(it.cat || '') + '</span></div>' +
+      '<h2 id="sheet-title">' + esc(it.name) + '</h2>' +
+      '<div class="pills">' + pills + '</div>' +
+      '<div class="specs">' + rows + '</div>' +
+      '<div class="secs">' + secs + '</div>' +
+      '<div class="hintline">노션 ‘2027 텃밭 작물 목록’에 정리된 내용을 그대로 가져왔어요. 비어 있는 항목은 아직 기록이 없는 것이에요.</div>';
+
+    sheet.classList.add('open');
+    sheet.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('sheet-on');
+    var xb = document.getElementById('sheet-x');
+    if (xb) xb.focus();
+  }
+
+  function closeSheet(){
+    sheet.classList.remove('open');
+    sheet.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('sheet-on');
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch(e){} }
+  }
+
+  grid.addEventListener('click', function(ev){
+    var card = ev.target.closest ? ev.target.closest('.card') : null;
+    if (!card) return;
+    var idx = parseInt(card.getAttribute('data-idx'), 10);
+    if (!isNaN(idx) && ITEMS[idx]) openSheet(ITEMS[idx]);
+  });
+  sheet.addEventListener('click', function(ev){
+    if (ev.target.getAttribute && ev.target.getAttribute('data-close')) closeSheet();
+  });
+  var xbtn = document.getElementById('sheet-x');
+  xbtn.addEventListener('click', closeSheet);
+  document.addEventListener('keydown', function(ev){
+    if (ev.key === 'Escape' && sheet.classList.contains('open')) closeSheet();
+  });
+
+  apply();
+})();
+</script>
+</body>
+</html>
