@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF3F6">
+<meta name="robots" content="noindex">
+<title>자파리여왕 다알리아 보유목록</title>
+<style>
+  :root{
+    --paper:#FFF5F7; --paper-2:#FBE4EB; --card:#FFFFFF;
+    --ink:#3B2730; --ink-2:#6C4E5A; --ink-3:#A58793;
+    --line:#F2D5DE; --line-2:#E6B9C7;
+    --accent:#D4507A; --accent-2:#B23A62; --accent-soft:#FCE1E9;
+    --leaf:#6E957A;
+    --serif:'Hahmlet', Georgia, 'Times New Roman', serif;
+    --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', system-ui, sans-serif;
+    --num:'Barlow Condensed', 'Pretendard', sans-serif;
+    --grain:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#191116; --paper-2:#241820; --card:#281B22;
+      --ink:#F8EAF0; --ink-2:#D9BFC9; --ink-3:#9F8290;
+      --line:#3A2730; --line-2:#573847;
+      --accent:#F08BAE; --accent-2:#F7A8C2; --accent-soft:#3A2029;
+      --leaf:#8FB096;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{background:var(--paper)}
+  body{
+    background:var(--paper) var(--grain); background-repeat:repeat; background-size:160px 160px;
+    color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.55;
+    -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:100%; min-height:100vh;
+  }
+  @media (prefers-color-scheme: dark){ body{background-blend-mode:overlay} }
+  h1,h2,h3{font-family:var(--serif); font-weight:600; margin:0; letter-spacing:-.01em}
+  button{font-family:inherit; color:inherit}
+  a{color:inherit}
+  .page{max-width:820px; margin:0 auto; padding:0 16px calc(34px + env(safe-area-inset-bottom))}
+
+  /* ── 상단 ─────────────────────────────── */
+  .topbar{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:16px 2px 0}
+  .back{
+    display:inline-flex; align-items:center; gap:6px; text-decoration:none;
+    font-size:12.5px; font-weight:600; letter-spacing:.01em;
+    color:var(--accent-2); background:var(--card); border:1px solid var(--line-2);
+    border-radius:999px; padding:7px 13px 7px 10px;
+    box-shadow:0 6px 14px -12px rgba(180,58,98,.8);
+  }
+  .back svg{width:14px; height:14px}
+  .back:active{transform:translateY(1px)}
+  .stamp{font-family:var(--num); font-size:11px; letter-spacing:.18em; color:var(--ink-3); text-transform:uppercase}
+
+  .mast{padding:18px 2px 0}
+  .kicker{
+    display:flex; align-items:center; gap:7px; font-family:var(--num); font-size:11.5px;
+    letter-spacing:.22em; text-transform:uppercase; color:var(--accent-2); font-weight:600;
+  }
+  .kicker svg{width:15px; height:15px; color:var(--accent); flex:0 0 auto}
+  .mast h1{font-size:28px; line-height:1.2; margin:8px 0 0; letter-spacing:-.025em; word-break:keep-all}
+  .lede{margin:7px 0 0; font-size:13.5px; color:var(--ink-2); word-break:keep-all}
+  .tally{
+    margin-top:12px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    font-size:11.5px; color:var(--ink-3); letter-spacing:.03em;
+  }
+  .tally b{font-family:var(--num); font-size:17px; color:var(--accent); font-weight:600; line-height:1}
+  .tally .sep{color:var(--line-2)}
+  .rule{margin-top:13px; border-top:1.5px solid var(--ink); border-bottom:.6px solid var(--ink); height:3px; opacity:.75}
+
+  /* ── 검색·필터 ─────────────────────────── */
+  .tools{margin-top:18px; background:var(--card); border:1px solid var(--line); border-radius:10px;
+    padding:12px; box-shadow:0 1px 0 rgba(59,39,48,.03), 0 14px 26px -24px rgba(59,39,48,.55)}
+  .field{position:relative}
+  .field svg{position:absolute; left:12px; top:50%; transform:translateY(-50%); width:15px; height:15px; color:var(--ink-3); pointer-events:none}
+  .field input{
+    width:100%; border:1px solid var(--line-2); background:var(--paper); border-radius:999px;
+    padding:10px 14px 10px 35px; font:inherit; font-size:13.5px; color:var(--ink); outline:none;
+    -webkit-appearance:none; appearance:none;
+  }
+  .field input::placeholder{color:var(--ink-3)}
+  .field input:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+  .selects{display:flex; gap:8px; margin-top:9px}
+  .sel{flex:1; min-width:0; display:flex; flex-direction:column; gap:3px}
+  .sel span{font-size:10.5px; letter-spacing:.08em; color:var(--ink-3); padding-left:3px}
+  .sel select{
+    width:100%; border:1px solid var(--line-2); background:var(--paper); color:var(--ink);
+    border-radius:8px; padding:8px 26px 8px 10px; font:inherit; font-size:13px; outline:none;
+    -webkit-appearance:none; appearance:none;
+    background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A58793' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 8px center; background-size:14px;
+  }
+  .sel select:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+  .chips{display:flex; gap:6px; flex-wrap:wrap; padding:10px 1px 2px; margin:0 -1px}
+  .chip{
+    flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; cursor:pointer;
+    border:1px solid var(--line-2); background:transparent; color:var(--ink-2); border-radius:999px;
+    padding:6px 11px; font-size:12.5px; line-height:1.2; letter-spacing:.01em;
+  }
+  .chip .sw{width:9px; height:9px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(0,0,0,.14); flex:0 0 auto}
+  .chip[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:#FFF7FA}
+  .countline{margin:9px 2px 0; font-size:11.5px; color:var(--ink-3); letter-spacing:.02em}
+  .countline b{color:var(--ink-2); font-weight:600}
+
+  /* ── 카드 그리드 ───────────────────────── */
+  .grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:12px}
+  @media (min-width:520px){ .grid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px} }
+  @media (min-width:760px){ .grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  .card{
+    display:flex; flex-direction:column; padding:0; text-align:left; font:inherit; color:inherit; cursor:pointer;
+    background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden; min-width:0;
+    box-shadow:0 1px 0 rgba(59,39,48,.03), 0 12px 22px -20px rgba(59,39,48,.5);
+    transition:transform .14s ease, border-color .14s ease;
+  }
+  .card:active{transform:scale(.985); border-color:var(--accent)}
+  .card .thumb{position:relative; display:block; width:100%; aspect-ratio:1/1; background:var(--paper-2); overflow:hidden}
+  .card .thumb img{width:100%; height:100%; object-fit:cover; display:block}
+  .noimg{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+    background:
+      radial-gradient(circle at 22% 18%, rgba(255,255,255,.9), transparent 46%),
+      radial-gradient(circle at 80% 84%, rgba(240,139,174,.22), transparent 52%),
+      var(--paper-2);
+    color:var(--line-2);
+  }
+  .noimg svg{width:40px; height:40px; opacity:.9}
+  .noimg em{font-style:normal; font-size:10.5px; letter-spacing:.06em; color:var(--ink-3); font-family:var(--serif)}
+  .card .plate{display:block; padding:8px 9px 10px; border-top:1px solid var(--line)}
+  .card .nm{
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+    font-family:var(--serif); font-size:14px; line-height:1.28; word-break:keep-all;
+  }
+  .badges{display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; min-height:17px}
+  .badge{
+    display:inline-flex; align-items:center; gap:4px; font-size:10px; line-height:1; letter-spacing:.02em;
+    border-radius:999px; padding:4px 7px; border:1px solid var(--line-2); color:var(--ink-2); background:var(--paper);
+    white-space:nowrap;
+  }
+  .badge.year{background:var(--accent-soft); border-color:transparent; color:var(--accent-2); font-family:var(--num); font-size:11.5px; font-weight:600; letter-spacing:.04em}
+  .badge.qty{border-color:var(--line-2)}
+  .badge.unreg{color:var(--ink-3)}
+  .ctags{display:flex; flex-wrap:wrap; gap:4px; margin-top:5px}
+  .ctag{display:inline-flex; align-items:center; gap:4px; font-size:10px; color:var(--ink-3); white-space:nowrap}
+  .ctag .sw{width:8px; height:8px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(0,0,0,.14); flex:0 0 auto}
+  .empty{margin-top:26px; padding:34px 12px; text-align:center; color:var(--ink-3); font-size:13px; line-height:1.7; display:none}
+  .empty.on{display:block}
+  .empty svg{width:34px; height:34px; color:var(--line-2); display:block; margin:0 auto 8px}
+
+  .foot{margin-top:30px; padding-top:13px; border-top:1px solid var(--line); font-size:11px; color:var(--ink-3); line-height:1.7}
+  .foot b{color:var(--ink-2); font-weight:600}
+  .foot a{color:var(--accent-2); text-decoration:none; font-weight:600}
+
+  /* ── 상세 시트 ─────────────────────────── */
+  .sheet{position:fixed; inset:0; z-index:60; display:none}
+  .sheet.open{display:flex; align-items:flex-end; justify-content:center}
+  @media (min-width:700px){ .sheet.open{align-items:center; padding:24px} }
+  .sheet .veil{position:absolute; inset:0; background:rgba(40,18,28,.42); backdrop-filter:blur(3px)}
+  .sheet-panel{
+    position:relative; width:100%; max-width:540px; max-height:92vh; overflow:auto; -webkit-overflow-scrolling:touch;
+    background:var(--paper); border:1px solid var(--line); border-radius:16px 16px 0 0;
+    padding:6px 16px calc(22px + env(safe-area-inset-bottom));
+    animation:rise .24s cubic-bezier(.2,.8,.2,1);
+  }
+  @media (min-width:700px){ .sheet-panel{border-radius:12px; max-height:88vh; padding-bottom:20px} }
+  @keyframes rise{from{transform:translateY(24px); opacity:.5} to{transform:none; opacity:1}}
+  .grab{width:36px; height:3px; border-radius:3px; background:var(--line-2); margin:4px auto 11px}
+  .xbtn{
+    position:absolute; right:10px; top:10px; width:32px; height:32px; border-radius:50%;
+    border:1px solid var(--line-2); background:var(--card); color:var(--ink-2); cursor:pointer;
+    display:grid; place-items:center; z-index:3;
+  }
+  .xbtn svg{width:13px; height:13px}
+  .hero{position:relative; border-radius:8px; overflow:hidden; background:var(--paper-2); aspect-ratio:4/3}
+  .hero img{width:100%; height:100%; object-fit:cover; display:block}
+  .hero .noimg svg{width:56px; height:56px}
+  .hero .hero-tag{
+    position:absolute; left:9px; top:9px; font-size:10.5px; letter-spacing:.04em;
+    background:rgba(255,247,250,.92); color:var(--accent-2); border:1px solid var(--line-2);
+    border-radius:999px; padding:4px 9px; backdrop-filter:blur(2px);
+  }
+  .card-top{display:flex; align-items:center; gap:7px; margin:16px 0 0; font-family:var(--num);
+    font-size:11px; letter-spacing:.16em; color:var(--ink-3)}
+  .card-top .rule2{flex:1; height:1px; background:var(--line)}
+  .sheet-panel h2{font-size:25px; line-height:1.18; margin-top:6px; padding-right:30px; word-break:keep-all}
+  .pills{display:flex; flex-wrap:wrap; gap:5px; margin-top:9px}
+  .pill{font-size:10.5px; letter-spacing:.03em; color:var(--ink-2); border:1px solid var(--line-2);
+    border-radius:999px; padding:3px 8px; font-family:var(--serif)}
+  .pill.hot{background:var(--accent-soft); border-color:transparent; color:var(--accent-2); font-family:var(--num); font-weight:600; letter-spacing:.05em}
+  .specs{margin-top:15px; border-top:1px solid var(--line)}
+  .spec{display:flex; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); align-items:baseline}
+  .spec .k{flex:0 0 82px; font-size:10.5px; letter-spacing:.07em; color:var(--ink-3)}
+  .spec .v{flex:1; font-size:13px; display:flex; align-items:center; gap:5px; flex-wrap:wrap; word-break:keep-all}
+  .spec .v.dim{color:var(--ink-3)}
+  .spec .v .sw{width:10px; height:10px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(0,0,0,.16)}
+  .feat{margin-top:15px; font-family:var(--serif); font-size:13.5px; line-height:1.78; color:var(--ink-2);
+    white-space:pre-wrap; word-break:keep-all}
+  .feat .cap{display:block; font-family:var(--sans); font-size:10.5px; letter-spacing:.1em;
+    color:var(--ink-3); margin-bottom:4px}
+  .unreg-note{
+    margin-top:14px; padding:11px 12px; border:1px dashed var(--line-2); border-radius:8px;
+    font-size:12px; color:var(--ink-3); line-height:1.65; word-break:keep-all; background:var(--card);
+  }
+  .hintline{margin-top:12px; font-size:11px; color:var(--ink-3); line-height:1.65}
+  body.sheet-on{overflow:hidden}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important; transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bloom" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+      <ellipse cx="50" cy="27" rx="9" ry="18"/><ellipse cx="50" cy="27" rx="9" ry="18" transform="rotate(45 50 50)"/>
+      <ellipse cx="50" cy="27" rx="9" ry="18" transform="rotate(90 50 50)"/><ellipse cx="50" cy="27" rx="9" ry="18" transform="rotate(135 50 50)"/>
+      <ellipse cx="50" cy="27" rx="9" ry="18" transform="rotate(180 50 50)"/><ellipse cx="50" cy="27" rx="9" ry="18" transform="rotate(225 50 50)"/>
+      <ellipse cx="50" cy="27" rx="9" ry="18" transform="rotate(270 50 50)"/><ellipse cx="50" cy="27" rx="9" ry="18" transform="rotate(315 50 50)"/>
+      <circle cx="50" cy="50" r="6.5"/>
+    </g>
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></g>
+  </symbol>
+  <symbol id="i-left" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M14.5 5l-7 7 7 7"/>
+  </symbol>
+  <symbol id="i-x" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+  </symbol>
+</svg>
+
+<div class="page">
+  <div class="topbar">
+    <a class="back" id="back-link" href="../"><svg><use href="#i-left"/></svg>전체 도감 보기</a>
+    <span class="stamp">My Collection</span>
+  </div>
+
+  <header class="mast">
+    <div class="kicker"><svg><use href="#i-bloom"/></svg>Dahlia Collection</div>
+    <h1>자파리여왕 다알리아 보유목록</h1>
+    <p class="lede">직접 키우고 있는 다알리아 품종을 한눈에 모아 둔 목록이에요. 카드를 누르면 자세한 정보를 볼 수 있어요.</p>
+    <div class="tally">
+      <span><b id="total-count">0</b> 품종</span>
+      <span class="sep">·</span>
+      <span>도감 연결 <b id="linked-count">0</b></span>
+      <span class="sep">·</span>
+      <span id="built-at"></span>
+    </div>
+    <div class="rule"></div>
+  </header>
+
+  <section class="tools" aria-label="검색과 필터">
+    <div class="field">
+      <svg><use href="#i-search"/></svg>
+      <input id="q" type="search" placeholder="품종명 검색" autocomplete="off" enterkeyhint="search" aria-label="품종명 검색">
+    </div>
+    <div class="selects">
+      <label class="sel"><span>보유 시작 연도</span>
+        <select id="f-year" aria-label="보유 시작 연도"></select>
+      </label>
+      <label class="sel"><span>초성</span>
+        <select id="f-choseong" aria-label="초성"></select>
+      </label>
+    </div>
+    <div class="chips" id="color-chips" role="group" aria-label="꽃색 필터"></div>
+    <div class="countline" id="result-count"></div>
+  </section>
+
+  <main>
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <div class="empty" id="empty">
+      <svg><use href="#i-bloom"/></svg>
+      조건에 맞는 품종이 없어요.<br>검색어나 필터를 바꿔 보세요.
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div><b>자파리여왕 다알리아 보유목록</b> · 전체 도감은 <a href="../">여기</a>에서 볼 수 있어요.</div>
+    <div>보유 정보와 도감 내용은 노션의 보유목록에서 관리돼요. 사진은 도감에 등록된 대표 사진을 이어 씁니다.</div>
+  </footer>
+</div>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="veil" data-close="1"></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="grab"></div>
+    <button class="xbtn" id="sheet-x" type="button" aria-label="닫기"><svg><use href="#i-x"/></svg></button>
+    <div id="sheet-body"></div>
+  </div>
+</div>
+
+<script type="application/json" id="col-data">{"v":1,"builtAt":"2026-12-18","count":7,"items":[{"name":"린다스베이비","year":"2026","qty":"","note":"2026년 12월 나눔받음","choseong":"ㄹ","colors":["분홍색"],"height":"90~140","diam":"10","multi":false,"feature":"린다's 베이비 키: 90~140cm 꽃크기: 10cm내외 꽃형태: 볼 타입 볼타입으로 구글링 사진과 조금 다르지만 국내에선 이 이름으로 유통되기에.. 키큰 린다스 베이비입니다. 한여름엔 계곡에서 수영한 입술처럼 푸른 끼가 있어 덜 이쁘지만, 가을만 되면 우리 달리아들은 미모 폭발 하죠~+_+ 한여름 힘 없을 때.. 계곡에서 수영한 입술 처럼.. 가을이 슬.. 옵니다.. 꽃술이 보이게 피기도 해요~ 힘빠진 나탈과 힘 빠진 린다 피치스와 린다 올해 제 린다는 이제 시작입니다 ^^","match":"린다스 베이비1(따신밥)","img":"../thumbs/4382da79-7796-81e5-b62e-ef358d34bb6c.jpg","catalogId":"4382da79-7796-81e5-b62e-ef358d34bb6c"},{"name":"바빌론파스","year":"2026","qty":"","note":"2026년 12월 나눔받음","choseong":"ㅂ","colors":["분홍색","복색"],"height":"","diam":"","multi":false,"feature":"","match":"바빌론파스(꽃친구 블로그)","img":"../thumbs/4392da79-7796-8123-bf97-e0a7bfaca86d.jpg","catalogId":"4392da79-7796-8123-bf97-e0a7bfaca86d"},{"name":"비치범","year":"2026","qty":"","note":"2026년 12월 나눔받음","choseong":"ㅂ","colors":["빨간색"],"height":"150~170","diam":"","multi":false,"feature":"아래한장은 작년 가을 모습이에요 비치범의 정석모습인거 같아 가져왔어요^^ 비치범 Beach Bum / 150~170 해변의 석양을 연상케하는 다알리아입니다! 첫꽃의 맑고 화려함을 기억한다면 절대 내칠수 없어요.. 약간 그늘진 곳에서도 비교적 많을꽃을 피운다고.. 해서 저는올해 구석진곳에 심었네요 키다리라 150짜리 고추대 깊게박고~~ 야물게 묶으며 키우면 멋진 비치범의 맛을 보실수 있어요😁😁","match":"비치범1(리치골드)","img":"../thumbs/4382da79-7796-8120-9a85-f87fe1a5e08a.jpg","catalogId":"4382da79-7796-8120-9a85-f87fe1a5e08a"},{"name":"에든버러","year":"2026","qty":"","note":"2026년 12월 나눔받음","choseong":"ㅇ","colors":["보라색"],"height":"100~120","diam":"","multi":true,"feature":"아래 두장은 작년모습입니다^^ 에든버러 Edinburgh /100~120 / 다화성 적당한키에 실물깡패 에든버러~! 지금은 흔둥이가 됬지만 에든버러의 비현실적인 화색에 절대놓지 않겠노라 맹세한것중 하나에요 그런데.. 고온다습 장마철 힘들어했고~ 겨우 숨만 붙어있다 가을끝자락에 한두송이 꽃보고 시즌끝났어요ㅜ 올해도 작년꼴나면 손 논다고 협박하며 심었는데 아직까지 이상무입니다! 물론 올해의 마른장마 영향이지 싶네요😄😄","match":"에든버러1(리치골드)","img":"../thumbs/4382da79-7796-81f9-9aaf-fa263264c129.jpg","catalogId":"4382da79-7796-81f9-9aaf-fa263264c129"},{"name":"에카테르나","year":"2026","qty":"","note":"2026년 12월 나눔받음","choseong":"ㅇ","colors":["분홍색"],"height":"60~","diam":"7","multi":false,"feature":"지속적인 폭염도 아랑곳 않고 계속 꽃을 피우는 에카테리나~ 덤불형으로 자라는 작은 키.(60~) 꽃크기 7센티. 꼿꼿한 상향 개화~ 해빛에 바랜듯한 꽃잎마저 이쁜데 카메라가 잘 잡지 못하네요^^ 기후변화에 잘 적응하는 꽃이라고 합니다.","match":"에카테리나1(단풍나무)","img":"../thumbs/4382da79-7796-81e2-8559-ff27d033dc56.jpg","catalogId":"4382da79-7796-81e2-8559-ff27d033dc56"},{"name":"워터멜론","year":"2026","qty":"","note":"2026년 12월 나눔받음","choseong":"ㅍ","colors":["분홍색","주황색","복색"],"height":"120~170","diam":"","multi":false,"feature":"펜힐 워터메론 Penhill Watermelon 다알리아는 한송이만으로도 강한느낌을 받는게 많이 있습니다.. 그중으뜸은 워터메론이 아닐까 하네요 2년전 워터메론 첫꽃을 본 충격이 지금까지도 생생하네요ㅎㅎ 고불거리며 유혹하는 생기발랄하고 어마무시한 꽃크기. 잊을수 없어요 그런데.. 너무큰얼굴. 장점도 되지만 단점도 되더라구요~ 그래서 아쉬움을 뒤로하고 작년에 패쓰했는데 어찌 하다보니 올해다시 모시게 됬네요 반갑다 워터메론~~😁😁😁 올핸 아직 우다다를 못봐 2년전 사진몇컷 소환입니다♡","match":"펜힐 워터메론1(리치골드)","img":"../thumbs/4382da79-7796-8180-9e99-d997414f1156.jpg","catalogId":"4382da79-7796-8180-9e99-d997414f1156"},{"name":"화이어앤아이스","year":"2026","qty":"","note":"2026년 12월 나눔받음","choseong":"ㅎ","colors":[],"height":"","diam":"","multi":false,"feature":"","match":"도감 미등록","img":"","catalogId":""}]}</script>
+<script>
+(function(){
+  'use strict';
+  var DATA = JSON.parse(document.getElementById('col-data').textContent);
+  var ITEMS = DATA.items || [];
+  var BUILT = DATA.builtAt || '';
+
+  var SW = {
+    '흰색':'#ffffff', '노란색':'#f2c84b', '주황색':'#ef8a3e', '분홍색':'#f29ab8',
+    '빨간색':'#d9434e', '보라색':'#8b63c9',
+    '복색':'conic-gradient(#f49ab6 0 33%, #f5c842 33% 66%, #ef8a3e 66% 100%)',
+    '검빨강':'#6e1418', '진분홍':'#d63384', '진핑크':'#e754a4', '기타':'#b8a4ac'
+  };
+  var CHOSEONG_ORDER = ['ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅅ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ','기타'];
+  var COLOR_ORDER = ['흰색','노란색','주황색','분홍색','빨간색','보라색','복색','검빨강','진분홍','진핑크','기타'];
+
+  var grid = document.getElementById('grid');
+  var emptyBox = document.getElementById('empty');
+  var qEl = document.getElementById('q');
+  var yearEl = document.getElementById('f-year');
+  var chosungEl = document.getElementById('f-choseong');
+  var chipsEl = document.getElementById('color-chips');
+  var countEl = document.getElementById('result-count');
+  var sheet = document.getElementById('sheet');
+  var sheetBody = document.getElementById('sheet-body');
+  var lastFocus = null;
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function norm(s){ return String(s || '').replace(/\s+/g, '').toLowerCase(); }
+  function swatch(c){
+    var bg = SW[c] || '#cfc0c6';
+    return '<i class="sw" style="background:' + bg + '"></i>';
+  }
+  function placeholder(label){
+    return '<span class="noimg"><svg><use href="#i-bloom"/></svg><em>' + esc(label || '도감 미등록') + '</em></span>';
+  }
+  function isUnreg(it){ return !it.match || it.match === '도감 미등록'; }
+
+  // ── 머리 수치 ──
+  document.getElementById('total-count').textContent = String(ITEMS.length);
+  var linked = ITEMS.filter(function(it){ return it.img; }).length;
+  document.getElementById('linked-count').textContent = String(linked);
+  document.getElementById('built-at').textContent = BUILT ? ('기준일 ' + BUILT) : '';
+
+  // ── 필터 UI 만들기 ──
+  var years = [], chos = [], cols = [];
+  ITEMS.forEach(function(it){
+    if (it.year && years.indexOf(it.year) < 0) years.push(it.year);
+    if (it.choseong && chos.indexOf(it.choseong) < 0) chos.push(it.choseong);
+    (it.colors || []).forEach(function(c){ if (cols.indexOf(c) < 0) cols.push(c); });
+  });
+  years.sort(function(a, b){ return a < b ? 1 : (a > b ? -1 : 0); });
+  chos.sort(function(a, b){
+    var ia = CHOSEONG_ORDER.indexOf(a), ib = CHOSEONG_ORDER.indexOf(b);
+    if (ia < 0) ia = 99; if (ib < 0) ib = 99;
+    return ia - ib;
+  });
+  cols.sort(function(a, b){
+    var ia = COLOR_ORDER.indexOf(a), ib = COLOR_ORDER.indexOf(b);
+    if (ia < 0) ia = 99; if (ib < 0) ib = 99;
+    return ia - ib;
+  });
+
+  var oh = '<option value="">전체 연도</option>';
+  years.forEach(function(y){ oh += '<option value="' + esc(y) + '">' + esc(y) + '년</option>'; });
+  yearEl.innerHTML = oh;
+  var oc = '<option value="">전체 초성</option>';
+  chos.forEach(function(c){ oc += '<option value="' + esc(c) + '">' + esc(c) + '</option>'; });
+  chosungEl.innerHTML = oc;
+
+  var chips = ['<button type="button" class="chip" data-color="" aria-pressed="true">전체</button>'];
+  cols.forEach(function(c){
+    chips.push('<button type="button" class="chip" data-color="' + esc(c) + '" aria-pressed="false">' +
+      (SW[c] ? swatch(c) : '') + esc(c) + '</button>');
+  });
+  chipsEl.innerHTML = chips.join('');
+
+  // ── 상태 ──
+  var state = { q: '', year: '', choseong: '', color: '' };
+
+  function matches(it){
+    if (state.year && it.year !== state.year) return false;
+    if (state.choseong && it.choseong !== state.choseong) return false;
+    if (state.color && (it.colors || []).indexOf(state.color) < 0) return false;
+    var nq = norm(state.q);
+    if (nq) {
+      var hay = norm(it.name) + ' ' + norm(isUnreg(it) ? '' : it.match);
+      if (hay.indexOf(nq) < 0) return false;
+    }
+    return true;
+  }
+
+  function cardHtml(it, idx){
+    var thumb;
+    if (it.img) {
+      thumb = '<span class="thumb"><img src="' + esc(it.img) + '" alt="' + esc(it.name) + ' 다알리아" loading="lazy" decoding="async" data-fallback="사진 준비 중"></span>';
+    } else {
+      thumb = '<span class="thumb">' + placeholder('도감 미등록') + '</span>';
+    }
+    var badges = '';
+    if (it.year) badges += '<span class="badge year">' + esc(it.year) + '</span>';
+    if (it.qty) badges += '<span class="badge qty">보유량 ' + esc(it.qty) + '</span>';
+    if (!it.img && isUnreg(it)) badges += '<span class="badge unreg">도감 미등록</span>';
+    var ctags = '';
+    (it.colors || []).forEach(function(c){
+      ctags += '<span class="ctag">' + swatch(c) + esc(c) + '</span>';
+    });
+    return '<button type="button" class="card" data-idx="' + idx + '" data-name="' + esc(it.name) +
+      '" data-year="' + esc(it.year) + '" data-choseong="' + esc(it.choseong) +
+      '" data-colors="' + esc((it.colors || []).join(',')) + '">' +
+      thumb +
+      '<span class="plate">' +
+        '<span class="nm">' + esc(it.name) + '</span>' +
+        '<span class="badges">' + badges + '</span>' +
+        (ctags ? '<span class="ctags">' + ctags + '</span>' : '') +
+      '</span>' +
+    '</button>';
+  }
+
+  function apply(){
+    var shown = [];
+    ITEMS.forEach(function(it, i){ if (matches(it)) shown.push([it, i]); });
+    grid.innerHTML = shown.map(function(pair){ return cardHtml(pair[0], pair[1]); }).join('');
+    emptyBox.classList.toggle('on', shown.length === 0);
+    countEl.innerHTML = (shown.length === ITEMS.length)
+      ? '전체 <b>' + ITEMS.length + '</b>품종을 보고 있어요'
+      : '전체 ' + ITEMS.length + '품종 중 <b>' + shown.length + '</b>품종';
+    // 화면에 걸러진 품종 수를 다시 읽을 수 있게 data 속성도 남긴다
+    grid.setAttribute('data-shown', String(shown.length));
+  }
+
+  qEl.addEventListener('input', function(){ state.q = qEl.value; apply(); });
+  yearEl.addEventListener('change', function(){ state.year = yearEl.value; apply(); });
+  chosungEl.addEventListener('change', function(){ state.choseong = chosungEl.value; apply(); });
+  chipsEl.addEventListener('click', function(ev){
+    var btn = ev.target.closest ? ev.target.closest('.chip') : null;
+    if (!btn) return;
+    state.color = btn.getAttribute('data-color') || '';
+    Array.prototype.forEach.call(chipsEl.querySelectorAll('.chip'), function(b){
+      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+    });
+    apply();
+  });
+
+  // ── 이미지 로드 실패 → 깔끔한 placeholder ──
+  function swapToPlaceholder(img){
+    var label = img.getAttribute('data-fallback') || '사진 준비 중';
+    var holder = document.createElement('span');
+    holder.className = 'ph-fallback';
+    holder.style.cssText = 'position:absolute;inset:0;display:block';
+    holder.innerHTML = placeholder(label);
+    var parent = img.parentNode;
+    img.parentNode.style.position = parent.style.position || 'relative';
+    if (parent) { img.style.display = 'none'; parent.appendChild(holder); }
+  }
+  document.addEventListener('error', function(ev){
+    var t = ev.target;
+    if (t && t.tagName === 'IMG' && t.getAttribute('data-fallback')) {
+      swapToPlaceholder(t);
+    }
+  }, true);
+
+  // ── 상세 시트 ──
+  function specRow(k, html, dim){
+    return '<div class="spec"><div class="k">' + esc(k) + '</div><div class="v' + (dim ? ' dim' : '') + '">' + html + '</div></div>';
+  }
+
+  function openSheet(it){
+    lastFocus = document.activeElement;
+    var unreg = isUnreg(it);
+    var hero;
+    if (it.img) {
+      hero = '<div class="hero"><img src="' + esc(it.img) + '" alt="' + esc(it.name) + ' 다알리아" data-fallback="사진 준비 중">' +
+        (unreg ? '<span class="hero-tag">도감 미등록</span>' : '') + '</div>';
+    } else {
+      hero = '<div class="hero">' + placeholder('도감 미등록') + '</div>';
+    }
+    var pills = '';
+    if (it.year) pills += '<span class="pill hot">' + esc(it.year) + '</span>';
+    if (it.choseong) pills += '<span class="pill">' + esc(it.choseong) + ' 시작</span>';
+    if (it.qty) pills += '<span class="pill">보유량 ' + esc(it.qty) + '</span>';
+    if (it.multi) pills += '<span class="pill">다화성</span>';
+
+    var colorsHtml;
+    if ((it.colors || []).length) {
+      colorsHtml = it.colors.map(function(c){ return swatch(c) + esc(c); }).join(' ');
+    } else {
+      colorsHtml = '기록 없음';
+    }
+
+    var rows = '';
+    rows += specRow('보유 시작 연도', esc(it.year) || '미입력', !it.year);
+    rows += specRow('보유량', esc(it.qty) || '미입력', !it.qty);
+    rows += specRow('꽃색', colorsHtml, !(it.colors || []).length);
+    if (it.note) rows += specRow('비고', esc(it.note), false);
+    rows += specRow('키 (cm)', it.height ? (esc(it.height) + (it.height.slice(-1) === 'm' ? '' : ' cm')) : '기록 없음', !it.height);
+    rows += specRow('꽃 지름 (cm)', it.diam ? (esc(it.diam) + (it.diam.slice(-1) === 'm' ? '' : ' cm')) : '기록 없음', !it.diam);
+    rows += specRow('다화성 여부', it.multi ? '다화성 · 여름 내내 계속 핌' : '기록 없음', !it.multi);
+    rows += specRow('도감 매칭 품종', esc(it.match || '도감 미등록'), unreg);
+
+    var feat = it.feature
+      ? '<div class="feat"><span class="cap">특징</span>' + esc(it.feature) + '</div>'
+      : '<div class="feat"><span class="cap">특징</span><span style="color:var(--ink-3)">기록 없음</span></div>';
+
+    var unregNote = unreg
+      ? '<div class="unreg-note">아직 도감에 등록되지 않은 품종이에요. 도감에 정보가 정리되면 키·꽃 지름·특징 같은 내용이 함께 표시돼요.</div>'
+      : '';
+
+    sheetBody.innerHTML =
+      hero +
+      '<div class="card-top"><span>MY DAHLIA</span><span class="rule2"></span><span>' + (it.year ? esc(it.year) : '') + '</span></div>' +
+      '<h2 id="sheet-title">' + esc(it.name) + '</h2>' +
+      '<div class="pills">' + pills + '</div>' +
+      '<div class="specs">' + rows + '</div>' +
+      feat +
+      unregNote +
+      '<div class="hintline">도감에 기록된 내용을 그대로 가져왔어요. 비어 있는 항목은 아직 기록이 없는 것이에요.</div>';
+
+    sheet.classList.add('open');
+    sheet.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('sheet-on');
+    var xb = document.getElementById('sheet-x');
+    if (xb) xb.focus();
+  }
+
+  function closeSheet(){
+    sheet.classList.remove('open');
+    sheet.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('sheet-on');
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch(e){} }
+  }
+
+  grid.addEventListener('click', function(ev){
+    var card = ev.target.closest ? ev.target.closest('.card') : null;
+    if (!card) return;
+    var idx = parseInt(card.getAttribute('data-idx'), 10);
+    if (!isNaN(idx) && ITEMS[idx]) openSheet(ITEMS[idx]);
+  });
+  sheet.addEventListener('click', function(ev){
+    if (ev.target.getAttribute && ev.target.getAttribute('data-close')) closeSheet();
+  });
+  var xbtn = document.getElementById('sheet-x');
+  xbtn.addEventListener('click', closeSheet);
+  document.addEventListener('keydown', function(ev){
+    if (ev.key === 'Escape' && sheet.classList.contains('open')) closeSheet();
+  });
+
+  apply();
+})();
+</script>
+</body>
+</html>
