@@ -1368,6 +1368,11 @@ var DG_THUMBS={}, DG_THUMB_BASE="./thumbs/";
       .trim();
     return out || String(n || "");
   }
+  function aliasOf(t){
+    var m = /별칭\s*[:：]\s*([^)\n]+)/.exec(String(t || ""));
+    if(!m) return "";
+    return m[1].split(/[,，\/]/).map(function(s){ return s.trim(); }).filter(Boolean).join(" ");
+  }
   function rangeText(v, unit){
     var s = String(v || "").trim();
     if(!s) return "";
@@ -1446,7 +1451,7 @@ var DG_THUMBS={}, DG_THUMB_BASE="./thumbs/";
         id:r.i, name:r.n, choseong:(CS_SET[r.c] ? r.c : "기타"), colors:r.k || [],
         size:r.z || "", height:r.h || "", multiflorous:!!r.m, source:r.s || "",
         form:r.f || "", has_photo:!!r.p, feature:r.t || "", origin_url:r.u || "",
-        feats:r.F || []
+        alias:aliasOf(r.t), feats:r.F || []
       };
     }).sort(function(a, b){ return collator.compare(cleanName(a.name), cleanName(b.name)); });
     BYID = {};
@@ -1527,7 +1532,8 @@ var DG_THUMBS={}, DG_THUMB_BASE="./thumbs/";
     return ITEMS.filter(function(it){
       if(state.cs !== "전체" && it.choseong !== state.cs) return false;
       if(state.color !== "전체" && (it.colors || []).indexOf(state.color) < 0) return false;
-      if(q && String(it.name || "").toLowerCase().indexOf(q) < 0) return false;
+      if(q && String(it.name || "").toLowerCase().indexOf(q) < 0
+         && String(it.alias || "").toLowerCase().indexOf(q) < 0) return false;
       return true;
     });
   }
