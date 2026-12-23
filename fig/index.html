@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF6EE">
+<meta name="robots" content="noindex">
+<title>자파리여왕 무화과 보유목록</title>
+<style>
+  :root{
+    --paper:#FBF6EE; --paper-2:#F0E2D2; --card:#FFFDF8;
+    --ink:#2C1B2E; --ink-2:#59425F; --ink-3:#8D7B90;
+    --line:#E8D8C6; --line-2:#D5BDA8;
+    --accent:#6B2D5C; --accent-2:#4E1F45; --accent-soft:#F4E2EE; --on-accent:#FFF9F2;
+    --leaf:#5E7C52; --flesh:#D98E7E;
+    --serif:'Hahmlet', Georgia, 'Times New Roman', serif;
+    --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', system-ui, sans-serif;
+    --num:'Barlow Condensed', 'Pretendard', sans-serif;
+    --grain:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#1A1119; --paper-2:#2A1B27; --card:#241825;
+      --ink:#F5EAF2; --ink-2:#D9C2D6; --ink-3:#A48DA5;
+      --line:#3C2A3A; --line-2:#573D53;
+      --accent:#DFA0D2; --accent-2:#F1C4E7; --accent-soft:#3A2235; --on-accent:#2A1626;
+      --leaf:#8FAE86; --flesh:#E7A999;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{background:var(--paper)}
+  body{
+    background:var(--paper) var(--grain); background-repeat:repeat; background-size:160px 160px;
+    color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.55;
+    -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:100%; min-height:100vh;
+  }
+  h1,h2,h3{font-family:var(--serif); font-weight:600; margin:0; letter-spacing:-.01em}
+  button{font-family:inherit; color:inherit}
+  a{color:inherit}
+  .page{max-width:820px; margin:0 auto; padding:0 16px calc(34px + env(safe-area-inset-bottom))}
+
+  /* ── 상단 ─────────────────────────────── */
+  .topbar{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:16px 2px 0}
+  .back{
+    display:inline-flex; align-items:center; gap:6px; text-decoration:none;
+    font-size:12.5px; font-weight:600; letter-spacing:.01em;
+    color:var(--accent-2); background:var(--card); border:1px solid var(--line-2);
+    border-radius:999px; padding:7px 13px 7px 10px;
+    box-shadow:0 6px 14px -12px rgba(78,31,69,.5);
+  }
+  .back svg{width:14px; height:14px}
+  .back:active{transform:translateY(1px)}
+  .stamp{font-family:var(--num); font-size:11px; letter-spacing:.18em; color:var(--ink-3); text-transform:uppercase}
+
+  .mast{padding:18px 2px 0}
+  .kicker{
+    display:flex; align-items:center; gap:7px; font-family:var(--num); font-size:11.5px;
+    letter-spacing:.22em; text-transform:uppercase; color:var(--accent); font-weight:600;
+  }
+  .kicker svg{width:17px; height:17px; color:var(--accent); flex:0 0 auto}
+  .mast h1{font-size:28px; line-height:1.2; margin:8px 0 0; letter-spacing:-.025em; word-break:keep-all}
+  .lede{margin:7px 0 0; font-size:13.5px; color:var(--ink-2); word-break:keep-all}
+  .summary{
+    margin-top:13px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    background:var(--card); border:1px solid var(--line); border-radius:10px;
+    padding:11px 13px; box-shadow:0 1px 0 rgba(44,27,46,.04), 0 14px 26px -24px rgba(44,27,46,.5);
+  }
+  .tally{display:flex; align-items:center; gap:7px; flex-wrap:wrap; font-size:12px; color:var(--ink-2); letter-spacing:.02em}
+  .tally b{font-family:var(--num); font-size:20px; color:var(--accent); font-weight:600; line-height:1}
+  .tally .sep{color:var(--line-2)}
+  .ref{font-size:11.5px; color:var(--ink-3); letter-spacing:.01em; display:flex; align-items:center; gap:5px; flex-wrap:wrap}
+  .ref a{
+    color:var(--accent); font-weight:600; text-decoration:none; border-bottom:1px solid var(--line-2);
+    padding-bottom:1px;
+  }
+  .rule{margin-top:14px; border-top:1.5px solid var(--ink); border-bottom:.6px solid var(--ink); height:3px; opacity:.7}
+
+  /* ── 검색·필터 ─────────────────────────── */
+  .tools{margin-top:18px; background:var(--card); border:1px solid var(--line); border-radius:10px;
+    padding:12px; box-shadow:0 1px 0 rgba(44,27,46,.04), 0 14px 26px -24px rgba(44,27,46,.5)}
+  .field{position:relative}
+  .field svg{position:absolute; left:12px; top:50%; transform:translateY(-50%); width:15px; height:15px; color:var(--ink-3); pointer-events:none}
+  .field input{
+    width:100%; border:1px solid var(--line-2); background:var(--paper); border-radius:999px;
+    padding:10px 14px 10px 35px; font:inherit; font-size:13.5px; color:var(--ink); outline:none;
+    -webkit-appearance:none; appearance:none;
+  }
+  .field input::placeholder{color:var(--ink-3)}
+  .field input:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+  .selects{display:flex; gap:8px; margin-top:9px}
+  .sel{flex:1; min-width:0; display:flex; flex-direction:column; gap:3px}
+  .sel span{font-size:10.5px; letter-spacing:.08em; color:var(--ink-3); padding-left:3px}
+  .sel select{
+    width:100%; border:1px solid var(--line-2); background:var(--paper); color:var(--ink);
+    border-radius:8px; padding:8px 26px 8px 10px; font:inherit; font-size:13px; outline:none;
+    -webkit-appearance:none; appearance:none;
+    background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238D7B90' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 8px center; background-size:14px;
+  }
+  .sel select:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+  .chiplabel{margin:12px 2px 0; font-size:10.5px; letter-spacing:.1em; color:var(--ink-3)}
+  .chips{display:flex; gap:6px; flex-wrap:wrap; padding:6px 1px 2px; margin:0 -1px}
+  .chip{
+    flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; cursor:pointer;
+    border:1px solid var(--line-2); background:transparent; color:var(--ink-2); border-radius:999px;
+    padding:6px 11px; font-size:12.5px; line-height:1.2; letter-spacing:.01em;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .chip[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:var(--on-accent)}
+  .countline{margin:10px 2px 0; font-size:11.5px; color:var(--ink-3); letter-spacing:.02em}
+  .countline b{color:var(--ink-2); font-weight:600}
+
+  /* ── 카드 그리드 ───────────────────────── */
+  .grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:12px}
+  .grid:empty{margin-top:0}
+  @media (min-width:520px){ .grid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px} }
+  @media (min-width:760px){ .grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  .card{
+    display:flex; flex-direction:column; padding:0; text-align:left; font:inherit; color:inherit; cursor:pointer;
+    background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; min-width:0;
+    box-shadow:0 1px 0 rgba(44,27,46,.04), 0 12px 22px -20px rgba(44,27,46,.48);
+    transition:transform .14s ease, border-color .14s ease;
+  }
+  .card:active{transform:scale(.985); border-color:var(--accent)}
+  .card .thumb{position:relative; display:block; width:100%; aspect-ratio:1/1; background:var(--paper-2); overflow:hidden}
+  .card .thumb img{width:100%; height:100%; object-fit:cover; display:block}
+  .noimg{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+    background:
+      radial-gradient(circle at 22% 18%, rgba(255,255,255,.85), transparent 46%),
+      radial-gradient(circle at 80% 84%, rgba(107,45,92,.16), transparent 52%),
+      var(--paper-2);
+    color:var(--line-2);
+  }
+  .noimg svg{width:44px; height:44px; opacity:.95; color:var(--accent)}
+  .noimg em{font-style:normal; font-size:10.5px; letter-spacing:.06em; color:var(--ink-3); font-family:var(--serif)}
+  .card .plate{display:block; padding:8px 9px 10px; border-top:1px solid var(--line)}
+  .card .nm{
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+    font-family:var(--serif); font-size:14px; line-height:1.28; word-break:keep-all;
+  }
+  .card .en{margin-top:2px; font-family:var(--num); font-size:11px; letter-spacing:.03em; color:var(--ink-3);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .badges{display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; min-height:17px}
+  .badge{
+    display:inline-flex; align-items:center; gap:4px; font-size:10px; line-height:1; letter-spacing:.02em;
+    border-radius:999px; padding:4px 7px; border:1px solid var(--line-2); color:var(--ink-2); background:var(--paper);
+    white-space:nowrap;
+  }
+  .badge.rip{background:var(--accent-soft); border-color:transparent; color:var(--accent-2); font-weight:600}
+  .badge.flav{font-family:var(--num); letter-spacing:.03em}
+  .badge.qty b{font-family:var(--num); font-weight:600; font-size:11px}
+  .empty{margin-top:22px; padding:30px 14px 32px; text-align:center; color:var(--ink-2); font-size:13px; line-height:1.75;
+    background:var(--card); border:1px dashed var(--line-2); border-radius:12px; display:none}
+  .empty.on{display:block}
+  .empty svg{width:46px; height:46px; color:var(--accent); display:block; margin:0 auto 8px}
+  .empty b{display:block; font-family:var(--serif); font-size:15px; color:var(--ink); margin-bottom:2px}
+  .empty small{display:block; margin-top:8px; font-size:11px; color:var(--ink-3)}
+
+  .foot{margin-top:28px; padding-top:13px; border-top:1px solid var(--line); font-size:11px; color:var(--ink-3); line-height:1.7}
+  .foot b{color:var(--ink-2); font-weight:600}
+  .foot a{color:var(--accent); text-decoration:none; font-weight:600}
+
+  /* ── 상세 시트 ─────────────────────────── */
+  .sheet{position:fixed; inset:0; z-index:60; display:none}
+  .sheet.open{display:flex; align-items:flex-end; justify-content:center}
+  @media (min-width:700px){ .sheet.open{align-items:center; padding:24px} }
+  .sheet .veil{position:absolute; inset:0; background:rgba(30,14,28,.48); backdrop-filter:blur(3px)}
+  .sheet-panel{
+    position:relative; width:100%; max-width:540px; max-height:92vh; overflow:auto; -webkit-overflow-scrolling:touch;
+    background:var(--paper); border:1px solid var(--line); border-radius:16px 16px 0 0;
+    padding:6px 16px calc(22px + env(safe-area-inset-bottom));
+    animation:rise .24s cubic-bezier(.2,.8,.2,1);
+  }
+  @media (min-width:700px){ .sheet-panel{border-radius:12px; max-height:88vh; padding-bottom:20px} }
+  @keyframes rise{from{transform:translateY(24px); opacity:.5} to{transform:none; opacity:1}}
+  .grab{width:36px; height:3px; border-radius:3px; background:var(--line-2); margin:4px auto 11px}
+  .xbtn{
+    position:absolute; right:10px; top:10px; width:32px; height:32px; border-radius:50%;
+    border:1px solid var(--line-2); background:var(--card); color:var(--ink-2); cursor:pointer;
+    display:grid; place-items:center; z-index:3;
+  }
+  .xbtn svg{width:13px; height:13px}
+  .hero{position:relative; border-radius:8px; overflow:hidden; background:var(--paper-2); aspect-ratio:4/3}
+  .hero img{width:100%; height:100%; object-fit:cover; display:block}
+  .hero .noimg svg{width:64px; height:64px}
+  .card-top{display:flex; align-items:center; gap:7px; margin:16px 0 0; font-family:var(--num);
+    font-size:11px; letter-spacing:.16em; color:var(--ink-3)}
+  .card-top .rule2{flex:1; height:1px; background:var(--line)}
+  .sheet-panel h2{font-size:25px; line-height:1.18; margin-top:6px; padding-right:30px; word-break:keep-all}
+  .sheet-en{margin-top:2px; font-family:var(--num); font-size:13px; letter-spacing:.05em; color:var(--ink-3)}
+  .pills{display:flex; flex-wrap:wrap; gap:5px; margin-top:9px}
+  .pill{font-size:10.5px; letter-spacing:.03em; color:var(--ink-2); border:1px solid var(--line-2);
+    border-radius:999px; padding:3px 8px; font-family:var(--serif)}
+  .pill.hot{background:var(--accent-soft); border-color:transparent; color:var(--accent-2); font-family:var(--num); font-weight:600; letter-spacing:.05em}
+  .specs{margin-top:15px; border-top:1px solid var(--line)}
+  .spec{display:flex; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); align-items:baseline}
+  .spec .k{flex:0 0 82px; font-size:10.5px; letter-spacing:.07em; color:var(--ink-3)}
+  .spec .v{flex:1; font-size:13px; display:flex; align-items:center; gap:5px; flex-wrap:wrap; word-break:keep-all}
+  .spec .v.dim{color:var(--ink-3)}
+  .spec .v .sw{width:10px; height:10px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(0,0,0,.16); flex:0 0 auto}
+  .feat{margin-top:15px; font-family:var(--serif); font-size:13.5px; line-height:1.78; color:var(--ink-2);
+    white-space:pre-wrap; word-break:keep-all}
+  .feat .cap{display:block; font-family:var(--sans); font-size:10.5px; letter-spacing:.1em;
+    color:var(--ink-3); margin-bottom:4px}
+  .gobtn{
+    display:flex; align-items:center; justify-content:center; gap:6px; margin-top:13px;
+    padding:11px 14px; border-radius:10px; text-decoration:none; font-weight:600;
+    font-size:13.5px; letter-spacing:.01em; color:var(--on-accent); background:var(--accent);
+    border:1px solid transparent; box-shadow:0 12px 20px -16px rgba(78,31,69,.85);
+  }
+  .gobtn:active{transform:translateY(1px); background:var(--accent-2)}
+  .hintline{margin-top:12px; font-size:11px; color:var(--ink-3); line-height:1.65}
+  body.sheet-on{overflow:hidden}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important; transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-fig" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M50 26 C61 34 72 46 72 60 C72 78 62 90 50 90 C38 90 28 78 28 60 C28 46 39 34 50 26 Z"/>
+      <path d="M50 26 C48 20 50 15 54 11"/>
+      <path d="M52 18 C60 9 72 8 82 13 C74 22 62 24 52 20"/>
+      <path d="M42 62 a3 3 0 1 0 .1 0 M56 58 a2.6 2.6 0 1 0 .1 0 M49 72 a2.6 2.6 0 1 0 .1 0 M60 72 a2.2 2.2 0 1 0 .1 0"/>
+    </g>
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></g>
+  </symbol>
+  <symbol id="i-left" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M14.5 5l-7 7 7 7"/>
+  </symbol>
+  <symbol id="i-x" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+  </symbol>
+</svg>
+
+<div class="page">
+  <div class="topbar">
+    <a class="back" id="back-link" href="../"><svg><use href="#i-left"/></svg>다알리아 도감</a>
+    <span class="stamp">Fig Collection</span>
+  </div>
+
+  <header class="mast">
+    <div class="kicker"><svg><use href="#i-fig"/></svg>Fig Collection</div>
+    <h1>무화과 보유목록</h1>
+    <p class="lede">자파리여왕이 키우는 무화과 품종을 한눈에 모아 둔 목록이에요. 카드를 누르면 자세한 정보를 볼 수 있어요.</p>
+    <div class="summary">
+      <div class="tally">
+        <span>보유 <b id="total-count">0</b>종</span>
+        <span class="sep">·</span>
+        <span id="built-at">기준일 2026-12-23</span>
+      </div>
+      <div class="ref">참고 도감 <a href="https://rainbowfigfarm.com/" target="_blank" rel="noopener">한국무화과도감 ↗</a></div>
+    </div>
+    <div class="rule"></div>
+  </header>
+
+  <section class="tools" aria-label="검색과 필터">
+    <div class="field">
+      <svg><use href="#i-search"/></svg>
+      <input id="q" type="search" placeholder="한글명·해외품종명·맛 특징 검색" autocomplete="off" enterkeyhint="search" aria-label="한글명·해외품종명·맛 특징 검색">
+    </div>
+    <div class="selects">
+      <label class="sel"><span>보유 형태</span>
+        <select id="f-form" aria-label="보유 형태"></select>
+      </label>
+      <label class="sel"><span>상태</span>
+        <select id="f-status" aria-label="상태"></select>
+      </label>
+    </div>
+    <div class="chiplabel">숙기</div>
+    <div class="chips" id="ripening-chips" role="group" aria-label="숙기 필터"></div>
+    <div class="chiplabel">맛 타입</div>
+    <div class="chips" id="flavor-chips" role="group" aria-label="맛 타입 필터"></div>
+    <div class="countline" id="result-count"></div>
+  </section>
+
+  <main>
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <div class="empty" id="empty">
+      <svg><use href="#i-fig"/></svg>
+      <b id="empty-title">아직 등록된 품종이 없어요.</b>
+      <span id="empty-text">노션에 추가하거나 이름·사진을 보내 주시면 바로 채워져요!</span>
+      <small id="empty-sub"></small>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div><b>자파리여왕 무화과 보유목록</b> · 다알리아 도감은 <a href="../">여기</a>에서 볼 수 있어요.</div>
+    <div>품종 정보는 노션의 무화과 보유목록에서 관리되고, 숙기·과피·과육색·크기·맛·설명은 <a href="https://rainbowfigfarm.com/" target="_blank" rel="noopener">한국무화과도감</a>을 참고해 채워요.</div>
+  </footer>
+</div>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="veil" data-close="1"></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="grab"></div>
+    <button class="xbtn" id="sheet-x" type="button" aria-label="닫기"><svg><use href="#i-x"/></svg></button>
+    <div id="sheet-body"></div>
+  </div>
+</div>
+
+<script type="application/json" id="fig-data">{"v":1,"builtAt":"2026-12-23","count":0,"sourceName":"한국무화과도감","sourceUrl":"https://rainbowfigfarm.com/","sourceCount":607,"items":[]}</script>
+<script>
+(function(){
+  'use strict';
+  var DATA = JSON.parse(document.getElementById('fig-data').textContent);
+  var ITEMS = DATA.items || [];
+  var BUILT = DATA.builtAt || '';
+  var SOURCE = DATA.sourceName || '한국무화과도감';
+  var SOURCE_URL = DATA.sourceUrl || 'https://rainbowfigfarm.com/';
+
+  var RIPENING = ['조생','중생','만생'];
+  var FLAVORS = ['Dark Berry','Honey','Adriatic','Sugar','Bordeaux','Exotic','Other'];
+  var FORMS = ['성목','묘목','삽수','씨앗','기타'];
+  var STATUSES = ['보유 중','삽목 중','나눔 예정','분실/고사'];
+
+  var grid = document.getElementById('grid');
+  var emptyBox = document.getElementById('empty');
+  var qEl = document.getElementById('q');
+  var formEl = document.getElementById('f-form');
+  var statusEl = document.getElementById('f-status');
+  var ripEl = document.getElementById('ripening-chips');
+  var flavEl = document.getElementById('flavor-chips');
+  var countEl = document.getElementById('result-count');
+  var sheet = document.getElementById('sheet');
+  var sheetBody = document.getElementById('sheet-body');
+  var lastFocus = null;
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function norm(s){ return String(s || '').replace(/\s+/g, '').toLowerCase(); }
+  function swColor(t){
+    t = String(t || '');
+    if (/흑|검/.test(t)) return '#3a2a35';
+    if (/보라|자색|자주/.test(t)) return '#7a4276';
+    if (/적|빨|홍/.test(t)) return '#b8404f';
+    if (/녹/.test(t)) return '#6f914f';
+    if (/황|노/.test(t)) return '#d9b34a';
+    if (/갈/.test(t)) return '#8a5a3a';
+    if (/분홍/.test(t)) return '#dc8ea2';
+    if (/호박/.test(t)) return '#d99a4e';
+    if (/딸기/.test(t)) return '#d4576a';
+    return '#c9b6a8';
+  }
+  function swatch(c){ return '<i class="sw" style="background:' + swColor(c) + '"></i>'; }
+  function placeholder(label){
+    return '<span class="noimg"><svg><use href="#i-fig"/></svg><em>' + esc(label || '사진 준비 중') + '</em></span>';
+  }
+  function firstPhoto(it){ return (it.photos && it.photos.length) ? it.photos[0] : ''; }
+
+  document.getElementById('total-count').textContent = String(ITEMS.length);
+  document.getElementById('built-at').textContent = BUILT ? ('기준일 ' + BUILT) : '';
+
+  // ── 필터 UI ──
+  var forms = FORMS.slice(), statuses = STATUSES.slice();
+  ITEMS.forEach(function(it){
+    if (it.form && forms.indexOf(it.form) < 0) forms.push(it.form);
+    if (it.status && statuses.indexOf(it.status) < 0) statuses.push(it.status);
+  });
+  var of = '<option value="">전체</option>';
+  forms.forEach(function(f){ of += '<option value="' + esc(f) + '">' + esc(f) + '</option>'; });
+  formEl.innerHTML = of;
+  var os = '<option value="">전체</option>';
+  statuses.forEach(function(s){ os += '<option value="' + esc(s) + '">' + esc(s) + '</option>'; });
+  statusEl.innerHTML = os;
+
+  var rh = '<button type="button" class="chip" data-ripening="" aria-pressed="true">전체</button>';
+  RIPENING.forEach(function(r){
+    rh += '<button type="button" class="chip" data-ripening="' + esc(r) + '" aria-pressed="false">' + esc(r) + '</button>';
+  });
+  ripEl.innerHTML = rh;
+  var fh = '<button type="button" class="chip" data-flavor="" aria-pressed="true">전체</button>';
+  FLAVORS.forEach(function(f){
+    fh += '<button type="button" class="chip" data-flavor="' + esc(f) + '" aria-pressed="false">' + esc(f) + '</button>';
+  });
+  flavEl.innerHTML = fh;
+
+  var state = { q: '', ripening: '', flavor: '', form: '', status: '' };
+
+  function matches(it){
+    if (state.ripening && it.ripening !== state.ripening) return false;
+    if (state.flavor && it.flavorType !== state.flavor) return false;
+    if (state.form && it.form !== state.form) return false;
+    if (state.status && it.status !== state.status) return false;
+    var nq = norm(state.q);
+    if (nq) {
+      var hay = norm(it.name) + ' ' + norm(it.en) + ' ' + norm(it.flavorNote) + ' ' + norm(it.flavorType);
+      if (hay.indexOf(nq) < 0) return false;
+    }
+    return true;
+  }
+
+  function qtyText(q){ return (q === '' || q == null) ? '' : String(q); }
+
+  function cardHtml(it, idx){
+    var ph = firstPhoto(it);
+    var thumb = ph
+      ? '<span class="thumb"><img src="' + esc(ph) + '" alt="' + esc(it.name) + ' 무화과" loading="lazy" decoding="async" data-fallback="사진 준비 중"></span>'
+      : '<span class="thumb">' + placeholder('사진 준비 중') + '</span>';
+    var badges = '';
+    if (it.ripening) badges += '<span class="badge rip">' + esc(it.ripening) + '</span>';
+    if (it.flavorType && it.flavorType !== '정보 없음') badges += '<span class="badge flav">' + esc(it.flavorType) + '</span>';
+    if (it.form) badges += '<span class="badge">' + esc(it.form) + '</span>';
+    var qt = qtyText(it.qty);
+    if (qt) badges += '<span class="badge qty"><b>' + esc(qt) + '</b>주</span>';
+    if (it.status) badges += '<span class="badge">' + esc(it.status) + '</span>';
+    return '<button type="button" class="card" data-idx="' + idx + '" data-name="' + esc(it.name) +
+      '" data-ripening="' + esc(it.ripening) + '" data-flavor="' + esc(it.flavorType) +
+      '" data-form="' + esc(it.form) + '">' +
+      thumb +
+      '<span class="plate">' +
+        '<span class="nm">' + esc(it.name) + '</span>' +
+        (it.en ? '<span class="en">' + esc(it.en) + '</span>' : '') +
+        '<span class="badges">' + badges + '</span>' +
+      '</span>' +
+    '</button>';
+  }
+
+  function apply(){
+    var shown = [];
+    ITEMS.forEach(function(it, i){ if (matches(it)) shown.push([it, i]); });
+    grid.innerHTML = shown.map(function(pair){ return cardHtml(pair[0], pair[1]); }).join('');
+    grid.setAttribute('data-shown', String(shown.length));
+    if (ITEMS.length === 0) {
+      emptyBox.classList.add('on');
+      document.getElementById('empty-title').textContent = '아직 등록된 품종이 없어요.';
+      document.getElementById('empty-text').textContent = '노션에 추가하거나 이름·사진을 보내 주시면 바로 채워져요!';
+      document.getElementById('empty-sub').textContent = '';
+      countEl.innerHTML = '전체 <b>0</b>종';
+    } else if (shown.length === 0) {
+      emptyBox.classList.add('on');
+      document.getElementById('empty-title').textContent = '조건에 맞는 품종이 없어요.';
+      document.getElementById('empty-text').textContent = '검색어나 필터를 바꿔 보세요.';
+      document.getElementById('empty-sub').textContent = '';
+      countEl.innerHTML = '전체 <b>' + ITEMS.length + '</b>종 중 <b>0</b>종';
+    } else {
+      emptyBox.classList.remove('on');
+      countEl.innerHTML = (shown.length === ITEMS.length)
+        ? '전체 <b>' + ITEMS.length + '</b>종을 보고 있어요'
+        : '전체 ' + ITEMS.length + '종 중 <b>' + shown.length + '</b>종';
+    }
+  }
+
+  qEl.addEventListener('input', function(){ state.q = qEl.value; apply(); });
+  formEl.addEventListener('change', function(){ state.form = formEl.value; apply(); });
+  statusEl.addEventListener('change', function(){ state.status = statusEl.value; apply(); });
+  ripEl.addEventListener('click', function(ev){
+    var btn = ev.target.closest ? ev.target.closest('.chip') : null;
+    if (!btn) return;
+    state.ripening = btn.getAttribute('data-ripening') || '';
+    Array.prototype.forEach.call(ripEl.querySelectorAll('.chip'), function(b){
+      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+    });
+    apply();
+  });
+  flavEl.addEventListener('click', function(ev){
+    var btn = ev.target.closest ? ev.target.closest('.chip') : null;
+    if (!btn) return;
+    state.flavor = btn.getAttribute('data-flavor') || '';
+    Array.prototype.forEach.call(flavEl.querySelectorAll('.chip'), function(b){
+      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+    });
+    apply();
+  });
+
+  // ── 이미지 로드 실패 → placeholder ──
+  function swapToPlaceholder(img){
+    var label = img.getAttribute('data-fallback') || '사진 준비 중';
+    var holder = document.createElement('span');
+    holder.className = 'ph-fallback';
+    holder.style.cssText = 'position:absolute;inset:0;display:block';
+    holder.innerHTML = placeholder(label);
+    var parent = img.parentNode;
+    if (parent) { img.style.display = 'none'; parent.appendChild(holder); }
+  }
+  document.addEventListener('error', function(ev){
+    var t = ev.target;
+    if (t && t.tagName === 'IMG' && t.getAttribute('data-fallback')) swapToPlaceholder(t);
+  }, true);
+
+  // ── 상세 시트 ──
+  function specRow(k, html, dim){
+    return '<div class="spec"><div class="k">' + esc(k) + '</div><div class="v' + (dim ? ' dim' : '') + '">' + html + '</div></div>';
+  }
+  function orDash(v){ return v ? esc(v) : '기록 없음'; }
+
+  function openSheet(it){
+    lastFocus = document.activeElement;
+    var ph = firstPhoto(it);
+    var hero = ph
+      ? '<div class="hero"><img src="' + esc(ph) + '" alt="' + esc(it.name) + ' 무화과" data-fallback="사진 준비 중"></div>'
+      : '<div class="hero">' + placeholder('사진 준비 중') + '</div>';
+    var pills = '';
+    if (it.ripening) pills += '<span class="pill hot">' + esc(it.ripening) + '</span>';
+    if (it.choseong) pills += '<span class="pill">' + esc(it.choseong) + ' 시작</span>';
+    if (it.form) pills += '<span class="pill">' + esc(it.form) + '</span>';
+    var qt = qtyText(it.qty);
+    if (qt) pills += '<span class="pill">' + esc(qt) + '주</span>';
+    if (it.status) pills += '<span class="pill">' + esc(it.status) + '</span>';
+
+    var flavorHtml;
+    if (it.flavorType && it.flavorType !== '정보 없음') {
+      flavorHtml = esc(it.flavorType) + (it.flavorNote ? ' · ' : '');
+    } else { flavorHtml = ''; }
+    if (it.flavorNote) flavorHtml += esc(it.flavorNote);
+    if (!flavorHtml) flavorHtml = '기록 없음';
+
+    var rows = '';
+    rows += specRow('과피색상', it.skin ? (swatch(it.skin) + esc(it.skin)) : '기록 없음', !it.skin);
+    rows += specRow('과육색상', it.flesh ? (swatch(it.flesh) + esc(it.flesh)) : '기록 없음', !it.flesh);
+    rows += specRow('열매크기', orDash(it.size), !it.size);
+    rows += specRow('과중', orDash(it.weight), !it.weight);
+    rows += specRow('맛', flavorHtml, !flavorHtml || flavorHtml === '기록 없음');
+    rows += specRow('보유 형태', orDash(it.form), !it.form);
+    rows += specRow('수량', qt ? esc(qt + '주') : '미입력', !qt);
+    rows += specRow('상태', orDash(it.status), !it.status);
+
+    var desc = it.desc
+      ? '<div class="feat"><span class="cap">품종 상세설명</span>' + esc(it.desc) + '</div>'
+      : '';
+    var goLink = it.sourceUrl
+      ? '<a class="gobtn" id="go-source" href="' + esc(it.sourceUrl) + '" target="_blank" rel="noopener">' + esc(SOURCE) + '에서 보기 →</a>'
+      : '';
+    var hint = '숙기·과피·과육색·크기·맛·설명은 참고 도감(' + esc(SOURCE) + ')에서 가져온 내용이에요. 비어 있는 항목은 아직 기록이 없는 것이에요.';
+
+    sheetBody.innerHTML =
+      hero +
+      '<div class="card-top"><span>MY FIG</span><span class="rule2"></span><span>' + (it.choseong ? esc(it.choseong) : '') + '</span></div>' +
+      '<h2 id="sheet-title">' + esc(it.name) + '</h2>' +
+      (it.en ? '<div class="sheet-en">' + esc(it.en) + '</div>' : '') +
+      '<div class="pills">' + pills + '</div>' +
+      '<div class="specs">' + rows + '</div>' +
+      desc +
+      goLink +
+      '<div class="hintline">' + hint + '</div>';
+
+    sheet.classList.add('open');
+    sheet.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('sheet-on');
+    var xb = document.getElementById('sheet-x');
+    if (xb) xb.focus();
+  }
+
+  function closeSheet(){
+    sheet.classList.remove('open');
+    sheet.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('sheet-on');
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch(e){} }
+  }
+
+  grid.addEventListener('click', function(ev){
+    var card = ev.target.closest ? ev.target.closest('.card') : null;
+    if (!card) return;
+    var idx = parseInt(card.getAttribute('data-idx'), 10);
+    if (!isNaN(idx) && ITEMS[idx]) openSheet(ITEMS[idx]);
+  });
+  sheet.addEventListener('click', function(ev){
+    if (ev.target.getAttribute && ev.target.getAttribute('data-close')) closeSheet();
+  });
+  document.getElementById('sheet-x').addEventListener('click', closeSheet);
+  document.addEventListener('keydown', function(ev){
+    if (ev.key === 'Escape' && sheet.classList.contains('open')) closeSheet();
+  });
+
+  apply();
+})();
+</script>
+</body>
+</html>
