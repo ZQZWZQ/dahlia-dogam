@@ -125,6 +125,13 @@
   .card:active{transform:scale(.985); border-color:var(--accent)}
   .card .thumb{position:relative; display:block; width:100%; aspect-ratio:1/1; background:var(--paper-2); overflow:hidden}
   .card .thumb img{width:100%; height:100%; object-fit:cover; display:block}
+  .card .pbadge{
+    position:absolute; right:6px; bottom:6px; display:inline-flex; align-items:center; gap:3px;
+    font-family:var(--num); font-size:10.5px; letter-spacing:.03em; line-height:1;
+    color:#FFF9F2; background:rgba(30,14,28,.62); border-radius:999px; padding:4px 7px;
+    -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px);
+  }
+  .card .pbadge svg{width:11px; height:11px; display:block}
   .noimg{
     position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
     background:
@@ -183,8 +190,28 @@
   }
   .xbtn svg{width:13px; height:13px}
   .hero{position:relative; border-radius:8px; overflow:hidden; background:var(--paper-2); aspect-ratio:4/3}
+  .hero-slide{position:absolute; inset:0; display:none}
+  .hero-slide.on{display:block}
   .hero img{width:100%; height:100%; object-fit:cover; display:block}
   .hero .noimg svg{width:64px; height:64px}
+  .gnav{
+    position:absolute; top:50%; transform:translateY(-50%); width:34px; height:34px; border-radius:50%;
+    border:1px solid rgba(255,249,242,.55); background:rgba(30,14,28,.46); color:#FFF9F2; cursor:pointer;
+    display:grid; place-items:center; z-index:2; -webkit-tap-highlight-color:transparent;
+  }
+  .gnav:active{background:rgba(30,14,28,.7)}
+  .gnav.prev{left:8px}
+  .gnav.next{right:8px}
+  .gnav.next svg{transform:rotate(180deg)}
+  .gnav svg{width:15px; height:15px}
+  .gcount{
+    position:absolute; right:9px; bottom:9px; z-index:2; font-family:var(--num); font-size:11px;
+    letter-spacing:.08em; color:#FFF9F2; background:rgba(30,14,28,.58); border-radius:999px; padding:3px 9px;
+    line-height:1.35;
+  }
+  .gdots{display:flex; justify-content:center; align-items:center; gap:6px; margin-top:8px; min-height:7px}
+  .gdot{width:7px; height:7px; border-radius:999px; border:0; padding:0; background:var(--line-2); cursor:pointer}
+  .gdot.on{width:18px; background:var(--accent)}
   .card-top{display:flex; align-items:center; gap:7px; margin:16px 0 0; font-family:var(--num);
     font-size:11px; letter-spacing:.16em; color:var(--ink-3)}
   .card-top .rule2{flex:1; height:1px; background:var(--line)}
@@ -234,6 +261,11 @@
   </symbol>
   <symbol id="i-x" viewBox="0 0 24 24">
     <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+  </symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/>
+    </g>
   </symbol>
 </svg>
 
@@ -303,7 +335,7 @@
   </div>
 </div>
 
-<script type="application/json" id="fig-data">{"v":1,"builtAt":"2026-12-23","count":1,"sourceName":"한국무화과도감","sourceUrl":"https://rainbowfigfarm.com/","sourceCount":607,"items":[{"id":"43f2da79-7796-81bf-b965-cdc5c191f10b","name":"바탈리아그린","en":"Battaglia Green","choseong":"ㅂ","ripening":"중생","skin":"선명한 녹색","flesh":"진한 적색(녹색 무화과치고 어두운 속살)","size":"중과 (DB: 'medium-sized')","weight":"(추정) 약 40~60g","flavorType":"Adriatic","flavorNote":"균형 잡힌 단맛 + 은은한 베리","desc":"미국 도입종, 내한성 좋음","photos":["photos/43f2da79-7796-81bf-b965-cdc5c191f10b.jpg"],"form":"삽수","qty":5,"status":"삽목 중","sourceUrl":"https://www.figdatabase.com/variety-details/26/battaglia-green"}]}</script>
+<script type="application/json" id="fig-data">{"v":1,"builtAt":"2026-12-23","count":1,"sourceName":"한국무화과도감","sourceUrl":"https://rainbowfigfarm.com/","sourceCount":607,"items":[{"id":"43f2da79-7796-81bf-b965-cdc5c191f10b","name":"바탈리아그린","en":"Battaglia Green","choseong":"ㅂ","ripening":"중생","skin":"선명한 녹색","flesh":"진한 적색(녹색 무화과치고 어두운 속살)","size":"중과 (DB: 'medium-sized')","weight":"(추정) 약 40~60g","flavorType":"Adriatic","flavorNote":"균형 잡힌 단맛 + 은은한 베리","desc":"미국 도입종, 내한성 좋음","photos":["photos/43f2da79-7796-81bf-b965-cdc5c191f10b_fruit.jpg","photos/43f2da79-7796-81bf-b965-cdc5c191f10b.jpg"],"form":"삽수","qty":5,"status":"삽목 중","sourceUrl":"https://www.figdatabase.com/variety-details/26/battaglia-green"}]}</script>
 <script>
 (function(){
   'use strict';
@@ -401,8 +433,10 @@
 
   function cardHtml(it, idx){
     var ph = firstPhoto(it);
+    var nPh = (it.photos || []).length;
+    var pbadge = nPh > 1 ? '<span class="pbadge" aria-label="사진 ' + nPh + '장"><svg><use href="#i-photo"/></svg>' + nPh + '</span>' : '';
     var thumb = ph
-      ? '<span class="thumb"><img src="' + esc(ph) + '" alt="' + esc(it.name) + ' 무화과" loading="lazy" decoding="async" data-fallback="사진 준비 중"></span>'
+      ? '<span class="thumb"><img src="' + esc(ph) + '" alt="' + esc(it.name) + ' 무화과" loading="lazy" decoding="async" data-fallback="사진 준비 중">' + pbadge + '</span>'
       : '<span class="thumb">' + placeholder('사진 준비 중') + '</span>';
     var badges = '';
     if (it.ripening) badges += '<span class="badge rip">' + esc(it.ripening) + '</span>';
@@ -491,12 +525,64 @@
   }
   function orDash(v){ return v ? esc(v) : '기록 없음'; }
 
+  var gPhotos = [];
+  var gIdx = 0;
+
+  function galleryHtml(it){
+    var phs = (it.photos || []);
+    gPhotos = phs.slice();
+    gIdx = 0;
+    if (!phs.length) return '<div class="hero">' + placeholder('사진 준비 중') + '</div>';
+    var slides = phs.map(function(p, i){
+      return '<div class="hero-slide' + (i === 0 ? ' on' : '') + '" data-i="' + i + '">' +
+        '<img src="' + esc(p) + '" alt="' + esc(it.name) + ' 무화과 사진 ' + (i + 1) + '/' + phs.length +
+        '" data-fallback="사진 준비 중"' + (i === 0 ? '' : ' loading="lazy"') + '></div>';
+    }).join('');
+    if (phs.length === 1) return '<div class="hero" id="hero">' + slides + '</div>';
+    var nav = '<button type="button" class="gnav prev" data-step="-1" aria-label="이전 사진"><svg><use href="#i-left"/></svg></button>' +
+              '<button type="button" class="gnav next" data-step="1" aria-label="다음 사진"><svg><use href="#i-left"/></svg></button>' +
+              '<span class="gcount" id="g-count">1 / ' + phs.length + '</span>';
+    var dots = '<div class="gdots" id="g-dots">' + phs.map(function(p, i){
+      return '<button type="button" class="gdot' + (i === 0 ? ' on' : '') + '" data-i="' + i +
+        '" aria-label="사진 ' + (i + 1) + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '"></button>';
+    }).join('') + '</div>';
+    return '<div class="hero" id="hero">' + slides + nav + '</div>' + dots;
+  }
+
+  function fitHero(){
+    var hero = document.getElementById('hero');
+    if (!hero) return;
+    var cur = hero.querySelector('.hero-slide.on img');
+    if (cur && cur.complete && cur.naturalWidth && cur.naturalHeight) {
+      var r = cur.naturalWidth / cur.naturalHeight;
+      r = Math.max(0.72, Math.min(1.5, r));
+      hero.style.aspectRatio = r.toFixed(3);
+    }
+  }
+
+  function showPhoto(i){
+    if (!gPhotos.length) return;
+    var n = gPhotos.length;
+    gIdx = ((i % n) + n) % n;
+    var hero = document.getElementById('hero');
+    if (!hero) return;
+    Array.prototype.forEach.call(hero.querySelectorAll('.hero-slide'), function(sl){
+      sl.classList.toggle('on', parseInt(sl.getAttribute('data-i'), 10) === gIdx);
+    });
+    var cnt = document.getElementById('g-count');
+    if (cnt) cnt.textContent = (gIdx + 1) + ' / ' + n;
+    Array.prototype.forEach.call(document.querySelectorAll('#g-dots .gdot'), function(d){
+      var on = parseInt(d.getAttribute('data-i'), 10) === gIdx;
+      d.classList.toggle('on', on);
+      d.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    hero.style.aspectRatio = '';
+    fitHero();
+  }
+
   function openSheet(it){
     lastFocus = document.activeElement;
-    var ph = firstPhoto(it);
-    var hero = ph
-      ? '<div class="hero"><img src="' + esc(ph) + '" alt="' + esc(it.name) + ' 무화과" data-fallback="사진 준비 중"></div>'
-      : '<div class="hero">' + placeholder('사진 준비 중') + '</div>';
+    var hero = galleryHtml(it);
     var pills = '';
     if (it.ripening) pills += '<span class="pill hot">' + esc(it.ripening) + '</span>';
     if (it.choseong) pills += '<span class="pill">' + esc(it.choseong) + ' 시작</span>';
@@ -544,6 +630,7 @@
     sheet.classList.add('open');
     sheet.setAttribute('aria-hidden', 'false');
     document.body.classList.add('sheet-on');
+    fitHero();
     var xb = document.getElementById('sheet-x');
     if (xb) xb.focus();
   }
@@ -565,9 +652,39 @@
     if (ev.target.getAttribute && ev.target.getAttribute('data-close')) closeSheet();
   });
   document.getElementById('sheet-x').addEventListener('click', closeSheet);
-  document.addEventListener('keydown', function(ev){
-    if (ev.key === 'Escape' && sheet.classList.contains('open')) closeSheet();
+  sheet.addEventListener('click', function(ev){
+    if (!sheet.classList.contains('open')) return;
+    var t = ev.target;
+    var stepBtn = t.closest ? t.closest('.gnav') : null;
+    if (stepBtn) { showPhoto(gIdx + parseInt(stepBtn.getAttribute('data-step'), 10)); return; }
+    var dot = t.closest ? t.closest('.gdot') : null;
+    if (dot) { showPhoto(parseInt(dot.getAttribute('data-i'), 10)); return; }
   });
+  document.addEventListener('load', function(ev){
+    var t = ev.target;
+    if (t && t.tagName === 'IMG' && t.closest && t.closest('#hero')) fitHero();
+  }, true);
+  document.addEventListener('keydown', function(ev){
+    if (!sheet.classList.contains('open')) return;
+    if (ev.key === 'Escape') { closeSheet(); return; }
+    if (gPhotos.length > 1 && ev.key === 'ArrowLeft') { showPhoto(gIdx - 1); }
+    if (gPhotos.length > 1 && ev.key === 'ArrowRight') { showPhoto(gIdx + 1); }
+  });
+  // 좌우 스와이프로 사진 넘기기
+  var swipeX = null, swipeY = null;
+  sheet.addEventListener('touchstart', function(ev){
+    if (!gPhotos.length || gPhotos.length < 2 || !ev.touches || ev.touches.length !== 1) { swipeX = null; return; }
+    var t = ev.target;
+    if (!(t.closest && t.closest('#hero'))) { swipeX = null; return; }
+    swipeX = ev.touches[0].clientX; swipeY = ev.touches[0].clientY;
+  }, {passive: true});
+  sheet.addEventListener('touchend', function(ev){
+    if (swipeX === null || !ev.changedTouches || !ev.changedTouches.length) return;
+    var dx = ev.changedTouches[0].clientX - swipeX;
+    var dy = ev.changedTouches[0].clientY - swipeY;
+    swipeX = null; swipeY = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) showPhoto(gIdx + (dx < 0 ? 1 : -1));
+  }, {passive: true});
 
   apply();
 })();
