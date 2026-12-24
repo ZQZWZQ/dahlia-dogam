@@ -1,0 +1,27 @@
+{
+  "id": "/dahlia-dogam/2027/",
+  "name": "2027 텃밭 작물 목록",
+  "short_name": "2027 텃밭",
+  "description": "제주 영평동 공동 텃밭 2027 작물 목록",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/dahlia-dogam/2027/",
+  "scope": "/dahlia-dogam/2027/",
+  "display": "standalone",
+  "background_color": "#E8F5E9",
+  "theme_color": "#E8F5E9",
+  "icons": [
+    {
+      "src": "../icons/garden-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icons/garden-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

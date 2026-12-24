@@ -1,0 +1,27 @@
+{
+  "id": "/dahlia-dogam/my/",
+  "name": "자파리여왕 다알리아 보유목록",
+  "short_name": "내 다알리아",
+  "description": "자파리여왕이 가진 다알리아 목록",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/dahlia-dogam/my/",
+  "scope": "/dahlia-dogam/my/",
+  "display": "standalone",
+  "background_color": "#FFF3E0",
+  "theme_color": "#FFF3E0",
+  "icons": [
+    {
+      "src": "../icons/my-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icons/my-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

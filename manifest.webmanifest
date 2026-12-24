@@ -1,0 +1,27 @@
+{
+  "id": "/dahlia-dogam/",
+  "name": "다알리아 도감 · 꽃찾기",
+  "short_name": "다알리아 도감",
+  "description": "다알리아 품종 도감과 사진으로 꽃찾기",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/dahlia-dogam/",
+  "scope": "/dahlia-dogam/",
+  "display": "standalone",
+  "background_color": "#FCE4EC",
+  "theme_color": "#FCE4EC",
+  "icons": [
+    {
+      "src": "icons/dogam-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/dogam-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
