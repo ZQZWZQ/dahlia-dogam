@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-24T09:10:38+09:00",
- "count": 475,
+ "updated_at": "2026-12-24T11:06:19+09:00",
+ "count": 507,
  "catalog_url": "https://zqzwzq.github.io/dahlia-dogam/",
  "items": [
   {
@@ -673,6 +673,21 @@
    "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4392da79-7796-81e2-a142-ead7f8687458"
   },
   {
+   "id": "4402da79-7796-8107-9ca4-fe0ea00b48d4",
+   "name": "다즐링썬(까망네정원 블로그)",
+   "initial": "ㄷ",
+   "form": "",
+   "colors": [],
+   "height": "",
+   "flower_size": "",
+   "multiflora": false,
+   "features": "",
+   "source": "까망네정원",
+   "source_url": "https://blog.naver.com/0505yis/223895310784",
+   "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4402da79-7796-8107-9ca4-fe0ea00b48d4.jpg",
+   "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4402da79-7796-8107-9ca4-fe0ea00b48d4"
+  },
+  {
    "id": "4392da79-7796-811f-9d99-caa7485795c8",
    "name": "다크스피릿1(꽃친구 블로그)",
    "initial": "ㄷ",
@@ -980,6 +995,36 @@
    "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4392da79-7796-81d8-a164-d9711a591b07"
   },
   {
+   "id": "4402da79-7796-8142-b726-f74e256562ec",
+   "name": "도이퉁프리티(노마드 부싯돌 블로그)",
+   "initial": "ㄷ",
+   "form": "",
+   "colors": [],
+   "height": "",
+   "flower_size": "",
+   "multiflora": false,
+   "features": "",
+   "source": "노마드 부싯돌",
+   "source_url": "https://blog.naver.com/bucidol2/223950459983",
+   "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4402da79-7796-8142-b726-f74e256562ec.jpg",
+   "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4402da79-7796-8142-b726-f74e256562ec"
+  },
+  {
+   "id": "4402da79-7796-8165-bc96-ca812ed06830",
+   "name": "드림캡쳐(꽃친구 블로그)",
+   "initial": "ㄷ",
+   "form": "",
+   "colors": [],
+   "height": "",
+   "flower_size": "",
+   "multiflora": false,
+   "features": "별칭: 드림켑쳐 (2026 보유리스트 표기)",
+   "source": "꽃친구",
+   "source_url": "https://blog.naver.com/flower_mt/224442231467",
+   "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4402da79-7796-8165-bc96-ca812ed06830.jpg",
+   "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4402da79-7796-8165-bc96-ca812ed06830"
+  },
+  {
    "id": "4382da79-7796-81e4-a41e-c7c3b8d420bc",
    "name": "등륜1(리치골드)",
    "initial": "ㄷ",
@@ -1065,6 +1110,21 @@
    "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4392da79-7796-815e-a76d-c4993cac519a"
   },
   {
+   "id": "4402da79-7796-8108-b1bf-d1396c25346f",
+   "name": "라루나(꽃친구 블로그)",
+   "initial": "ㄹ",
+   "form": "",
+   "colors": [],
+   "height": "",
+   "flower_size": "",
+   "multiflora": false,
+   "features": "",
+   "source": "꽃친구",
+   "source_url": "https://blog.naver.com/flower_mt/224442231467",
+   "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4402da79-7796-8108-b1bf-d1396c25346f.jpg",
+   "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4402da79-7796-8108-b1bf-d1396c25346f"
+  },
+  {
    "id": "4392da79-7796-8121-b29f-e3ea5f5f1e77",
    "name": "라벤더러플(꽃친구 블로그)",
    "initial": "ㄹ",
@@ -1097,6 +1157,81 @@
    "source_url": "https://cafe.naver.com/f-e/cafes/31472852/articles/555",
    "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4382da79-7796-813d-bae0-e59f716e3b0c.jpg",
    "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4382da79-7796-813d-bae0-e59f716e3b0c"
+  },
+  {
+   "id": "4402da79-7796-817c-b5de-f5ef95d5ce25",
+   "name": "라벨라마기오르펀로즈바이칼라(꽃친구 블로그)",
+   "initial": "ㄹ",
+   "form": "",
+   "colors": [],
+   "height": "",
+   "flower_size": "",
+   "multiflora": false,
+   "features": "별칭: 라벨라마조레 페로즈 바이칼라",
+   "source": "꽃친구",
+   "source_url": "https://blog.naver.com/flower_mt/224442273318",
+   "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4402da79-7796-817c-b5de-f5ef95d5ce25.jpg",
+   "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4402da79-7796-817c-b5de-f5ef95d5ce25"
+  },
+  {
+   "id": "4402da79-7796-8150-9de1-fe9aae2b9fa6",
+   "name": "라벨라마조레화이어(노마의 정원 블로그)",
+   "initial": "ㄹ",
+   "form": "",
+   "colors": [],
+   "height": "",
+   "flower_size": "",
+   "multiflora": false,
+   "features": "노마의 정원 기록에서 \"라벨라마조레화이어\"라는 이름으로 수정",
+   "source": "노마의 정원",
+   "source_url": "https://blog.naver.com/0623kjhw/224347548169",
+   "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4402da79-7796-8150-9de1-fe9aae2b9fa6.jpg",
+   "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4402da79-7796-8150-9de1-fe9aae2b9fa6"
+  },
+  {
+   "id": "4402da79-7796-814e-aa26-c2ee92b4389a",
+   "name": "라벨라미디오펀옐로우(꽃친구 블로그)",
+   "initial": "ㄹ",
+   "form": "",
+   "colors": [],
+   "height": "",
+   "flower_size": "",
+   "multiflora": false,
+   "features": "별칭: 라벨라미디오펀옐로",
+   "source": "꽃친구",
+   "source_url": "https://blog.naver.com/flower_mt/224442273318",
+   "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4402da79-7796-814e-aa26-c2ee92b4389a.jpg",
+   "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4402da79-7796-814e-aa26-c2ee92b4389a"
+  },
+  {
+   "id": "4402da79-7796-8151-8fe0-dabd675ffce1",
+   "name": "라벨라펀파스텔(꽃친구 블로그)",
+   "initial": "ㄹ",
+   "form": "",
+   "colors": [],
+   "height": "",
+   "flower_size": "",
+   "multiflora": false,
+   "features": "",
+   "source": "꽃친구",
+   "source_url": "https://blog.naver.com/flower_mt/224442273318",
+   "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4402da79-7796-8151-8fe0-dabd675ffce1.jpg",
+   "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4402da79-7796-8151-8fe0-dabd675ffce1"
+  },
+  {
+   "id": "4402da79-7796-81ca-b1d7-f649c23dc207",
+   "name": "라벨라피콜로옐로우(꽃친구 블로그)",
+   "initial": "ㄹ",
+   "form": "",
+   "colors": [],
+   "height": "",
+   "flower_size": "",
+   "multiflora": false,
+   "features": "",
+   "source": "꽃친구",
+   "source_url": "https://blog.naver.com/flower_mt/224442273318",
+   "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4402da79-7796-81ca-b1d7-f649c23dc207.jpg",
+   "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4402da79-7796-81ca-b1d7-f649c23dc207"
   },
   {
    "id": "4392da79-7796-8150-8baa-f81ada7f6db1",
@@ -1992,6 +2127,66 @@
    "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4392da79-7796-81c8-ba2b-cd1d615816e0"
   },
   {
+   "id": "4402da79-7796-81c7-a25a-c55ee6926098",
+   "name": "맥시샐리나스(꽃친구 블로그)",
+   "initial": "ㅁ",
+   "form": "",
+   "colors": [],
+   "height": "",
+   "flower_size": "",
+   "multiflora": false,
+   "features": "",
+   "source": "꽃친구",
+   "source_url": "https://blog.naver.com/flower_mt/224442231467",
+   "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4402da79-7796-81c7-a25a-c55ee6926098.jpg",
+   "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4402da79-7796-81c7-a25a-c55ee6926098"
+  },
+  {
+   "id": "4402da79-7796-81b4-8097-df69cebfc933",
+   "name": "맥시카스틸로(꽃친구 블로그)",
+   "initial": "ㅁ",
+   "form": "",
+   "colors": [],
+   "height": "",
+   "flower_size": "",
+   "multiflora": false,
+   "features": "별칭: 춘양보라",
+   "source": "꽃친구",
+   "source_url": "https://blog.naver.com/flower_mt/224442273318",
+   "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4402da79-7796-81b4-8097-df69cebfc933.jpg",
+   "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4402da79-7796-81b4-8097-df69cebfc933"
+  },
+  {
+   "id": "4402da79-7796-81ad-b7ef-da27fc8490ce",
+   "name": "맥시칸쿤(꽃친구 블로그)",
+   "initial": "ㅁ",
+   "form": "",
+   "colors": [],
+   "height": "",
+   "flower_size": "",
+   "multiflora": false,
+   "features": "",
+   "source": "꽃친구",
+   "source_url": "https://blog.naver.com/flower_mt/224442273318",
+   "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4402da79-7796-81ad-b7ef-da27fc8490ce.jpg",
+   "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4402da79-7796-81ad-b7ef-da27fc8490ce"
+  },
+  {
+   "id": "4402da79-7796-81c2-b403-cf0fbd285998",
+   "name": "맥시탐피고(초록빛 블로그)",
+   "initial": "ㅁ",
+   "form": "",
+   "colors": [],
+   "height": "",
+   "flower_size": "",
+   "multiflora": false,
+   "features": "",
+   "source": "초록빛",
+   "source_url": "https://blog.naver.com/isophia/222350704144",
+   "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4402da79-7796-81c2-b403-cf0fbd285998.jpg",
+   "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4402da79-7796-81c2-b403-cf0fbd285998"
+  },
+  {
    "id": "4392da79-7796-8118-9323-d9cd68046ad8",
    "name": "맨하탄아일랜드(꽃친구 블로그)",
    "initial": "ㅁ",
@@ -2102,6 +2297,23 @@
    "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4392da79-7796-8180-875b-fc5c57106ee0"
   },
   {
+   "id": "4402da79-7796-8148-b4a5-d2539e4b0a23",
+   "name": "멜로디핑크(아름다운 정원을 꿈꾸며.. 블로그)",
+   "initial": "ㅁ",
+   "form": "",
+   "colors": [
+    "분홍색"
+   ],
+   "height": "",
+   "flower_size": "",
+   "multiflora": false,
+   "features": "연분홍 꽃. 구근이 잘 생기지 않는다는 언급",
+   "source": "아름다운 정원을 꿈꾸며..",
+   "source_url": "https://blog.naver.com/joh6634/223588353887",
+   "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4402da79-7796-8148-b4a5-d2539e4b0a23.jpg",
+   "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4402da79-7796-8148-b4a5-d2539e4b0a23"
+  },
+  {
    "id": "4392da79-7796-8143-b8de-da73bb148988",
    "name": "모래(꽃친구 블로그)",
    "initial": "ㅁ",
@@ -2170,6 +2382,21 @@
    "source_url": "https://m.blog.naver.com/flower_mt/224045811941",
    "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4392da79-7796-813b-98df-c9ad7c1e727a.jpg",
    "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4392da79-7796-813b-98df-c9ad7c1e727a"
+  },
+  {
+   "id": "4402da79-7796-8147-bae3-f25f0d2df44e",
+   "name": "미렐라(꽃친구 블로그)",
+   "initial": "ㅁ",
+   "form": "",
+   "colors": [],
+   "height": "",
+   "flower_size": "",
+   "multiflora": false,
+   "features": "",
+   "source": "꽃친구",
+   "source_url": "https://blog.naver.com/flower_mt/224338554559",
+   "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4402da79-7796-8147-bae3-f25f0d2df44e.jpg",
+   "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4402da79-7796-8147-bae3-f25f0d2df44e"
   },
   {
    "id": "4392da79-7796-812e-a623-f3aea721e905",
@@ -2265,6 +2492,23 @@
    "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4392da79-7796-812e-94ca-fafe06fbfd9b"
   },
   {
+   "id": "4402da79-7796-8119-8ece-ebb1fea2f0f6",
+   "name": "밀크머랭(노마의 정원 블로그)",
+   "initial": "ㅁ",
+   "form": "",
+   "colors": [
+    "흰색"
+   ],
+   "height": "",
+   "flower_size": "",
+   "multiflora": false,
+   "features": "흰색 꽃이 핑크로 물듦 (노마의 정원 2026.6.19 기록)",
+   "source": "노마의 정원",
+   "source_url": "https://blog.naver.com/0623kjhw/224290628934",
+   "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4402da79-7796-8119-8ece-ebb1fea2f0f6.jpg",
+   "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4402da79-7796-8119-8ece-ebb1fea2f0f6"
+  },
+  {
    "id": "4392da79-7796-8182-a723-d922998da3e0",
    "name": "밍구스랜디(꽃친구 블로그)",
    "initial": "ㅁ",
@@ -2298,6 +2542,24 @@
    "source_url": "https://cafe.naver.com/f-e/cafes/31472852/articles/5841",
    "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4382da79-7796-814a-98e7-d146cd05daae.jpg",
    "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4382da79-7796-814a-98e7-d146cd05daae"
+  },
+  {
+   "id": "4402da79-7796-8114-87cf-e7da52d133b8",
+   "name": "바베트(사랑골 정원/ 사랑골 가든스테이 블로그)",
+   "initial": "ㅂ",
+   "form": "",
+   "colors": [
+    "빨간색",
+    "보라색"
+   ],
+   "height": "90-120",
+   "flower_size": "",
+   "multiflora": false,
+   "features": "깊은 와인 빛과 버건디색이 매력적인 다알리아. 꽃잎이 촘촘하게 겹쳐 둥근 공처럼 피어나며, 가을햇살을 받으면 붉은 빛이 살아나고 그늘에서는 깊은 자주빛이 느껴진다",
+   "source": "사랑골 정원/ 사랑골 가든스테이",
+   "source_url": "https://blog.naver.com/mr4990/224435635254",
+   "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4402da79-7796-8114-87cf-e7da52d133b8.jpg",
+   "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4402da79-7796-8114-87cf-e7da52d133b8"
   },
   {
    "id": "4382da79-7796-81f2-bdd6-c2841604e585",
@@ -2421,6 +2683,21 @@
    "source_url": "https://m.blog.naver.com/flower_mt/224038781548",
    "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4392da79-7796-816a-b306-d71f66fbc261.jpg",
    "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4392da79-7796-816a-b306-d71f66fbc261"
+  },
+  {
+   "id": "4402da79-7796-815a-890d-f1a173b2a375",
+   "name": "바빌론퍼플(꽃수다 블로그)",
+   "initial": "ㅂ",
+   "form": "",
+   "colors": [],
+   "height": "",
+   "flower_size": "",
+   "multiflora": false,
+   "features": "대륜 다알리아. 진한 색감",
+   "source": "꽃수다",
+   "source_url": "https://blog.naver.com/kukhwacha/222471315226",
+   "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4402da79-7796-815a-890d-f1a173b2a375.jpg",
+   "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4402da79-7796-815a-890d-f1a173b2a375"
   },
   {
    "id": "4392da79-7796-8135-b08c-f97778b494f3",
@@ -3086,6 +3363,21 @@
    "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4392da79-7796-81e1-96ad-fb44ab8c696d"
   },
   {
+   "id": "4402da79-7796-81dd-a993-ca29f4b33b5c",
+   "name": "블루보이(손수다혜님의블로그)",
+   "initial": "ㅂ",
+   "form": "",
+   "colors": [],
+   "height": "",
+   "flower_size": "",
+   "multiflora": false,
+   "features": "족히 키가 2m까지도 자란다고 할 정도로 크게 자라며, 화형이 빼곡한 대륜으로 핌",
+   "source": "손수다혜님의블로그",
+   "source_url": "https://blog.naver.com/ekgpqkd1/223629618525",
+   "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4402da79-7796-81dd-a993-ca29f4b33b5c.jpg",
+   "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4402da79-7796-81dd-a993-ca29f4b33b5c"
+  },
+  {
    "id": "4382da79-7796-8184-975a-f1fc266b69f2",
    "name": "블루위시1(단풍나무)",
    "initial": "ㅂ",
@@ -3533,6 +3825,21 @@
    "source_url": "https://m.blog.naver.com/flower_mt/224038808470",
    "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4392da79-7796-8191-ae6e-d01651f76040.jpg",
    "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4392da79-7796-8191-ae6e-d01651f76040"
+  },
+  {
+   "id": "4402da79-7796-81db-a5ec-ee40743e46be",
+   "name": "서울노을(주니진e의 놀이터 블로그)",
+   "initial": "ㅅ",
+   "form": "",
+   "colors": [],
+   "height": "",
+   "flower_size": "",
+   "multiflora": false,
+   "features": "김춘식 육종",
+   "source": "주니진e의 놀이터",
+   "source_url": "https://blog.naver.com/chamr63/224345349254",
+   "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4402da79-7796-81db-a5ec-ee40743e46be.jpg",
+   "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4402da79-7796-81db-a5ec-ee40743e46be"
   },
   {
    "id": "4382da79-7796-813f-b0ee-e2d8c15904cd",
@@ -4233,6 +4540,21 @@
    "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4392da79-7796-8134-88dc-c63b68f01c5a"
   },
   {
+   "id": "4402da79-7796-81c7-8763-fca39fb3891b",
+   "name": "썸머브리즈(꽃친구 블로그)",
+   "initial": "ㅅ",
+   "form": "",
+   "colors": [],
+   "height": "",
+   "flower_size": "",
+   "multiflora": false,
+   "features": "",
+   "source": "꽃친구",
+   "source_url": "https://blog.naver.com/flower_mt/224442231467",
+   "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4402da79-7796-81c7-8763-fca39fb3891b.jpg",
+   "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4402da79-7796-81c7-8763-fca39fb3891b"
+  },
+  {
    "id": "4392da79-7796-8107-a333-c3e30e346840",
    "name": "씨티오브레이던(꽃친구 블로그)",
    "initial": "ㅅ",
@@ -4405,6 +4727,23 @@
    "source_url": "https://m.blog.naver.com/flower_mt/224038848063",
    "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4392da79-7796-8175-a592-e639fb4aa78c.jpg",
    "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4392da79-7796-8175-a592-e639fb4aa78c"
+  },
+  {
+   "id": "4402da79-7796-816d-add1-f39a86e6cc97",
+   "name": "아스펜(고창 김언니의 미소공인중개사 사무소 블로그)",
+   "initial": "ㅇ",
+   "form": "",
+   "colors": [
+    "흰색"
+   ],
+   "height": "",
+   "flower_size": "",
+   "multiflora": false,
+   "features": "아기 이빨처럼 뾰족뾰족한 흰색 다알리아",
+   "source": "고창 김언니의 미소공인중개사 사무소",
+   "source_url": "https://blog.naver.com/hg110305/223152861531",
+   "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4402da79-7796-816d-add1-f39a86e6cc97.jpg",
+   "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4402da79-7796-816d-add1-f39a86e6cc97"
   },
   {
    "id": "43b2da79-7796-812f-bc11-fa2f7a6dafc5",
@@ -4809,6 +5148,21 @@
    "source_url": "https://m.blog.naver.com/flower_mt/224038848063",
    "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4392da79-7796-81a8-9856-c281142a4053.jpg",
    "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4392da79-7796-81a8-9856-c281142a4053"
+  },
+  {
+   "id": "4402da79-7796-8167-9a89-ee104785f370",
+   "name": "엣지오브조이(꽃친구 블로그)",
+   "initial": "ㅇ",
+   "form": "",
+   "colors": [],
+   "height": "",
+   "flower_size": "",
+   "multiflora": false,
+   "features": "",
+   "source": "꽃친구",
+   "source_url": "https://blog.naver.com/flower_mt/224442256709",
+   "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4402da79-7796-8167-9a89-ee104785f370.jpg",
+   "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4402da79-7796-8167-9a89-ee104785f370"
   },
   {
    "id": "4392da79-7796-8151-91c3-fc870b05e46d",
@@ -5837,6 +6191,23 @@
    "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4392da79-7796-81da-af94-d0b63ba9b2a2"
   },
   {
+   "id": "4402da79-7796-8126-a945-e66eb591dbcb",
+   "name": "카르마세레나(꿀토끼네 토끼굴 블로그)",
+   "initial": "ㅋ",
+   "form": "",
+   "colors": [
+    "흰색"
+   ],
+   "height": "",
+   "flower_size": "",
+   "multiflora": false,
+   "features": "화이트폼폼과 카르마세레나의 경계를 오고가는 대형 화이트 다알리아",
+   "source": "꿀토끼네 토끼굴",
+   "source_url": "https://blog.naver.com/hokrap/221689353890",
+   "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4402da79-7796-8126-a945-e66eb591dbcb.jpg",
+   "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4402da79-7796-8126-a945-e66eb591dbcb"
+  },
+  {
    "id": "4382da79-7796-817b-8d68-c6872d347109",
    "name": "카바나바나나1(리치골드)",
    "initial": "ㅋ",
@@ -6282,6 +6653,21 @@
    "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4392da79-7796-81f0-9e61-dcdcb107eaf1"
   },
   {
+   "id": "4402da79-7796-8143-8621-e37985fe6bb4",
+   "name": "켈가이앤(꽃친구 블로그)",
+   "initial": "ㅋ",
+   "form": "",
+   "colors": [],
+   "height": "",
+   "flower_size": "",
+   "multiflora": false,
+   "features": "별칭: 켈가이안, 켈가이엔",
+   "source": "꽃친구",
+   "source_url": "https://blog.naver.com/flower_mt/224442256709",
+   "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4402da79-7796-8143-8621-e37985fe6bb4.jpg",
+   "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4402da79-7796-8143-8621-e37985fe6bb4"
+  },
+  {
    "id": "4382da79-7796-81ce-9a93-c96cf486fd4f",
    "name": "코가네푸부키1(리치골드)",
    "initial": "ㅋ",
@@ -6409,6 +6795,21 @@
    "source_url": "https://m.blog.naver.com/flower_mt/224038899928",
    "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4392da79-7796-8162-8510-f117ce9d5b57.jpg",
    "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4392da79-7796-8162-8510-f117ce9d5b57"
+  },
+  {
+   "id": "4402da79-7796-8120-b719-c8aa718ba447",
+   "name": "코랄아일랜드(꽃친구 블로그)",
+   "initial": "ㅋ",
+   "form": "",
+   "colors": [],
+   "height": "",
+   "flower_size": "",
+   "multiflora": false,
+   "features": "별칭: 유리별",
+   "source": "꽃친구",
+   "source_url": "https://blog.naver.com/flower_mt/224442256709",
+   "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4402da79-7796-8120-b719-c8aa718ba447.jpg",
+   "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4402da79-7796-8120-b719-c8aa718ba447"
   },
   {
    "id": "4392da79-7796-813e-94f2-d04c87de582c",
@@ -7141,6 +7542,21 @@
    "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4392da79-7796-81cd-8c08-f1ccf1820580"
   },
   {
+   "id": "4402da79-7796-817f-b94b-eb4f118e2888",
+   "name": "태양(꽃친구 블로그)",
+   "initial": "ㅌ",
+   "form": "",
+   "colors": [],
+   "height": "",
+   "flower_size": "",
+   "multiflora": false,
+   "features": "",
+   "source": "꽃친구",
+   "source_url": "https://blog.naver.com/flower_mt/224442256709",
+   "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4402da79-7796-817f-b94b-eb4f118e2888.jpg",
+   "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4402da79-7796-817f-b94b-eb4f118e2888"
+  },
+  {
    "id": "4382da79-7796-81b8-a723-ff388fef49c1",
    "name": "테비블댄서1(리치골드)",
    "initial": "ㅌ",
@@ -7486,6 +7902,21 @@
    "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4392da79-7796-8133-9969-c233ae3391d0"
   },
   {
+   "id": "4402da79-7796-817e-9b48-f4c9b753f0d5",
+   "name": "퍼플타이헤이조(꽃친구 블로그)",
+   "initial": "ㅍ",
+   "form": "",
+   "colors": [],
+   "height": "",
+   "flower_size": "",
+   "multiflora": false,
+   "features": "",
+   "source": "꽃친구",
+   "source_url": "https://blog.naver.com/flower_mt/224442256709",
+   "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4402da79-7796-817e-9b48-f4c9b753f0d5.jpg",
+   "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4402da79-7796-817e-9b48-f4c9b753f0d5"
+  },
+  {
    "id": "4392da79-7796-8146-bcd0-c2ed5b727d39",
    "name": "퍼핀카(꽃친구 블로그)",
    "initial": "ㅍ",
@@ -7629,6 +8060,21 @@
    "source_url": "https://m.blog.naver.com/flower_mt/224038933976",
    "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4392da79-7796-81b4-b203-c1ce2770e384.jpg",
    "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4392da79-7796-81b4-b203-c1ce2770e384"
+  },
+  {
+   "id": "4402da79-7796-811c-94a5-f194742bc3c8",
+   "name": "폴카(꽃친구 블로그)",
+   "initial": "ㅍ",
+   "form": "",
+   "colors": [],
+   "height": "",
+   "flower_size": "",
+   "multiflora": false,
+   "features": "",
+   "source": "꽃친구",
+   "source_url": "https://blog.naver.com/flower_mt/224338554559",
+   "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4402da79-7796-811c-94a5-f194742bc3c8.jpg",
+   "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4402da79-7796-811c-94a5-f194742bc3c8"
   },
   {
    "id": "4382da79-7796-81df-9d11-e681baeace2f",
@@ -7916,6 +8362,21 @@
    "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4392da79-7796-8166-8045-e32fb409a5e4"
   },
   {
+   "id": "4402da79-7796-8115-ac4b-d3b8bbc2b74e",
+   "name": "프리퍼런스(딸기맘마미아의 수상한 정원 블로그)",
+   "initial": "ㅍ",
+   "form": "",
+   "colors": [],
+   "height": "",
+   "flower_size": "",
+   "multiflora": false,
+   "features": "",
+   "source": "딸기맘마미아의 수상한 정원",
+   "source_url": "https://blog.naver.com/miru0408/223633649004",
+   "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4402da79-7796-8115-ac4b-d3b8bbc2b74e.jpg",
+   "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4402da79-7796-8115-ac4b-d3b8bbc2b74e"
+  },
+  {
    "id": "4382da79-7796-8124-bba2-e193649f73f3",
    "name": "플레야블랑카1(리치골드)",
    "initial": "ㅍ",
@@ -8093,6 +8554,21 @@
    "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4392da79-7796-81fb-994f-f9ef9dbccb8d"
   },
   {
+   "id": "4402da79-7796-81ed-adf1-dadc80c42e28",
+   "name": "핑크볼(꽃친구 블로그)",
+   "initial": "ㅍ",
+   "form": "",
+   "colors": [],
+   "height": "",
+   "flower_size": "",
+   "multiflora": false,
+   "features": "",
+   "source": "꽃친구",
+   "source_url": "https://blog.naver.com/flower_mt/224350103268",
+   "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4402da79-7796-81ed-adf1-dadc80c42e28.jpg",
+   "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4402da79-7796-81ed-adf1-dadc80c42e28"
+  },
+  {
    "id": "4382da79-7796-81ea-8fd5-edeb01ddd201",
    "name": "핑크이사1(리치골드)",
    "initial": "ㅍ",
@@ -8125,6 +8601,21 @@
    "source_url": "https://m.blog.naver.com/flower_mt/224038933976",
    "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4392da79-7796-817d-a663-e24bee82a5b5.jpg",
    "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4392da79-7796-817d-a663-e24bee82a5b5"
+  },
+  {
+   "id": "4402da79-7796-81ce-b256-ee5bcaf5e366",
+   "name": "핑크펄(꽃친구 블로그)",
+   "initial": "ㅍ",
+   "form": "",
+   "colors": [],
+   "height": "",
+   "flower_size": "",
+   "multiflora": false,
+   "features": "",
+   "source": "꽃친구",
+   "source_url": "https://blog.naver.com/flower_mt/224442256709",
+   "thumb_url": "https://zqzwzq.github.io/dahlia-dogam/thumbs/4402da79-7796-81ce-b256-ee5bcaf5e366.jpg",
+   "detail_url": "https://zqzwzq.github.io/dahlia-dogam/?id=4402da79-7796-81ce-b256-ee5bcaf5e366"
   },
   {
    "id": "4392da79-7796-817a-b349-e011486609a6",
