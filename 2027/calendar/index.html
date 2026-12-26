@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E8F5E9">
+<link rel="icon" type="image/png" sizes="32x32" href="../../icons/garden-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../../icons/garden-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../icons/garden-180.png">
+<meta name="robots" content="noindex">
+<title>2027 텃밭 달력 — 파종·육묘·수확·추비 한눈에</title>
+<style>
+  :root{
+    --paper:#E8F5E9; --paper-2:#D2EAD6; --card:#FFFFFF;
+    --ink:#16301E; --ink-2:#33553F; --ink-3:#64846E;
+    --line:#C3E0CA; --line-2:#9FC9AB;
+    --accent:#1F6E3C; --accent-2:#17562F; --accent-soft:#D8F0DD; --on-accent:#FFFFFF;
+    --soil:#8B5E3C; --soil-2:#6E4729; --soil-soft:#F6EBDC; --soil-line:#E3CBAA;
+    --sun:#D99A1E; --sun-soft:#FBF0D6;
+    --c-nursery:#6BBF8A; --c-sow:#1F6E3C; --c-harvest:#D99A1E; --c-fert:#9B6B43;
+    --tl-off:#DCEEDF;
+    --serif:'Hahmlet', Georgia, 'Times New Roman', serif;
+    --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', system-ui, sans-serif;
+    --num:'Barlow Condensed', 'Pretendard', sans-serif;
+    --grain:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#0F1D14; --paper-2:#16291D; --card:#16291D;
+      --ink:#E9F5EC; --ink-2:#B9D4C1; --ink-3:#84A390;
+      --line:#22402D; --line-2:#34593F;
+      --accent:#62B47E; --accent-2:#8FD2A6; --accent-soft:#1B3A26; --on-accent:#08140C;
+      --soil:#C89A6E; --soil-2:#DBB48C; --soil-soft:#2C2218; --soil-line:#4E3C28;
+      --sun:#E8B44C; --sun-soft:#33270F;
+      --c-nursery:#5FB884; --c-sow:#8FD2A6; --c-harvest:#E8B44C; --c-fert:#C89A6E;
+      --tl-off:#1D3426;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{background:var(--paper)}
+  body{background:var(--paper) var(--grain); background-repeat:repeat; background-size:160px 160px;
+    color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.55;
+    -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:100%; min-height:100vh}
+  @media (prefers-color-scheme: dark){ body{background-blend-mode:overlay} }
+  h1,h2,h3{font-family:var(--serif); font-weight:600; margin:0; letter-spacing:-.01em}
+  button{font-family:inherit; color:inherit}
+  a{color:inherit}
+  .page{max-width:560px; margin:0 auto; padding:0 12px calc(34px + env(safe-area-inset-bottom))}
+  @media (min-width:720px){ .page{max-width:1060px; padding:0 20px calc(40px + env(safe-area-inset-bottom))} }
+
+  /* ── 상단 ── */
+  .topbar{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 2px 0}
+  .back{display:inline-flex; align-items:center; gap:6px; text-decoration:none;
+    font-size:12.5px; font-weight:600; letter-spacing:.01em;
+    color:var(--accent-2); background:var(--card); border:1px solid var(--line-2);
+    border-radius:999px; padding:7px 13px 7px 10px;
+    box-shadow:0 6px 14px -12px rgba(44,94,35,.55)}
+  .back svg{width:14px; height:14px}
+  .back:active{transform:translateY(1px)}
+  .stamp{font-family:var(--num); font-size:11px; letter-spacing:.18em; color:var(--ink-3); text-transform:uppercase}
+  .mast{padding:16px 2px 0}
+  .kicker{display:flex; align-items:center; gap:7px; font-family:var(--num); font-size:11.5px;
+    letter-spacing:.22em; text-transform:uppercase; color:var(--accent-2); font-weight:600}
+  .kicker svg{width:15px; height:15px; color:var(--accent); flex:0 0 auto}
+  .mast h1{font-size:25px; line-height:1.22; margin:8px 0 0; letter-spacing:-.025em; word-break:keep-all}
+  @media (min-width:720px){ .mast h1{font-size:31px} }
+  .lede{margin:7px 0 0; font-size:13px; color:var(--ink-2); word-break:keep-all}
+  .rule{margin-top:12px; border-top:1.5px solid var(--ink); border-bottom:.6px solid var(--ink); height:3px; opacity:.75}
+
+  .minibar{display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-top:14px; padding:9px 13px;
+    border-radius:12px; background:var(--card); border:1px solid var(--line);
+    box-shadow:0 1px 0 rgba(30,46,27,.04), 0 12px 22px -20px rgba(30,46,27,.48)}
+  .mini-item{display:inline-flex; align-items:center; gap:5px; font-size:12.5px; line-height:1.2; color:var(--ink-2); white-space:nowrap}
+  .mini-item svg{width:13px; height:13px; color:var(--accent)}
+  .mini-item .mk{color:var(--ink-3); font-size:11.5px; letter-spacing:.02em}
+  .mini-item b{color:var(--accent-2); font-weight:700; font-variant-numeric:tabular-nums}
+  .mini-dot{width:3px; height:3px; border-radius:50%; background:var(--line-2); flex:0 0 auto}
+
+  .nextbox{margin-top:12px; padding:12px 13px; border-radius:12px; background:var(--accent-soft);
+    border:1px solid var(--line-2); font-size:12.5px; line-height:1.5; color:var(--ink-2)}
+  .nextbox .nb-t{display:flex; align-items:center; gap:6px; font-family:var(--serif); font-weight:600; font-size:14.5px; color:var(--ink)}
+  .nextbox .nb-t span{font-family:var(--sans); font-weight:600; font-size:11.5px; color:var(--accent-2); background:var(--card);
+    border:1px solid var(--line-2); border-radius:999px; padding:2px 8px}
+  .nb-row{margin-top:5px}
+  .nb-row b{color:var(--ink); font-weight:700}
+  .nb-btn{margin-top:8px; display:inline-flex; align-items:center; gap:6px; cursor:pointer;
+    border:1px solid var(--accent); background:var(--card); color:var(--accent-2);
+    border-radius:999px; padding:6px 12px; font-size:12px; font-weight:600}
+  .nb-btn:hover{background:var(--accent-soft)}
+
+  /* ── 섹션 공통 ── */
+  section.box{margin-top:14px; background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:12px; box-shadow:0 1px 0 rgba(30,46,27,.04), 0 14px 26px -24px rgba(30,46,27,.5)}
+  @media (min-width:720px){ section.box{padding:16px 18px} }
+  .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap}
+  .sec-head h2{font-size:17px}
+  .sec-head .sub{font-size:11.5px; color:var(--ink-3)}
+  .legend{display:flex; flex-wrap:wrap; gap:5px 12px; margin-top:9px; font-size:11.5px; color:var(--ink-2)}
+  .legend span{display:inline-flex; align-items:center; gap:5px; white-space:nowrap}
+  .legend i{display:inline-block; width:14px; height:6px; border-radius:3px; flex:0 0 auto}
+  .lg-nursery{background:var(--c-nursery)} .lg-sow{background:var(--c-sow)}
+  .lg-harvest{background:var(--c-harvest)} .lg-fert{background:var(--c-fert)}
+
+  /* ── 연간 타임라인 ── */
+  .tl-scroll{overflow-x:auto; margin:10px -4px 0; padding:0 4px 2px; -webkit-overflow-scrolling:touch}
+  .tl-grid{min-width:300px}
+  .tl-row{display:grid; grid-template-columns:82px 1fr; align-items:center; column-gap:5px;
+    padding:3px 0; border-top:1px solid var(--line)}
+  @media (min-width:720px){ .tl-row{grid-template-columns:132px 1fr; column-gap:10px; padding:4px 0} }
+  .tl-row:first-child{border-top:0}
+  .tl-head{padding:0 0 3px; border-top:0}
+  .tl-months{display:grid; grid-template-columns:repeat(12,1fr); text-align:center;
+    font-family:var(--num); font-size:10.5px; color:var(--ink-3); letter-spacing:0}
+  @media (min-width:720px){ .tl-months{font-size:12px} }
+  .tl-months span.on{color:var(--accent-2); font-weight:700}
+  .tl-name{appearance:none; border:0; background:transparent; padding:0; margin:0; text-align:left; cursor:pointer;
+    font-size:11.5px; line-height:1.2; font-weight:600; color:var(--ink); white-space:normal; word-break:keep-all; overflow-wrap:anywhere}
+  @media (min-width:720px){ .tl-name{font-size:13px} }
+  .tl-name:hover{color:var(--accent-2); text-decoration:underline}
+  .tl-lanes{display:grid; grid-template-columns:repeat(12,1fr); grid-template-rows:repeat(4,4px);
+    grid-auto-flow:column; row-gap:1px; column-gap:0}
+  @media (min-width:720px){ .tl-lanes{grid-template-rows:repeat(4,6px)} }
+  .tl-cell{display:block; background:var(--tl-off)}
+  .tl-cell.on.nursery{background:var(--c-nursery)}
+  .tl-cell.on.sow{background:var(--c-sow)}
+  .tl-cell.on.harvest{background:var(--c-harvest)}
+  .tl-cell.on.fert{background:var(--c-fert)}
+  .tl-row.dim{opacity:.18}
+  .tl-foot{margin-top:8px; font-size:11.5px; color:var(--ink-3); line-height:1.5}
+
+  /* ── 검색·필터 ── */
+  .field{position:relative}
+  .field svg{position:absolute; left:12px; top:50%; transform:translateY(-50%); width:15px; height:15px; color:var(--ink-3); pointer-events:none}
+  .field input{width:100%; border:1px solid var(--line-2); background:var(--paper); border-radius:999px;
+    padding:10px 14px 10px 35px; font:inherit; font-size:13.5px; color:var(--ink); outline:none;
+    -webkit-appearance:none; appearance:none}
+  .field input::placeholder{color:var(--ink-3)}
+  .field input:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+  .chips{display:flex; gap:6px; flex-wrap:wrap; padding:10px 0 0}
+  .chips + .chips{padding-top:7px}
+  .chips .lab{flex:0 0 auto; align-self:center; font-size:11px; color:var(--ink-3); letter-spacing:.02em; padding-right:2px}
+  .chip{flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; cursor:pointer;
+    border:1px solid var(--line-2); background:transparent; color:var(--ink-2); border-radius:999px;
+    padding:6px 11px; font-size:12.5px; line-height:1.2; letter-spacing:.01em}
+  .chip .n{font-family:var(--num); font-size:11.5px; opacity:.75; margin-left:1px}
+  .chip[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:var(--on-accent); font-weight:600}
+  .chip[aria-pressed="true"] .n{opacity:.9}
+  .chip.mchip{padding:5px 9px; font-family:var(--num); font-size:12.5px; min-width:38px; justify-content:center}
+  .chip.mchip.zero{opacity:.38; cursor:default}
+  .chip.mchip[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:var(--paper)}
+  .countline{margin-top:9px; font-size:12px; color:var(--ink-3)}
+  .countline b{color:var(--accent-2)}
+
+  .mplan{margin-top:10px; border-top:1px dashed var(--line-2); padding-top:10px; font-size:12.5px; color:var(--ink-2)}
+  .mplan[hidden]{display:none}
+  .mplan h3{font-size:15px; margin-bottom:6px}
+  .mplan .mp-group{display:flex; gap:7px; padding:4px 0; align-items:flex-start}
+  .mplan .mp-k{flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; width:76px; font-size:11.5px; font-weight:700; color:var(--ink); padding-top:3px}
+  .mplan .mp-k i{width:9px; height:9px; border-radius:2px; flex:0 0 auto}
+  .mplan .mp-v{display:flex; flex-wrap:wrap; gap:5px}
+  .nbtn{appearance:none; cursor:pointer; border:1px solid var(--line-2); background:var(--paper); color:var(--ink-2);
+    border-radius:999px; padding:3px 9px; font-size:12px; line-height:1.3}
+  .nbtn:hover{border-color:var(--accent); color:var(--accent-2)}
+
+  /* ── 정리표 / 카드 ── */
+  .thead{display:none}
+  @media (min-width:820px){
+    .thead{display:grid; grid-template-columns:132px 1.15fr 1fr 1fr 1.1fr; gap:0; padding:0 8px 8px;
+      font-size:11.5px; color:var(--ink-3); letter-spacing:.02em; border-bottom:1px solid var(--line-2)}
+    .thead .th{padding-left:8px}
+  }
+  .crop{display:block; padding:11px 10px; border-top:1px solid var(--line); cursor:pointer; background:transparent}
+  .crop:first-child{border-top:0}
+  @media (min-width:820px){
+    .crop{display:grid; grid-template-columns:132px 1.15fr 1fr 1fr 1.1fr; gap:0; align-items:start; padding:10px 8px}
+  }
+  .crop:hover{background:var(--accent-soft)}
+  .c-head{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+  .c-name{font-family:var(--serif); font-weight:600; font-size:16px; line-height:1.25; color:var(--ink)}
+  .c-tag{font-size:10.5px; line-height:1.2; padding:2px 6px; border-radius:999px; border:1px solid var(--line-2); color:var(--ink-2); white-space:nowrap}
+  .c-tag.nursery{background:rgba(107,191,138,.16); border-color:var(--c-nursery); color:var(--accent-2)}
+  .c-tag.direct{background:rgba(155,107,67,.12); border-color:var(--c-fert); color:var(--soil-2)}
+  .c-qty{font-size:11px; color:var(--ink-3)}
+  .c-grid{display:grid; grid-template-columns:1fr; gap:5px; margin-top:8px}
+  @media (min-width:820px){
+    .c-grid{display:contents}
+    .c-name,.c-meta{grid-column:1}
+    .c-cat{display:inline-block; margin-top:4px; font-size:11px; color:var(--ink-3)}
+  }
+  .c-cell{display:flex; gap:7px; align-items:flex-start; font-size:12.5px; line-height:1.45; color:var(--ink-2)}
+  @media (min-width:820px){ .c-cell{padding-left:8px; display:block} }
+  .c-lab{flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; min-width:56px;
+    font-size:11px; font-weight:700; line-height:1.3; padding:2px 6px; border-radius:6px; white-space:nowrap}
+  .c-lab.k-sow{background:rgba(31,110,60,.14); color:var(--accent-2)}
+  .c-lab.k-nursery{background:rgba(107,191,138,.2); color:var(--accent-2)}
+  .c-lab.k-harvest{background:var(--sun-soft); color:var(--soil-2)}
+  .c-lab.k-fert{background:var(--soil-soft); color:var(--soil-2)}
+  @media (prefers-color-scheme: dark){ .c-lab.k-harvest{color:var(--sun)} .c-lab.k-fert{color:var(--soil)} }
+  @media (min-width:820px){ .c-lab{display:none} }
+  .c-val{min-width:0; word-break:keep-all; overflow-wrap:anywhere}
+  .c-val em{font-style:normal; font-weight:700; color:var(--ink)}
+  .c-ref{display:block; margin-top:2px; font-size:11px; color:var(--ink-3)}
+  @media (min-width:820px){ .c-ref{display:none} }
+  .crop .c-hit{display:none}
+  .crop.mon .c-hit{display:inline-block; margin-right:4px; font-size:10.5px; font-weight:700; color:var(--on-accent); background:var(--accent); border-radius:4px; padding:0 4px; line-height:1.5; vertical-align:1px}
+  .empty{padding:26px 10px; text-align:center; color:var(--ink-3); font-size:13px}
+  .empty[hidden]{display:none}
+
+  /* ── 시트 ── */
+  .sheet{position:fixed; inset:0; z-index:60; pointer-events:none}
+  .sheet .veil{position:absolute; inset:0; background:rgba(12,26,16,.42); opacity:0; transition:opacity .18s}
+  .sheet-panel{position:absolute; left:0; right:0; bottom:0; max-height:88vh; overflow:auto; -webkit-overflow-scrolling:touch;
+    background:var(--card); border-radius:18px 18px 0 0; border-top:1px solid var(--line-2);
+    padding:10px 16px calc(22px + env(safe-area-inset-bottom)); transform:translateY(102%); transition:transform .22s ease;
+    max-width:760px; margin:0 auto; box-shadow:0 -18px 40px -22px rgba(10,30,15,.6)}
+  .sheet.open{pointer-events:auto}
+  .sheet.open .veil{opacity:1}
+  .sheet.open .sheet-panel{transform:translateY(0)}
+  .grab{width:38px; height:4px; border-radius:99px; background:var(--line-2); margin:0 auto 8px}
+  .xbtn{position:absolute; right:12px; top:12px; width:32px; height:32px; border-radius:50%; border:1px solid var(--line-2);
+    background:var(--card); display:flex; align-items:center; justify-content:center; cursor:pointer}
+  .xbtn svg{width:15px; height:15px}
+  .sh-cat{font-family:var(--num); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-2); font-weight:600; padding-right:36px}
+  .sh-title{font-size:24px; margin:3px 0 0; line-height:1.2}
+  .sh-meta{margin-top:3px; font-size:12px; color:var(--ink-3)}
+  .sh-months{display:flex; flex-wrap:wrap; gap:5px; margin-top:10px}
+  .sh-m{display:inline-flex; align-items:center; gap:5px; font-size:11.5px; padding:3px 8px; border-radius:999px; background:var(--paper); border:1px solid var(--line); color:var(--ink-2)}
+  .sh-m i{width:8px; height:8px; border-radius:2px; display:inline-block}
+  .sh-sec{margin-top:14px; padding-top:11px; border-top:1px solid var(--line)}
+  .sh-sec h3{display:flex; align-items:center; gap:6px; font-size:15px}
+  .sh-sec h3 i{width:10px; height:10px; border-radius:2px; display:inline-block}
+  .sh-sum{margin:5px 0 0; font-size:13.5px; font-weight:600; color:var(--ink); line-height:1.5; word-break:keep-all}
+  .sh-ref{margin-top:6px; font-size:12px; color:var(--soil-2); background:var(--soil-soft); border:1px solid var(--soil-line); border-radius:8px; padding:6px 9px; line-height:1.5}
+  @media (prefers-color-scheme: dark){ .sh-ref{color:var(--soil)} }
+  .sh-full{margin:7px 0 0; font-size:12.5px; line-height:1.6; color:var(--ink-2); white-space:pre-line; word-break:keep-all}
+  .sh-note{margin-top:14px; font-size:11.5px; color:var(--ink-3); line-height:1.5}
+
+  .foot{margin-top:20px; padding:14px 2px 0; border-top:1px solid var(--line-2); font-size:11.5px; color:var(--ink-3); line-height:1.6}
+  .foot a{color:var(--accent-2); font-weight:600}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sprout" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 12c0-3.6 2.6-6.2 6.5-6.2 0 3.8-2.6 6.2-6.5 6.2z"/><path d="M12 14.5c0-2.8-2.1-4.9-5.2-4.9 0 3 2.1 4.9 5.2 4.9z"/></g></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14 0 9-4.8 14-14 14z"/><path d="M5 19c3-4.5 6.5-8 11-11"/></g></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></g></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M14.5 5l-7 7 7 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
+</svg>
+
+<div class="page">
+  <div class="topbar">
+    <a class="back" id="back-link" href="../"><svg><use href="#i-left"/></svg>작물 목록으로</a>
+    <span class="stamp">2027 Garden</span>
+  </div>
+
+  <header class="mast">
+    <div class="kicker"><svg><use href="#i-sprout"/></svg>2027 텃밭 달력</div>
+    <h1>파종·육묘·수확·추비 한눈에</h1>
+    <p class="lede">제주시 영평동 텃밭에 심을 작물 전체의 1년 일정을 달력 한 장에 모았어요. 막대를 누르거나 아래 카드를 누르면 자세한 내용을 볼 수 있어요.</p>
+    <div class="rule"></div>
+  </header>
+
+  <div class="minibar" aria-label="요약">
+    <span class="mini-item"><span class="mk">기준일</span><b>2026-12-26</b></span>
+    <span class="mini-dot" aria-hidden="true"></span>
+    <span class="mini-item"><svg><use href="#i-leaf"/></svg><span class="mk">전체</span><b id="total-count">0</b><span>종</span></span>
+    <span class="mini-dot" aria-hidden="true"></span>
+    <span class="mini-item"><svg><use href="#i-sprout"/></svg><span class="mk">가장 이른 시작</span><b id="first-month">—</b></span>
+  </div>
+
+  <div class="nextbox" id="nextbox" hidden></div>
+
+  <section class="box" aria-label="연간 타임라인">
+    <div class="sec-head">
+      <h2>📅 연간 타임라인 (1~12월)</h2>
+      <span class="sub">작물명을 누르면 상세</span>
+    </div>
+    <div class="legend" aria-label="색상 범례">
+      <span><i class="lg-nursery"></i>육묘</span>
+      <span><i class="lg-sow"></i>파종·정식</span>
+      <span><i class="lg-harvest"></i>수확·개화</span>
+      <span><i class="lg-fert"></i>추비·시비</span>
+      <span style="color:var(--ink-3)">· 작물마다 위 4줄 순서</span>
+    </div>
+    <div class="tl-scroll">
+      <div class="tl-grid" id="tl-grid" data-hl=""></div>
+    </div>
+    <div class="tl-foot">색이 있는 칸 = 그 달에 하는 일. 같은 작물도 봄·가을 두 번 심으면 두 시기 모두 표시했어요. 1월에는 하는 일이 없어요.</div>
+  </section>
+
+  <section class="box" aria-label="검색과 필터">
+    <div class="field">
+      <svg><use href="#i-search"/></svg>
+      <input id="q" type="search" placeholder="작물명·시기·키워드 검색 (예: 고추, 2월, 육묘)" autocomplete="off" enterkeyhint="search" aria-label="작물명·시기·키워드 검색">
+    </div>
+    <div class="chips" id="grp-chips" role="group" aria-label="빠른 필터"></div>
+    <div class="chips" id="month-chips" role="group" aria-label="월별 보기"></div>
+    <div class="countline" id="result-count"></div>
+    <div class="mplan" id="mplan" hidden></div>
+  </section>
+
+  <section class="box" aria-label="전체 정리표">
+    <div class="sec-head">
+      <h2>📋 전체 정리표</h2>
+      <span class="sub">카드를 누르면 원문 전체 보기</span>
+    </div>
+    <div class="thead" aria-hidden="true">
+      <div class="th">작물</div><div class="th">파종</div><div class="th">육묘</div><div class="th">수확·개화</div><div class="th">추비·시비</div>
+    </div>
+    <div id="cards" aria-live="polite"></div>
+    <div class="empty" id="empty" hidden>조건에 맞는 작물이 없어요.<br>검색어나 필터를 바꿔 보세요.</div>
+  </section>
+
+  <footer class="foot">
+    <div><b>2027 텃밭 달력</b> · 작물 목록은 <a href="../">여기</a>에서 볼 수 있어요.</div>
+    <div>파종·수확·추비 내용은 노션 ‘2027 텃밭 작물 목록’ 원문이 기준이에요. ‘(참고)’ 표시는 노션에 시점이 명시되지 않아 제주시 기준 일반 재배 상식으로 보충한 내용이에요. 텃밭 위치는 ‘제주시 영평동’으로만 표시해요.</div>
+  </footer>
+</div>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="veil" data-close="1"></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="grab"></div>
+    <button class="xbtn" id="sheet-x" type="button" aria-label="닫기"><svg><use href="#i-x"/></svg></button>
+    <div id="sheet-body"></div>
+  </div>
+</div>
+
+<script type="application/json" id="cal-data">{"v":1,"asOf":"2026-12-26","count":35,"items":[{"name":"곡성애호박","cat":"채소","qty":"약 9알","vendor":"나눔 (출처 미상)","priceText":"700원","kind":"nursery","months":{"nursery":[3],"sow":[4,5],"harvest":[6,7,8],"fert":[5,6,7,8]},"plan":{"sow":"육묘 3월 상~중순 · 정식 4월 상~중순 · 직파 4월 중~5월 초 (가을재배 7월 중~8월 초)","nursery":"3월 상~중순 파종 → 25~30일 육묘 → 본잎 2~3매 정식","harvest":"6월 중순~8월 (가을재배 10~11월)","fert":"1차 덩굴 뻗을 때 · 2차 수확 시작부터 2주 간격 칼리·칼슘"},"refH":"","refF":"추비 시기: 1차는 정식 20~25일 후(약 5월), 2차는 수확 시작(6월 중순)부터 2주 간격.","sow":"· 제주(제주시 영평동) 기준 — 육묘: 3월 상~중순 실내·비가림 파종(발아적온 25~30℃), 25~30일 육묘 후 본잎 2~3매 때 정식\n· 노지 정식: 4월 상~중순(늦서리 끝나고 지온 15℃ 이상) — 제주는 육지보다 2주 빠름. 비닐 터널이면 3월 하순 정식도 가능\n· 직파: 4월 중순~5월 초, 1구덩이 2~3알씩 3cm 깊이로 심고 솎음\n· 가을재배(선택): 7월 중순~8월 초 파종 → 8월 하순 정식 → 10~11월 수확. 9알이면 2~3주 간격 2회 나눠 파종","nurseryFull":"· 제주(제주시 영평동) 기준 — 육묘: 3월 상~중순 실내·비가림 파종(발아적온 25~30℃), 25~30일 육묘 후 본잎 2~3매 때 정식\n· 노지 정식: 4월 상~중순(늦서리 끝나고 지온 15℃ 이상) — 제주는 육지보다 2주 빠름. 비닐 터널이면 3월 하순 정식도 가능\n· 가을재배(선택): 7월 중순~8월 초 파종 → 8월 하순 정식 → 10~11월 수확. 9알이면 2~3주 간격 2회 나눠 파종","harvest":"· 제주 기준 파종 후 60~75일 — 6월 중순~8월 수확. 꽃 핀 후 7~10일이면 애호박 크기(길이 15~20cm)\n· 과피가 연한 녹색이고 윤기가 돌며 씨가 아직 물러 있을 때가 먹기 좋은 때 — 너무 키우면 씨가 굳고 맛이 떨어짐\n· 2~3일 간격으로 어린 열매부터 계속 따면 서리 전까지 수확 지속\n· 늙은 호박(숙과)으로 먹으려면 착과 후 40~50일 더 둠","fert":"· 밑거름: 1평당 완숙퇴비 15kg + 복합비료 100g. 질소 과다는 웃자라고 착과 불량\n· 1차 웃거름: 덩굴이 뻗기 시작할 때 질소·칼리 중심으로 포기에서 15~20cm 떨어져\n· 2차 웃거름: 수확이 시작되면 2주 간격으로 칼리·칼슘 중심 소량(액비 가능) — 계속 따는 작물이라 양분 소모가 큼\n· 물은 고르게 — 건조하면 기형과, 과습하면 과실썩음병. 아침에 잎에 물이 닿지 않게 관수","caution":"· 박과 호박속(Cucurbita moschata) — 호박·오이·참외·수박 연작 피하고 2~3년 돌려짓기\n· 밭의 제주긴단호박·맷돌호박과 같은 시기에 꽃이 피면 꿀벌로 교잡됨 → 채종 시 봉지 인공수분하거나 한 품종만, 다른 호박과 500m 이상 격리\n· 열매에 과실파리(제주는 7~10월 문제)가 산란하지 않게 어린 열매는 봉지·그물망으로 보호\n· 흰가루병·탄저병·덩굴쪼김병 주의 — 잎이 무성해지면 통풍 좋게 아랫잎 정리","note":"차비 700원 나눔 (출처 미상) · 약 9알\n· 봉투 표기: 손글씨 ‘곡성’ + ‘6-32’ — 전남 곡성 지역 재래 애호박 씨앗. 크롭 사진에서 9알이 확인됨(겹쳐 일부 가려진 씨앗이 있어 정확한 개수는 다시 세어 확인 필요)\n· 9알이면 6~9포기, 약 3~5평. 구입처·가격은 차비 700원 나눔 기준 임시 기입 — 실제와 다르면 수정"},{"name":"공주자몽애플","cat":"채소","qty":"약 10알","vendor":"설탕맘님 나눔","priceText":"700원","kind":"nursery","months":{"nursery":[3,4],"sow":[4,5],"harvest":[7,8],"fert":[5,6,7]},"plan":{"sow":"육묘 3월 말~4월 초 · 정식 4월 말~5월 초 (가을재배 6월 하~7월 초 파종)","nursery":"3월 말~4월 초 파종 → 25~30일 육묘 → 본잎 3~4매 정식","harvest":"7~8월 (가을재배 9월 하~10월)","fert":"1차 덩굴 뻗을 때 · 2차 착과 2주 후 칼리·칼슘"},"refH":"","refF":"추비 시기: 1차는 정식 20~25일 후(약 5월 중~하순), 2차는 착과 2주 후(약 7월).","sow":"· 제주(제주시 영평동) 기준 — 육묘: 3월 말~4월 초 실내·비가림 파종(발아적온 25~30℃, 최저 15℃ 이하면 발아 불량). 육묘 25~30일, 본잎 3~4매(떡잎 포함 4~5매) 때 정식\n· 노지 정식: 4월 말~5월 초(늦서리가 끝나고 지온 18℃ 이상 안정된 뒤). 비닐 터널·부직포를 쓰면 4월 중순 정식도 가능\n· 가을재배(선택): 6월 하순~7월 초 파종 → 7월 중순 정식 → 9월 하순~10월 수확(서리 전)\n· 10알은 한 번에 다 파종하지 말고 1~2주 간격 2회로 나눠 파종하면 초기 실패를 메울 수 있음","nurseryFull":"· 제주(제주시 영평동) 기준 — 육묘: 3월 말~4월 초 실내·비가림 파종(발아적온 25~30℃, 최저 15℃ 이하면 발아 불량). 육묘 25~30일, 본잎 3~4매(떡잎 포함 4~5매) 때 정식\n· 노지 정식: 4월 말~5월 초(늦서리가 끝나고 지온 18℃ 이상 안정된 뒤). 비닐 터널·부직포를 쓰면 4월 중순 정식도 가능\n· 가을재배(선택): 6월 하순~7월 초 파종 → 7월 중순 정식 → 9월 하순~10월 수확(서리 전)","harvest":"· 제주 기준 파종 후 90~110일 — 착과 후 30~35일, 7~8월 수확(가을재배는 9월 하순~10월)\n· 성숙 신호: 꼭지 주변 덩굴이 갈색으로 마르고, 과피 색이 선명해지며, 두드리면 둔탁한 소리, 배꼽 부분이 약간 들어감\n· 수확 적기는 서늘한 이른 아침 — 수확 후 2~3일 안에 먹는 것이 가장 달고, 냉장 보관은 1~2주\n· 덩굴이 마르기 전에 너무 오래 두면 과숙으로 맛이 떨어지니 한 포기에 1~2개만 키울 것","fert":"· 밑거름: 1평당 완숙퇴비 10~15kg + 복합비료 80~100g, 석회 150g(칼슘 결핍·배꼽썩음 예방). 질소는 절반만 밑거름\n· 1차 웃거름: 덩굴이 뻗기 시작할 때(정식 20~25일 후) 질소·칼리 중심으로 포기에서 20cm 떨어진 곳에 → 2차 웃거름: 착과 2주 후 비대기 때 칼리·칼슘 중심(액비 또는 복합비료 소량)\n· 물: 착과 전에는 과습을 피하고, 착과 후 20일부터 충분히 — 수확 1주 전에 물을 줄이면 당도가 오름\n· 질소 과다 시 잎만 무성하고 착과가 적거나 덩굴이 도장 → 1회 1평당 요소 15~20g 이내로 조금씩","caution":"· 박과(Citrullus lanatus) 1년생 덩굴 — 박과 연작 장해가 강함. 밭의 긴꼬리조롱박(박과)과 같은 자리 이어짓기 금지, 호박·오이·참외를 심었던 자리도 피하고 2~3년 돌려짓기(벼·옥수수·콩과·잎채소)\n· 공주자몽애플·복애플 둘 다 수박(Citrullus lanatus)이라 당해 열매 수확은 함께 심어도 괜찮지만, 내년용 씨앗을 받으려면 개화 전 암꽃·수꽃에 봉지를 씌워 인공수분(교잡 방지) 필요. 다른 수박 품종과는 채종 시 500m 이상 격리\n· 속(종)이 달라 긴꼬리조롱박(Lagenaria siceraria)과는 교잡되지 않음 — 다만 연작 장해는 함께 관리\n· 장마철 과습·탄저병·덩굴쪼김병 주의 — 높은 두둑·배수로를 두고 잎에 물이 오래 남지 않게","note":"차비 700원 나눔 (설탕맘님) · 약 10알\n· 애플수박(미니수박) — 1~2kg 크기의 소과종 수박으로 껍질이 얇아 사과처럼 깎아 먹기도 함. 공개 품종 등록 자료가 없는 씨앗 나눔 이름이라 일반 애플수박 재배법을 기준으로 작성함 — 실제 과색·과형·당도는 첫 수확 때 확인 필요\n· 10알 기준 약 3~5평(공중 지주재배 3~4평)\n· 제주 해풍 대비: 공중 지주재배 시 지주를 깊게 박고 튼튼히 고정하며, 열매는 그물망에 받쳐 둠. 비가림 터널이나 바람이 통하는 자리가 유리"},{"name":"긴꼬리조롱박","cat":"채소","qty":"약 10알","vendor":"오페라의유령님 나눔","priceText":"700원","kind":"nursery","months":{"nursery":[3],"sow":[4,5],"harvest":[9,10,11],"fert":[6,7]},"plan":{"sow":"육묘 3월 중~하순 · 정식 4월 말~5월 초 · 직파 4월 중~하순","nursery":"3월 중~하순 파종 → 약 30일 육묘 → 본잎 3매 정식","harvest":"완숙 열매 9~11월 중순 (개화 7~9월)","fert":"정식 30일 후 1차 · 20일 후 2차 · 착과 후 보름 간격"},"refH":"","refF":"추비 시기: 1차 정식 30일 후(약 6월 초), 2차 20일 후(약 6월 하순), 이후 착과 후 보름 간격.","sow":"· 제주 기후 기준: 육묘는 3월 중~하순(따뜻한 실내·하우스, 육지보다 2~3주 빠름) → 25~28℃ 발아, 약 30일 육묘 후 본잎 3매 때 정식. 노지 정식은 4월 말~5월 초(서리 끝나고 지온 15℃ 이상)\n· 직파는 4월 중순~하순 비닐터널·멀칭 아래\n· 팁: 씨앗 껍질이 두꺼워 30℃ 물에 24시간 불렸다가(종피 2mm 살짝 긁기) 28℃에서 싹틔워 2~3cm 깊이로 심으면 발아가 고름","nurseryFull":"· 제주 기후 기준: 육묘는 3월 중~하순(따뜻한 실내·하우스, 육지보다 2~3주 빠름) → 25~28℃ 발아, 약 30일 육묘 후 본잎 3매 때 정식. 노지 정식은 4월 말~5월 초(서리 끝나고 지온 15℃ 이상)","harvest":"· 제주 기준 개화 7~9월(흰 꽃이 저녁에 피어 아침에 시듦) → 완숙 열매는 9~11월 중순, 늦서리(11월 중순~하순) 전 수확. 파종 후 약 140~160일(개화 후 40~50일)\n· 완숙 신호: 껍질이 단단해지고 꼭지·덩굴이 갈색으로 마름. 긴꼬리조롱박은 이때 수확해 그늘·통풍되는 곳에서 1~3개월 이상 말려야 단단해짐\n· 어린 열매(개화 후 15~20일)는 식용 가능하나, 쓴맛(쿠쿠르비타신) 나는 열매는 먹지 말 것. 서리 맞은 어린 열매는 상하므로 서리 전 수확","fert":"· 밑거름: 심기 전 구덩이에 퇴비·유기질비료 충분히(박은 거름을 많이 먹음). 질소 과다 시 덩굴만 무성하고 열매가 잘 안 달림\n· 웃거름: 1차 정식 후 30일경(요소 3~5kg+염화가리 기준, 텃밭은 복합비료 조금을 포기에서 30cm), 2차 1차 후 20일경. 착과 후에도 보름 간격으로 조금씩\n· 순지르기·인공수분: 어미줄기 4~5마디에서 적심 → 튼튼한 아들줄기 3~4개 유인 → 아들줄기 10번째 마디의 손자덩굴 첫마디에 착과. 9월 이후 곤충이 적으면 저녁 5시 이후 수꽃가루를 암꽃 주두에 발라 인공수분","caution":"· 박과 박속(Lagenaria siceraria) 한해살이 덩굴작물. 같은 박속의 다른 품종(조롱박·동아박·식용박 등)과 교잡되기 쉬움 → 섞어 심지 말고 구획을 나눠 심고, 채종 시 다른 품종과 수십~100m 이상 격리(텃밭에서는 한 품종만 채종)하거나 봉지 씌워 인공수분\n· 연작: 박과(호박·오이·수박·참외·수세미 등)를 심었던 자리는 이어짓기 장해(연작장해)가 생기니 2~3년 돌려짓기(벼·옥수수·콩 등). 밭의 애플수박(공주자몽애플·복애플)도 박과이므로 같은 자리 연작 금지. 배수 불량지 피하고 높은 두둑·배수로 필수","note":"· 긴꼬리(긴자루) 조롱박 — 열매는 어린 것은 식용(박고지), 완숙·건조 후 바가지·공예·관상용. 긴꼬리 모양을 살리려면 땅에 뻗게 두지 말고 덕·아치·지주에 매달아 키우기(땅에 닿으면 굽거나 모양이 흐트러짐). 완숙 후에도 무게·바람에 흔들리지 않게 끈으로 고정\n· 약 10알 기준 예상 면적: 1m 간격 덕·아치 약 8~10m(약 6~9평, 20~30㎡), 덕 높이 2m 이상\n· 제주는 바람·태풍이 강하므로 덕·지주를 튼튼히 고정하고 방풍망·건물 옆이 좋음. 흰가루병·호박과실파리·진딧물(바이러스 매개) 주의. 조롱박 일반 재배법 기준"},{"name":"꼬마흰찰옥수수","cat":"채소","qty":"나눔 1봉 (수량 미확인)","vendor":"초로록님 나눔","priceText":"700원","kind":"nursery","months":{"nursery":[3],"sow":[4],"harvest":[7,8],"fert":[5,6]},"plan":{"sow":"육묘 3월 중·하순 · 직파 4월 상~중순 (2기작 6월 하~7월 초)","nursery":"3월 중·하순 파종 → 20~25일 육묘 → 본잎 3~4매 정식","harvest":"7~8월 (수염 후 22~25일 · 파종 후 75~90일, 2기작 9월 하~10월 상)","fert":"1차 정식 25~30일 후 질소 · 2차 수꽃 나오기 전 + 북주기"},"refH":"수확 시기: 파종 후 75~90일을 4월 파종에 맞춘 것(7~8월). 2기작은 9월 하~10월 상.","refF":"추비 시기: 1차 정식 25~30일 후(약 5월), 2차 수꽃 나오기 전(약 6월).","sow":"· 제주(제주시 영평동) 기준 — 육묘: 3월 중·하순(발아적온 25~30℃, 10℃ 이하면 발아 불량). 육묘 20~25일, 본잎 3~4매에 정식\n· 노지 직파: 4월 상~중순(지온 12~15℃ 이상 안정된 뒤) — 늦서리에 새싹이 상하지 않게\n· 2기작(가을): 6월 하순~7월 초 파종 → 9월 하순~10월 상순 수확. 제주는 7월 초까지 파종해야 서리 전에 등숙\n· 찰옥수수는 보통 3~4월에 2~3회 나눠 파종하면 수확이 2~3주씩 분산돼 한꺼번에 여물지 않음","nurseryFull":"· 제주(제주시 영평동) 기준 — 육묘: 3월 중·하순(발아적온 25~30℃, 10℃ 이하면 발아 불량). 육묘 20~25일, 본잎 3~4매에 정식","harvest":"· 제주 기준 수염이 나온 뒤 22~25일(찰옥수수는 20~25일), 파종 후 75~90일\n· 수염이 갈색으로 마르고 이삭 껍질을 눌렀을 때 알이 탱탱하며 손톱으로 눌러 우유빛 즙이 나오면 적기\n· 2기작은 9월 하순~10월 상순, 서리 전에 모두 수확\n· 찰옥수수는 수확 직후부터 당도·찰기가 빠르므로 그날 바로 삶는 것이 가장 맛있음","fert":"· 밑거름: 1평당 완숙퇴비 10~15kg + 복합비료 100g(질소·칼리를 조금 넉넉히)\n· 파종(정식) 25~30일 후 1차 웃거름(질소 중심)을 포기 옆 10cm에\n· 수꽃이 나오기 전 2차 웃거름 + 북주기 — 이삭 살이에 결정적\n· 너무 많은 질소는 키만 크고 이삭이 작아지므로 1회 1평당 요소 20~30g 이내","caution":"· 풍매화 타가수분 — 꽃가루가 바람에 수백 m 날아감. 다른 옥수수와 200~300m 이상 격리하거나 파종 시기를 3~4주 이상 띄울 것\n· 특히 밭의 초당옥수수와 같은 시기에 꽃이 피면 교잡되어 찰기가 줄고 알이 굳음 → 초당옥수수와는 반드시 3~4주 이상 시간차 파종\n· 곁순(분얼)은 대개 두어도 되지만, 이삭을 굵게 키우려면 주 줄기 외 1~2개만 남기고 제거\n· 연작 시 깜부기병·조명나방이 늘어 2~3년 돌려짓기(옥수수 → 콩과·잎채소)","note":"차비 700원 나눔 (초로록님) · 수량 미확인\n· 꼬마(왜성·조생) 흰찰옥수수 — 키가 작고 이삭이 작아 3인 가족이 몇 번 삶아 먹기 좋은 크기. 품종 정식 등록 자료는 없음\n· 20~30주면 1~2회 삶아 먹을 양. 2기작까지 하면 9~10월에도 찰옥수수 수확\n· 제주 바람 대비: 키가 작아 쓰러짐은 적지만, 태풍 전에는 북주기와 함께 줄을 묶어 둘 것"},{"name":"도라지","cat":"채소","qty":"1봉 (약 500~1,000알 이상 다량)","vendor":"나눔 (출처 미상)","priceText":"700원","kind":"direct","months":{"nursery":[],"sow":[3,10,11],"harvest":[3,10,11],"fert":[6,8]},"plan":{"sow":"봄 3월 상~하순 · 가을 10~11월 직파 (2~3년 고정 자리)","nursery":"직파 — 육묘 없음 (2~3mm 얇게, 발아 15~20일)","harvest":"2~3년차 가을~이른 봄 (꽃 7~8월)","fert":"6월·8월 소량 웃거름 (질소·칼리)"},"refH":"","refF":"","sow":"· 제주(제주시 영평동) 기준 봄 3월 상~하순 또는 가을 10~11월 직파\n· 광발아 종자 — 흙을 아주 얇게(2~3mm)만 덮고 짚·부직포로 보습. 발아까지 15~20일 걸리고 발아율이 낮은 편\n· 다년생 뿌리작물이라 밭의 고정 구역(2~3년 쓸 자리)을 정해 두고 심을 것\n· 500~1,000알이 다량이므로 줄뿌림 후 솎음 — 1m 줄에 15~20포기 목표","nurseryFull":"","harvest":"· 제주 기준 1년차 가을(잎 2~3장) 또는 2~3년차 가을~이른 봄에 뿌리 수확\n· 꽃은 7~8월에 피고, 꽃이 지고 잎이 시든 뒤가 수확 적기\n· 2~3년 키운 뿌리가 약효·식감이 좋음 — 1년차는 어린 뿌리로 나물\n· 뿌리를 캘 때 상처 나면 갈라지므로 흙을 충분히 풀어서 뽑을 것","fert":"· 밑거름: 완숙퇴비만 충분히(1평당 10~15kg). 미숙퇴비를 쓰면 잔뿌리가 많아지고 뿌리가 갈라짐\n· 6월·8월에 소량 웃거름(질소·칼리) — 과다하면 뿌리가 단단해지지 않음\n· 석회를 밑거름에 넣어 pH 6.0~6.5로 맞추면 뿌리 품질이 좋아짐\n· 물은 고르게, 장마철 배수로 정비","caution":"· 초롱꽃과(Platycodon grandiflorus) — 백도라지·청도라지를 함께 심고 채종하면 꽃가루 교잡으로 섞일 수 있음. 품종을 지키려면 100m 이상 격리\n· 도라지·더덕 연작 시 뿌리썩음병이 심하게 발생 — 같은 자리 3년 이상 재배하지 말 것\n· 다년생이라 땅을 오래 점유하므로 다음 작물 계획(돌려짓기)을 미리 세울 것\n· 뿌리 파먹는 해충(뿌리응애·굼벵이) 방지를 위해 퇴비를 완전히 부숙시켜 사용","note":"나눔 (출처 미상) · 1봉 (약 500~1,000알 이상 다량)\n· 도라지 — 다년생 뿌리작물, 보라색 종 모양 꽃이 7~8월에 핌. 2~3년 키워 뿌리를 나물·차로 이용\n· 다량이라 3~5평까지 파종 가능하며 솎음으로 간격을 맞추면 됨\n· 장기 작물이므로 밭의 고정 구역을 정해 다른 작물과 섞이지 않게 배치"},{"name":"렌틸콩","cat":"채소","qty":"약 55알","vendor":"나눔 (출처 미상)","priceText":"700원","kind":"direct","months":{"nursery":[],"sow":[2,3],"harvest":[5,6],"fert":[]},"plan":{"sow":"2월 하순~3월 중순 직파 (장마 전 수확)","nursery":"직파 — 육묘 없음","harvest":"5월 말~6월 중순 (파종 후 90~110일)","fert":"웃거름 거의 없음 — 완숙퇴비 소량 밑거름만"},"refH":"","refF":"","sow":"· 제주(제주시 영평동) 기준 2월 하순~3월 중순 직파 — 장마 전(5월 말~6월 중순)에 수확을 마치는 것이 핵심\n· 렌틸은 서늘하고 건조한 기후를 좋아함 — 제주는 습해가 문제이므로 높은 두둑에 이랑을 만들고 배수로를 확실히\n· 파종 깊이 2~3cm, 3~4cm 간격 점파 후 10~15cm로 솎음\n· 55알이면 약 1평 — 좁은 면적에서도 자라는 소형 콩과작물","nurseryFull":"","harvest":"· 파종 후 90~110일 — 제주 기준 5월 말~6월 중순\n· 아래쪽 꼬투리부터 갈색으로 마르고 콩알이 단단해지면 포기째 뽑아 그늘 건조\n· 장마가 시작되면 꼬투리에서 싹이 트거나 곰팡이가 생기므로 서두를 것\n· 55알이면 한 줌 정도의 렌틸 — 맛보고 종자를 남기기","fert":"· 콩과 — 질소 비료는 거의 불필요, 완숙퇴비 소량(1평당 3~5kg)\n· 인산·칼리 위주로 초기 소량, 웃거름 거의 필요 없음\n· 질소 과다 시 도복(쓰러짐)하고 꼬투리가 적어짐\n· 물은 과습 금지 — 건조한 편이 오히려 안전","caution":"· 렌틸(Lens culinaris)은 완전 자가수분 — 교잡 위험이 거의 없어 채종이 쉬움\n· 콩과 연작(히카마·왜성 완두콩·강낭콩) 피하고 2~3년 돌려짓기\n· 콩과 연작 시 뿌리썩음·선충 누적, 습해에 특히 약해 배수 불량 밭에서는 실패 위험\n· 제주 장마 전 수확이 어려우면 2월 중순으로 파종을 앞당길 것","note":"나눔 (출처 미상) · 약 55알\n· 렌틸콩 — 작고 납작한 콩으로 수프·카레·샐러드용. 국내 텃밭에서는 드문 작물이라 관찰 재미가 큼\n· 55알이면 약 1평 — 수확량은 적지만 키우는 과정을 보기 좋음\n· 습해에 약하므로 제주에서는 밭 중 배수가 가장 좋은 자리에 두는 것이 좋음"},{"name":"맷돌호박","cat":"채소","qty":"4알","vendor":"나눔 (출처 미상)","priceText":"700원","kind":"nursery","months":{"nursery":[3],"sow":[4,5],"harvest":[8,9,10],"fert":[5,6,7]},"plan":{"sow":"육묘 3월 중~하순 · 정식 4월 중~하순 · 직파 4월 중~5월 초","nursery":"3월 중~하순 파종(4~6시간 불림) → 25~30일 육묘","harvest":"8~10월 (착과 후 50~60일)","fert":"1차 덩굴 뻗을 때 · 2차 첫 착과 후 칼리·칼슘"},"refH":"","refF":"추비 시기: 1차는 정식 20~25일 후(약 5월), 2차는 첫 착과 후(약 7~8월).","sow":"· 제주(제주시 영평동) 기준 — 육묘: 3월 중~하순 실내·비가림 파종(발아적온 25~30℃). 씨앗을 미지근한 물에 4~6시간 불린 뒤 2~3cm 깊이로 심고 25~30일 육묘\n· 노지 정식: 4월 중~하순(늦서리 끝나고 최저기온 10℃ 이상). 제주는 육지보다 2주 빨라 비닐 터널이면 4월 상순도 가능\n· 직파: 4월 중순~5월 초, 1구덩이 2~3알씩 3~4cm 깊이로 — 본잎 2~3매 때 1포기만 남김\n· 4알이면 2~4포기 — 1포기에 열매 1~2개씩 남기면 가을에 맷돌호박 3~6개 수확","nurseryFull":"· 제주(제주시 영평동) 기준 — 육묘: 3월 중~하순 실내·비가림 파종(발아적온 25~30℃). 씨앗을 미지근한 물에 4~6시간 불린 뒤 2~3cm 깊이로 심고 25~30일 육묘\n· 노지 정식: 4월 중~하순(늦서리 끝나고 최저기온 10℃ 이상). 제주는 육지보다 2주 빨라 비닐 터널이면 4월 상순도 가능","harvest":"· 제주 기준 파종 후 110~130일 — 8월~10월(늦가을까지 두고 완숙). 착과 후 50~60일\n· 완숙 신호: 과피가 노랗고 단단하게 익고 꼭지가 나무줄기처럼 갈색으로 말라 코르크화 — 맷돌처럼 둥글납작한 열매\n· 너무 일찍 따면 저장력·단맛이 떨어짐 — 첫 서리 전에 수확해 실온에서 2~4주 두면 완전히 익음\n· 꼭지 3~5cm를 붙여 따고 서늘하고 건조한 곳(10~15℃)에서 2~3개월 저장","fert":"· 밑거름: 1평당 완숙퇴비 15~20kg + 복합비료 100g. 질소 과다는 덩굴만 무성하고 착과 불량\n· 1차 웃거름: 덩굴이 뻗기 시작할 때(정식 20~25일 후) 질소·칼리 중심으로 포기에서 20cm 떨어져\n· 2차 웃거름: 첫 착과 후 칼리·칼슘 중심 1~2회 — 과실 비대와 당도에 중요\n· 물: 착과 후 충분히, 장마철 배수로 — 과습 시 과실썩음병","caution":"· 박과 호박속(Cucurbita moschata 계통) 1년생 덩굴 — 연작 장해가 강해 호박·오이·수박·참외를 심었던 자리 피하기, 2~3년 돌려짓기\n· 밭의 제주긴단호박·곡성애호박과 같은 시기에 꽃이 피어 꿀벌로 쉽게 교잡됨 → 채종 시 개화 전 봉지를 씌워 인공수분하거나 한 품종만 채종, 다른 품종과 500m 이상 격리\n· 맷돌호박·제주긴단호박·곡성애호박 3종이 서로 교잡될 수 있음 — 당해 수확 열매는 괜찮으나 이듬해 씨앗은 섞일 수 있음\n· 잎이 무성해 바람이 통하지 않으면 흰가루병·탄저병이 생기므로 아랫잎·곁순을 정리","note":"차비 700원 나눔 (출처 미상) · 4알\n· 봉투 표기: 손글씨 ‘맷돌’ — 맷돌처럼 둥글납작한 전통 호박(늙은호박·청둥호박). 과육이 두껍고 저장성이 좋음\n· 4알이면 2~4포기, 약 8~15평(덩굴 포함). 가을 수확 후 떡·죽·범벅·호박즙용\n· 구입처·가격은 차비 700원 나눔 기준 임시 기입 — 실제와 다르면 수정"},{"name":"모둠 상추","cat":"채소","qty":"1봉 (약 250~300알, 흑·백 혼합)","vendor":"나눔 (출처 미상)","priceText":"700원","kind":"nursery","months":{"nursery":[2,3,8,9],"sow":[3,4,9,10],"harvest":[4,5,6,10,11,12],"fert":[4,5,10,11]},"plan":{"sow":"봄 2월 하순~4월 · 가을 8월 하순~9월 하순 (광발아 — 2~3mm 얇게)","nursery":"트레이 30일(여름 25일) → 본잎 4~5매 정식 (3월 하~4월 중순 / 9~10월)","harvest":"봄 4~6월 · 가을 10~12월","fert":"활착 후(정식 15일경)부터 수확 20일 전까지 2주 간격 액비 2~3회"},"refH":"","refF":"추비 시기: 정식 15일경 1차(약 4월·10월), 이후 2주 간격 2~3회.","sow":"· 제주(제주시 영평동) 기후 기준: 육지보다 봄이 2~3주 빨라 봄 직파·육묘는 2월 하순~4월(발아적온 15~20℃, 지온 15℃ 이상). 노지 정식은 본잎 4~5매(파종 후 30일 안팎) 때 3월 하순~4월 중순, 늦어도 5월 초까지(고온장일이면 추대·쓴맛)\n· 가을: 8월 하순~9월 하순 파종 → 9~10월 정식, 수확은 10~12월. 제주는 온난해 노지로도 늦가을~초겨울 수확이 길게 가능(하우스 겨울재배는 10월 중하 파종·11월 정식 → 1~3월)\n· 고온기(8월) 팁: 30℃ 이상이면 발아가 크게 떨어지므로 종자를 물에 2~3시간 불린 뒤 서늘한 곳에서 싹틔워(저온최아) 차광망 아래 파종\n· 파종 방법: 광발아 종자라 흙을 2~3mm만 얇게 덮고 물을 충분히. 트레이 육묘 시 봄·가을 30일, 여름 25일","nurseryFull":"· 제주(제주시 영평동) 기후 기준: 육지보다 봄이 2~3주 빨라 봄 직파·육묘는 2월 하순~4월(발아적온 15~20℃, 지온 15℃ 이상). 노지 정식은 본잎 4~5매(파종 후 30일 안팎) 때 3월 하순~4월 중순, 늦어도 5월 초까지(고온장일이면 추대·쓴맛)\n· 가을: 8월 하순~9월 하순 파종 → 9~10월 정식, 수확은 10~12월. 제주는 온난해 노지로도 늦가을~초겨울 수확이 길게 가능(하우스 겨울재배는 10월 중하 파종·11월 정식 → 1~3월)\n· 파종 방법: 광발아 종자라 흙을 2~3mm만 얇게 덮고 물을 충분히. 트레이 육묘 시 봄·가을 30일, 여름 25일","harvest":"· 파종/정식 후 30~50일부터 겉잎 순차 수확(정식 후 약 30일). 파종 후 40~60일이면 수확량이 늘어남\n· 제주 기준 봄 수확 4~6월, 가을 수확 10~12월, 온난한 제주는 초겨울까지 길게 수확 가능\n· 수확 적기: 잎 폭 5~6cm·길이 15~18cm(본잎 8~10매 이상). 가운데 생장점(속잎)을 남기고 바깥 겉잎부터 뜯으면 새 잎이 계속 올라옴\n· 꽃대(추대)가 올라오면 잎이 질기고 쓴맛이 강해지므로 그 전에 수확","fert":"· 밑거름 중심: 파종·정식 2주 전 완숙 퇴비를 충분히(10a당 완숙퇴비 2,000kg, 질소:인산:칼리 20:10:15 기준). 생식하므로 반드시 완숙 퇴비만\n· 웃거름: 본잎 4~5매 후(정식 15일경 활착 후)부터 수확 전 20일경까지 2주 간격으로 묽은 액비·질소질 소량을 2~3회 나눠 줌. 질소 과다 시 잎이 연해지고 무름병에 약해지니 조금씩\n· 수확 전 10~15일경 요소 0.5%액을 2~3일 간격 2~3회 살포하면 잎색이 진해짐\n· 건조하면 잎이 질기고 쓴맛이 강해지며 과습하면 무름병 → 겉흙이 마르면 흠뻑 관수","caution":"· 국화과(상추, Lactuca sativa) — 상추끼리는 주로 자가수분이나 곤충·고습 조건에서 품종 간 교잡 가능 → 채종 시 품종별 5~10m 격리하거나 한 품종만 채종\n· 같은 국화과(치커리·쑥갓·엔다이브·라디치오)와 연작을 피하고 벼·옥수수·콩·양파 등으로 2~3년 돌려짓기. 상추 연작 시 무름병·균핵병·뿌리혹선충이 늘고 생육이 나빠짐\n· 잎상추(치마·축면)와 결구상추는 같은 종이라 교잡 가능. 모둠 상추는 여러 품종이 섞여 있어 채종해도 어떤 품종이 교잡됐는지 알기 어려움","note":"차비 700원 나눔 (출처 미상)\n· 광발아 종자라 흙을 아주 얇게(2~3mm) 덮기 — 깊게 덮으면 발아가 크게 떨어짐\n· 검정·흰 씨앗이 섞인 모둠 — 청치마·적치마·적축면 등 청·적상추가 다양하게 올라옴. 큰 것부터 솎아먹고 남은 포기의 겉잎을 오래 수확\n· 제주 여름 장마철 고온다습 시 무름병(균핵병)·달팽이·진딧물 주의. 통풍 좋게 간격을 지키고 아랫잎을 제거하며 비막이·배수로 정비\n· 한여름(7~8월)은 더우면 추대·쓴맛이 강해지므로 8월 하순 이후 가을 파종 권장"},{"name":"모둠 치커리","cat":"채소","qty":"1봉 (약 400~500알, 코팅·일반 혼합)","vendor":"나눔 (출처 미상)","priceText":"700원","kind":"nursery","months":{"nursery":[3,4,8,9],"sow":[4,5,9,10],"harvest":[5,6,10,11,12],"fert":[5,6,10,11]},"plan":{"sow":"봄 3월 상순~4월 중순 · 가을 8월 하순~9월 중순","nursery":"25~30일 → 본잎 3~5매 정식 (직파도 가능)","harvest":"봄 5~6월 · 가을 10~12월","fert":"정식 30일 후 1차 · 15~20일 후 2차, 수확 중 2~3주마다 묽은 액비"},"refH":"","refF":"추비 시기: 정식 30일 후 1차(약 5월·10월), 15~20일 후 2차.","sow":"· 제주(제주시 영평동) 기후 기준 — 봄: 3월 상순~4월 중순 파종(발아적온 20~30℃, 육묘 25~30일 후 본잎 3~5매 정식). 너무 이른 봄 저온 육묘는 6℃ 이하 저온을 받아 꽃눈분화 → 고온장일 시 추대하므로 피할 것\n· 가을: 8월 하순~9월 중순 파종 → 9~10월 정식. 제주도원 시험에서 8월 하순~9월 초 정식이 수량·상품율이 가장 좋았고 9월 중순 정식까지 가능(수확 12월 중순까지). 9월 중순 이후는 저온·눈 피해로 상품성이 떨어짐\n· 팁: 고온기(8월 상순 이전)는 발아율이 떨어지므로 8월 하순 이후 파종. 128구 플러그 트레이 30일 육묘 또는 직파(2~3mm 얇게 복토, 3~4알 점파)","nurseryFull":"· 제주(제주시 영평동) 기후 기준 — 봄: 3월 상순~4월 중순 파종(발아적온 20~30℃, 육묘 25~30일 후 본잎 3~5매 정식). 너무 이른 봄 저온 육묘는 6℃ 이하 저온을 받아 꽃눈분화 → 고온장일 시 추대하므로 피할 것\n· 가을: 8월 하순~9월 중순 파종 → 9~10월 정식. 제주도원 시험에서 8월 하순~9월 초 정식이 수량·상품율이 가장 좋았고 9월 중순 정식까지 가능(수확 12월 중순까지). 9월 중순 이후는 저온·눈 피해로 상품성이 떨어짐\n· 팁: 고온기(8월 상순 이전)는 발아율이 떨어지므로 8월 하순 이후 파종. 128구 플러그 트레이 30일 육묘 또는 직파(2~3mm 얇게 복토, 3~4알 점파)","harvest":"· 파종 후 40~60일부터 겉잎 따기(정식 후 약 3주~, 잎 길이 10~15cm 이상). 제주 기준 봄 5~6월, 가을 10~12월(노지 12월 중순까지)\n· 겉잎 수확: 가운데 생장점을 남기고 바깥잎부터 뜯으면 새 잎이 계속 올라옴. 포기째 수확은 추대 전에(정식 후 70~80일)\n· 꽃대가 올라오면 잎이 질기고 쓴맛이 강해지므로 추대 전에 수확","fert":"· 밑거름: 퇴비를 충분히(10a당 퇴비 2,000~3,000kg, 질소·칼리는 절반을 밑거름, 인산 전량 밑거름). 상추보다 비료를 더 요구하는 편\n· 웃거름: 수확 시작 후 2~3주마다 묽은 액비·질소·칼륨 중심으로 2~3회 나눠 줌(정식 30일 후 1차, 15~20일 후 2차). 잎을 계속 딸 때는 조금씩 자주\n· 토양 pH 6.0~6.5의 배수 좋은 비옥한 땅이 좋고 건조하면 잎이 질기고 쓴맛이 강해져 관수가 중요. 고온다습 시 무름병 주의","caution":"· 국화과(Cichorium intybus, 적치커리·라디치오·트레비소·엔다이브 등) — 타가수분(곤충 수분)이 강하고 자가불화합성 → 채종 시 다른 치커리·라디치오·엔다이브와 500m~800m 격리 필요(장애물·울타리 있으면 250m까지 가능). 텃밭에서는 한 품종만 채종하거나 꽃 필 때 망사·봉지로 격리\n· 주변의 야생 치커리(길가 파란 꽃)도 교잡 가능 → 채종포 주변 500m 내 제거. 엔다이브(C. endivia) 꽃가루도 C. intybus에 수정될 수 있음\n· 연작: 같은 국화과(상추·쑥갓·엔다이브·라디치오) 연작을 피하고 2~3년 돌려짓기. 무름병·점무늬병 예방","note":"차비 700원 나눔 (출처 미상)\n· 약한 광발아 성질 — 흙을 얇게(2~3mm) 복토\n· 붉은색·초록색 코팅 씨앗과 일반(갈색) 씨앗이 섞인 모둠 — 적치커리·그린치커리·트레비소 등 다양한 쌈채소 기대\n· 코팅 씨앗은 발아·초기 생육이 균일하고 병해 방제에 유리. 품종이 섞여 있어 자란 모습이 다양함\n· 제주는 바람이 강하므로 지주·방풍에 신경 쓰고 진딧물·달팽이·무름병 관리. 잎의 쓴맛(치코린)은 찬물에 담그거나 데치면 순해짐"},{"name":"미니배추","cat":"채소","qty":"1봉 (다량, 약 100알 이상 · 파란색 코팅 종자)","vendor":"나눔 (출처 미상)","priceText":"700원","kind":"nursery","months":{"nursery":[3,8,9],"sow":[3,4,9,10],"harvest":[5,6,10,11,12],"fert":[4,9,10]},"plan":{"sow":"봄 3월 상~중순 · 가을 8월 중순~9월 중순 (직파 가능)","nursery":"20~25일 → 본잎 3~4매 정식 (봄 3월 하~4월 중순 / 가을 9월 중~하순)","harvest":"봄 5~6월 · 가을 10~12월 (파종 후 50~60일)","fert":"정식 10~15일 후 1차 · 30일 2차, 15일 간격 3회까지"},"refH":"","refF":"추비 시기: 정식 10~15일 후 1차(약 4월·9월 하순), 30일 2차.","sow":"· 제주(제주시 영평동) 기준 봄: 3월 상~중순 육묘(발아적온 15~20℃) → 3월 하순~4월 중순 정식, 또는 3월 하순~4월 중순 직파\n· 가을(김장): 제주 표준 재배는 8월 중순~9월 중순 파종 → 9월 중~하순 정식 → 11월~12월 수확. 미니배추는 8월 하순~9월 중순 직파하면 10~11월 수확\n· 육묘는 20~25일, 본잎 3~4매 때 정식. 직파는 1구멍 2~3알씩 1cm 깊이, 솎아 1포기\n· 파란색은 종자 코팅제(발아·병해 보호용) — 심기 전에 씻어내면 안 됨","nurseryFull":"· 제주(제주시 영평동) 기준 봄: 3월 상~중순 육묘(발아적온 15~20℃) → 3월 하순~4월 중순 정식, 또는 3월 하순~4월 중순 직파\n· 가을(김장): 제주 표준 재배는 8월 중순~9월 중순 파종 → 9월 중~하순 정식 → 11월~12월 수확. 미니배추는 8월 하순~9월 중순 직파하면 10~11월 수확\n· 육묘는 20~25일, 본잎 3~4매 때 정식. 직파는 1구멍 2~3알씩 1cm 깊이, 솎아 1포기","harvest":"· 파종 후 50~60일(미니배추) — 봄 5월~6월, 가을 10월~12월 수확. 일반 배추보다 10~20일 빠름\n· 잎이 바깥으로 펼쳐지고 속잎이 차서 무게가 실릴 때(속이 70~80% 찬 때)가 적기 — 너무 오래 두면 속이 터짐\n· 수확 후 겉잎을 떼고 3~5일 신선하게 보관. 봄·가을 모두 겉절이·쌈·김치용\n· 여름 고온기에는 추대·벌레 피해가 크므로 7~8월 파종은 피함","fert":"· 밑거름: 1평당 완숙퇴비 8~10kg + 복합비료 60~80g, 붕소 소량(속썩음 예방). 질소는 너무 많이 주지 않음\n· 1차 웃거름: 정식 후 10~15일(활착 후) 질소·칼리 중심 소량\n· 2차 웃거름: 정식 후 30일(영양생장기) — 웃거름은 정식 후 15일 간격 3회까지 나눠서\n· 수확 2주 전부터 비료·물을 줄이면 저장성·단맛이 좋아짐. 건조·과습 모두 해","caution":"· 십자화과 — 배추·무·양배추·브로콜리·갓과 연작 시 뿌리혹병·무름병이 크므로 2~3년 돌려짓기\n· 배추는 대부분 타가수분(벌·바람) — 채종 시 다른 배추 품종과 1km 이상 격리, 채종용 포기만 따로 두고 꽃대 세움\n· 배추흰나비·벼룩잎벌레·좀벌레가 초기 잎을 심하게 먹음 — 파종 직후 한랭사 덮기 필수\n· 연작 시 배추뿌리혹병 주의 — 뿌리혹 보이면 즉시 뽑고 석회로 토양 소독","note":"차비 700원 나눔 (출처 미상) · 1봉 (다량, 약 100알 이상 · 파란색 코팅 종자)\n· 봉투 표기: ‘미니배추’ 인쇄 라벨, 파란색 코팅 종자 — 1포기 지름 15~20cm 작은 알배추용. 코팅 종자는 발아가 고르고 초기 병에 강함(심기 전 씻지 말 것)\n· 다량이면 10~15포기만 키워도 충분. 구입처·가격은 차비 700원 나눔 기준 임시 기입 — 실제와 다르면 수정"},{"name":"복애플","cat":"채소","qty":"나눔 1봉 (수량 미확인)","vendor":"설탕맘님 나눔","priceText":"700원","kind":"nursery","months":{"nursery":[3,4],"sow":[4,5],"harvest":[7,8],"fert":[5,6,7]},"plan":{"sow":"육묘 3월 말~4월 초 · 정식 4월 말~5월 초 (가을재배 6월 하~7월 초 파종)","nursery":"3월 말~4월 초 파종 → 25~30일 육묘 → 본잎 3~4매 정식","harvest":"7~8월 (가을재배 9월 하~10월)","fert":"1차 덩굴 뻗을 때 · 2차 착과 2주 후 칼리·칼슘"},"refH":"","refF":"추비 시기: 1차는 정식 20~25일 후(약 5월 중~하순), 2차는 착과 2주 후(약 7월).","sow":"· 제주(제주시 영평동) 기준 — 육묘: 3월 말~4월 초 실내·비가림 파종(발아적온 25~30℃, 최저 15℃ 이하면 발아 불량). 육묘 25~30일, 본잎 3~4매 때 정식\n· 노지 정식: 4월 말~5월 초(늦서리 끝나고 지온 18℃ 이상 안정된 뒤). 비닐 터널을 쓰면 4월 중순에도 가능\n· 가을재배(선택): 6월 하순~7월 초 파종 → 7월 중순 정식 → 9월 하순~10월 수확(서리 전)\n· 공주자몽애플과 같은 시기·같은 방법으로 육묘 (수량 미확인 1봉 — 2~3주 간격 나눠 파종 권장)","nurseryFull":"· 제주(제주시 영평동) 기준 — 육묘: 3월 말~4월 초 실내·비가림 파종(발아적온 25~30℃, 최저 15℃ 이하면 발아 불량). 육묘 25~30일, 본잎 3~4매 때 정식\n· 노지 정식: 4월 말~5월 초(늦서리 끝나고 지온 18℃ 이상 안정된 뒤). 비닐 터널을 쓰면 4월 중순에도 가능\n· 가을재배(선택): 6월 하순~7월 초 파종 → 7월 중순 정식 → 9월 하순~10월 수확(서리 전)\n· 공주자몽애플과 같은 시기·같은 방법으로 육묘 (수량 미확인 1봉 — 2~3주 간격 나눠 파종 권장)","harvest":"· 제주 기준 파종 후 90~110일 — 착과 후 30~35일, 7~8월 수확(가을재배는 9월 하순~10월)\n· 성숙 신호: 꼭지 주변 덩굴이 갈색으로 마르고 과피 색이 선명해지며 두드리면 둔탁한 소리\n· 복숭아처럼 붉은빛이 도는 계열이라면 과피 색 변화가 특히 좋은 신호 — 실제 과색은 첫 수확 때 확인\n· 서늘한 아침에 수확해 2~3일 안에 먹기, 수확 후 냉장 보관 1~2주","fert":"· 밑거름: 1평당 완숙퇴비 10~15kg + 복합비료 80~100g, 석회 150g. 질소는 절반만 밑거름\n· 1차 웃거름: 덩굴이 뻗기 시작할 때(정식 20~25일 후) 질소·칼리 중심 → 2차 웃거름: 착과 2주 후 비대기 때 칼리·칼슘 중심\n· 물: 착과 전 과습 금지, 착과 후 20일부터 충분히, 수확 1주 전 물 줄이면 당도가 오름\n· 질소 과다 시 잎만 무성하고 착과 불량 — 1회 1평당 요소 15~20g 이내","caution":"· 박과(Citrullus lanatus) 1년생 덩굴 — 박과 연작 장해가 강함. 밭의 긴꼬리조롱박(박과)과 같은 자리 연작 금지, 호박·오이·참외 재배지도 피하고 2~3년 돌려짓기(벼·옥수수·콩과·잎채소)\n· 공주자몽애플·복애플 둘 다 수박(Citrullus lanatus)이라 당해 열매 수확은 함께 심어도 괜찮지만, 내년용 씨앗을 받으려면 개화 전 암꽃·수꽃에 봉지를 씌워 인공수분(교잡 방지) 필요. 다른 수박 품종과는 채종 시 500m 이상 격리\n· 속(종)이 달라 긴꼬리조롱박(Lagenaria siceraria)과는 교잡되지 않음 — 다만 연작 장해는 함께 관리\n· 장마철 과습·탄저병·덩굴쪼김병 주의 — 높은 두둑·배수로, 잎에 물이 오래 남지 않게","note":"차비 700원 나눔 (설탕맘님) · 나눔 1봉(수량 미확인)\n· 애플수박(미니수박) — '복(복숭아)+애플' 이름의 소과종 수박. 공개 품종 등록 자료가 없는 씨앗 나눔 이름이라 일반 애플수박 재배법 기준으로 작성함 — 실제 과색·과형은 첫 수확 때 확인 필요\n· 공주자몽애플과 한 묶음으로 키우되, 채종은 두 품종 모두 봉지 인공수분으로\n· 제주 해풍 대비: 공중 지주재배 시 지주를 튼튼히 고정하고 열매는 그물망에 받쳐 둠"},{"name":"빨강 강낭콩","cat":"채소","qty":"5알","vendor":"나눔 (출처 미상)","priceText":"700원","kind":"direct","months":{"nursery":[],"sow":[3,4],"harvest":[6,7],"fert":[]},"plan":{"sow":"3월 말~4월 중순 직파 · 가을 8월 중~하순","nursery":"직파 — 육묘 없음 (솜발아 후 직파 가능)","harvest":"6~7월 풋꼬투리 · 7~8월 마른콩 (가을 10~11월)","fert":"질소 불필요 — 완숙퇴비 밑거름만, 개화기 인산·칼리 소량"},"refH":"수확 시기: 파종 후 55~65일 풋꼬투리(6월)·90일 전후 마른콩(7월).","refF":"웃거름은 개화기(약 5~6월) 인산·칼리 소량.","sow":"· 제주(제주시 영평동) 기준 봄: 3월 말~4월 중순 직파(지온 15℃ 이상)\n· 가을: 8월 중~하순 파종 → 10~11월 수확\n· 5알은 솜발아 후 직파하면 발아율 확인이 쉬움\n· 덩굴성일 가능성이 있어 파종 전에 지주(1.5~2m) 준비 — 본잎이 나며 덩굴이 뻗으면 곧바로 유인","nurseryFull":"","harvest":"· 제주 기준 파종 후 60~80일 — 풋꼬투리는 55~65일부터, 마른콩은 90일 전후\n· 붉은 콩은 완숙까지 두고 꼬투리가 마르면 포기째 뽑아 그늘에서 건조\n· 5알이면 수확량이 적으니 절반은 종자로 남겨 다음 해로\n· 풋콩으로 먹어도 되지만 붉은 강낭콩은 마른콩(밥·수프)이 일반적","fert":"· 콩과 — 완숙퇴비 밑거름만(1평당 5kg), 질소 비료는 거의 불필요\n· 개화기 인산·칼리 소량, 꼬투리 살이 때 칼리 조금\n· 질소 과다는 도복·잎만 무성\n· 물은 개화·결실기에 고르게","caution":"· 강낭콩(Phaseolus vulgaris) — 자가수분 위주이나 채종 시 다른 강낭콩(얼룩 난쟁이 강낭콩)과 5~10m 격리 권장\n· 같은 종이라 꽃이 겹치면 교잡돼 얼룩·색이 섞일 수 있음\n· 콩과 연작(히카마·왜성 완두콩·얼룩 난쟁이 강낭콩) 피하고 2~3년 돌려짓기\n· 과습·장마철 배수 필수 — 콩류는 뿌리썩음에 약함","note":"나눔 (출처 미상) · 5알\n· 빨강 강낭콩(키드니빈) — 붉고 콩팥 모양의 마른콩. 밥에 넣거나 삶아 샐러드·수프로\n· 5알이면 1.5m 한 줄 — 맛보고 종자를 늘리는 것이 목표\n· 덩굴성 여부 미상 — 덩굴이 뻗으면 지주를 세워 줄 것"},{"name":"순돌이와대근이","cat":"채소","qty":"20립","vendor":"구입","priceText":"2,500원","kind":"nursery","months":{"nursery":[2,3],"sow":[4],"harvest":[6,7,8,9,10,11],"fert":[5,6,7,8,9]},"plan":{"sow":"육묘 2월 중~하순 · 정식 4월 중~하순","nursery":"2월 중~하순 파종 (25~30℃·야간 15℃ 이상) → 본잎 10~12매·첫 꽃 필 때 정식","harvest":"6월 말~11월 (서리 전까지, 3~5일 간격)","fert":"정식 후 25~30일 간격 웃거름 3~4회 (질소·칼리), 밑거름에 석회 200g"},"refH":"","refF":"","sow":"· 제주(제주시 영평동) 기준 — 육묘 2월 중~하순(발아적온 25~30℃, 야간 15℃ 이상 유지. 저온이면 3~4주 걸림)\n· 본잎 10~12매 되고 첫 꽃이 필 때(4월 중~하순) 정식 — 제주 노지 정식은 4월 중~하순으로 육지보다 10일~2주 빠름(늦서리 주의)\n· 비닐 터널 재배 시 3월 하순 정식도 가능하나, 꽃 필 때 저온(13℃ 이하)이면 기형과가 생김\n· 20립이면 18~20주 육묘 — 1~2주 여유를 두고 파종","nurseryFull":"· 제주(제주시 영평동) 기준 — 육묘 2월 중~하순(발아적온 25~30℃, 야간 15℃ 이상 유지. 저온이면 3~4주 걸림)\n· 본잎 10~12매 되고 첫 꽃이 필 때(4월 중~하순) 정식 — 제주 노지 정식은 4월 중~하순으로 육지보다 10일~2주 빠름(늦서리 주의)\n· 비닐 터널 재배 시 3월 하순 정식도 가능하나, 꽃 필 때 저온(13℃ 이하)이면 기형과가 생김\n· 20립이면 18~20주 육묘 — 1~2주 여유를 두고 파종","harvest":"· 제주 기준 6월 말~11월(서리 전까지) 수확\n· 풋고추는 꽃 핀 후 20~25일, 붉은고추는 완숙까지 40~50일. 순한맛 품종이라 풋고추는 거의 맵지 않고, 완숙 건고추로 말리면 은은한 매운맛\n· 3~5일 간격으로 따 주면 계속 새 꽃이 피어 서리 전까지 수확 지속\n· 후기 단과·곡과 발생이 적어 건고추용 마지막 수확까지 과형이 고른 편","fert":"· 밑거름: 1평당 완숙퇴비 10~15kg + 복합비료 80~100g, 석회(칼슘) 200g — 고추는 칼슘 결핍에 약함\n· 정식 후 25~30일 간격으로 웃거름 3~4회(질소·칼리), 포기에서 15cm 떨어져 구멍비료\n· 장마철 탄저병·역병 예방: 배수로 정비, 비가림 터널·아인산 엽면시비, 아래쪽 잎 따 통풍\n· 칼슘 부족으로 배꼽썩음·잎 끝마름이 보이면 염화칼슘 0.3% 엽면시비","caution":"· 가지과 — 감자, 가지와 같은 자리에 연작 금지. 3~4년 돌려짓기(가지과 → 배추과·콩과 등)\n· 고추류는 곤충(벌·파리) 타가수분이 활발 — 채종 시 다른 고추·단고추·파프리카 품종과 50m 이상 격리하거나 개화기에 망 씌우기. 밭에 청양고추도 있으니 두 품종 사이 교잡 주의\n· 가까이 심으면 매운맛·모양이 섞이고, 순한맛 품종이 매워지는 교잡이 실제로 생김\n· 연작 시 뿌리혹선충·청고병(풋마름병)이 누적되므로 토양 소독·윤작 필수","note":"구입 · 20립\n· 복합내병계 · 건과품질 우수 (바름씨드)\n· ‘순돌이와대근이’ — 바름씨드(바른씨드)의 순한맛 초극대과 고추. 칼라병·탄저병·역병·바이러스에 강한 복합내병계\n· 과가 굵고 길며 건과 색택·제분율이 좋아 고춧가루용으로 우수. 곁순(측지) 3~4개를 남기고 키우면 수량 확보에 좋음\n· 사진은 구입한 씨앗 봉투 앞면"},{"name":"아바타상추","cat":"채소","qty":"1봉 (다량, 약 100알 내외)","vendor":"나눔 (출처 미상)","priceText":"700원","kind":"nursery","months":{"nursery":[2,3,8,9],"sow":[3,4,9,10],"harvest":[4,5,6,10,11,12],"fert":[4,5,10,11]},"plan":{"sow":"봄 2월 하순~4월 · 가을 8월 하순~9월 하순","nursery":"본잎 4~5매(파종 후 30일 안팎) → 3월 하순~4월 중순 / 9~10월 정식","harvest":"봄 4월 하순~6월 · 가을 10~12월 (파종 후 50~60일)","fert":"활착 후(정식 15일경)부터 수확 20일 전까지 2주 간격 액비 2~3회"},"refH":"","refF":"추비 시기: 정식 15일경 1차(약 4월·10월), 이후 2주 간격 2~3회.","sow":"· 제주(제주시 영평동) 기준 봄: 2월 하순~4월 파종(발아적온 15~20℃, 지온 15℃ 이상). 광발아성이라 흙을 2~3mm 아주 얇게 덮고 물 충분히\n· 노지 정식: 본잎 4~5매(파종 후 30일 안팎) 때 3월 하순~4월 중순, 늦어도 5월 초 — 고온장일이면 추대\n· 가을: 8월 하순~9월 하순 파종 → 9~10월 정식 → 10~12월 수확. 제주는 초겨울까지 노지 수확 가능\n· 100알이면 20~30포기 — 2~3주 간격 나눠 파종(여름은 30℃ 이상이면 저온최아 후 서늘한 곳에서)","nurseryFull":"· 노지 정식: 본잎 4~5매(파종 후 30일 안팎) 때 3월 하순~4월 중순, 늦어도 5월 초 — 고온장일이면 추대\n· 가을: 8월 하순~9월 하순 파종 → 9~10월 정식 → 10~12월 수확. 제주는 초겨울까지 노지 수확 가능","harvest":"· 제주 기준 봄 4월 하순~6월, 가을 10~12월 — 파종 후 50~60일, 정식 후 약 30~40일\n· 겉잎부터 떼어 먹거나 포기 전체를 수확. 속이 70~80% 찬 느슨한 결구일 때 포기째 수확해도 좋음\n· 아랫잎이 땅에 닿지 않게 띄우고 겉잎부터 순차 수확하면 수확 기간이 길어짐\n· 추대(꽃대)가 올라오면 잎이 질기고 쓴맛이 강해지므로 그 전에 수확. 수확 후 냉장 하루~이틀 두면 단맛이 살아남","fert":"· 밑거름: 파종·정식 2주 전 완숙퇴비 충분히 + 복합비료 70~80g/평. 생식하므로 반드시 완숙퇴비\n· 웃거름: 활착 후(정식 15일경)부터 수확 20일 전까지 2주 간격 묽은 액비·질소 소량 2~3회\n· 질소 과다 시 잎이 연해지고 무름병에 약해짐 — 조금씩 자주\n· 건조하면 잎이 질기고 쓴맛, 과습하면 무름병 — 겉흙이 마르면 흠뻑","caution":"· 국화과(상추, Lactuca sativa) — 상추끼리는 주로 자가수분이나 밭의 모둠 상추·적오크상추와 가까우면 고습·곤충으로 교잡될 수 있음 → 채종 시 5~10m 격리하거나 한 품종만\n· 국화과(치커리·쑥갓·엔다이브) 연작 피하고 2~3년 돌려짓기 — 무름병·균핵병·뿌리혹선충\n· 제주 장마철 고온다습 시 무름병·달팽이·진딧물 주의 — 통풍 좋게 간격 지키고 아랫잎 제거\n· 한여름(7~8월)은 추대·쓴맛이 강해 8월 하순 이후 가을 파종 권장","note":"차비 700원 나눔 (출처 미상) · 1봉 (다량, 약 100알 내외)\n· 봉투 표기: ‘아바타’ 인쇄 라벨. 길쭉한 회색 씨앗 — 아시아종묘 ‘아바타’ 상추(포기상추, 잎 두껍고 아삭·단맛)\n· 100알이면 20~30포기, 약 2~3평. 구입처·가격은 차비 700원 나눔 기준 임시 기입 — 실제와 다르면 수정"},{"name":"알타리","cat":"채소","qty":"약 40알 (녹색 코팅 종자)","vendor":"나눔 (출처 미상)","priceText":"700원","kind":"direct","months":{"nursery":[],"sow":[2,3,4,8,9],"harvest":[4,5,6,11,12],"fert":[3,4,9,10]},"plan":{"sow":"봄 2월 하순~4월 상순 · 가을 8월 하순~9월 하순 직파","nursery":"직파 — 육묘 없음 (1구멍 2~3알, 1cm)","harvest":"봄 4월 하순~6월 상순 · 가을 11월~12월 초 (파종 후 50~65일)","fert":"파종 20일 후 1차 · 35일 후 2차 소량 (질소·칼리)"},"refH":"","refF":"","sow":"· 제주(제주시 영평동) 기준 봄: 2월 하순~4월 상순 직파(발아적온 15~20℃)\n· 가을: 8월 하순~9월 하순 직파 — 제주는 늦가을~초겨울까지 김장 알타리가 잘 큼(11~12월 수확)\n· 직파 작물 — 1구멍 2~3알씩 1cm 깊이로 파종 후 흙 덮고 물 충분히\n· 40알이면 1구멍 3알 기준 13구멍, 줄 2m 2줄 정도","nurseryFull":"","harvest":"· 파종 후 50~65일 — 뿌리 지름 4~5cm, 잎 6~7장일 때\n· 제주 봄 파종은 4월 하순~6월 상순, 가을 파종은 11월~12월 초 수확\n· 너무 늦으면 뿌리가 갈라지고 바람들이(속이 빔) 생김\n· 잎은 10cm 남기고 자르면 알타리 김치·겉절이에 바로 사용","fert":"· 밑거름: 1평당 완숙퇴비 8kg + 복합비료 50~60g, 붕소(B) 소량 — 결핍 시 속썩음\n· 파종 20일 후 솎음질과 함께 1차 웃거름(질소·칼리), 포기 사이 흙을 북주기\n· 2차 웃거름은 파종 35일 후 소량 — 과다하면 잎만 무성하고 뿌리가 작아짐\n· 건조와 과습 모두 해 — 물은 고르게, 장마철 배수로 필수","caution":"· 십자화과(배추과) — 배추·무·갓·양배추와 연작 시 뿌리혹병·무름병이 심해짐. 2~3년 돌려짓기\n· 무 종류는 곤충 타가수분이 강해 채종 시 다른 무 품종과 500m 이상 격리 필요(당해 수확에는 무관)\n· 채종을 하지 않으면 꽃대가 올라오기 전에 수확해 뿌리를 먹는 것이 목적\n· 잎벌레·벼룩잎벌레가 초기 잎을 심하게 먹으므로 파종 직후 망사 덮기 권장","note":"나눔 (출처 미상) · 약 40알 (녹색 코팅 종자)\n· 알타리(총각무) — 잎과 뿌리를 함께 김치로 담그는 작은 무. 코팅 종자는 발아 균일\n· 40알이면 알타리 김치 1~2회 담글 양(약 13포기)\n· 제주는 가을 파종이 특히 잘 맞아 11~12월 김장용으로 안성맞춤"},{"name":"얼룩 난쟁이 강낭콩","cat":"채소","qty":"3알","vendor":"나눔 (출처 미상)","priceText":"700원","kind":"direct","months":{"nursery":[],"sow":[3,4],"harvest":[6,7],"fert":[]},"plan":{"sow":"3월 말~4월 중순 직파 · 가을 8월 중~하순","nursery":"직파 — 육묘 없음 (솜발아 후 직파)","harvest":"6~7월 풋꼬투리 · 7~8월 마른콩 (가을 10~11월)","fert":"질소 불필요 — 완숙퇴비 밑거름만, 개화기~꼬투리 살이 때 인산·칼리 소량"},"refH":"수확 시기: 파종 후 55~75일 풋꼬투리(6월)·80~90일 마른콩(7월).","refF":"웃거름은 개화기~꼬투리 살이 때(약 5~6월) 인산·칼리 소량.","sow":"· 제주(제주시 영평동) 기준 봄: 3월 말~4월 중순 직파(지온 15℃ 이상, 발아적온 20~25℃)\n· 가을: 8월 중~하순 파종 → 10~11월 수확(서리 전)\n· 3알은 솜발아 후 싹이 1cm 나오면 직파 — 새·쥐 피해와 과습을 피할 수 있음\n· 왜성(키 40~50cm)이라 큰 지주 없이도 재배 가능","nurseryFull":"","harvest":"· 제주 기준 파종 후 55~75일 풋꼬투리 수확, 마른콩은 80~90일\n· 꼬투리가 통통해지고 콩알이 보일 때가 풋콩 적기 — 3~4일 간격 수확\n· 마른콩은 꼬투리가 노랗게 마르고 흔들면 소리 날 때 포기째 뽑아 건조\n· 3알이면 수확량이 적으니 풋콩으로 맛보고 일부는 종자로 남기기","fert":"· 콩과 — 밑거름은 완숙퇴비만(1평당 5kg), 질소 비료는 주지 않음\n· 개화기~꼬투리 살이 때 인산·칼리 소량\n· 질소 과다 시 덩굴만 무성하고 꼬투리 적음\n· 물은 개화·결실기에 고르게, 과습 시 뿌리썩음 주의","caution":"· 강낭콩(Phaseolus vulgaris)은 자가수분 위주 — 채종 시 다른 강낭콩과 5~10m 격리 권장\n· 밭의 빨강 강낭콩과 같은 종이라 채종 시 서로 교잡될 수 있음 → 꽃이 필 때 5~10m 띄우거나 한 품종만 채종\n· 콩과 연작 피하기 — 히카마·왜성 완두콩·렌틸콩과 같은 자리 반복 재배 금지, 2~3년 돌려짓기\n· 콩과 연작 시 뿌리썩음·선충이 늘어남","note":"나눔 (출처 미상) · 3알\n· 얼룩무늬(보를로티형) 난쟁이 강낭콩 — 붉은 바탕에 크림색 얼룩이 있는 콩. 삶으면 밤색으로 변하고 고소함\n· 3알은 소량이므로 화분·밭 구석에 심어 맛보고, 잘 자라면 다음 해 종자로 늘리기\n· 덩굴성 여부는 자라면서 확인 — 덩굴이 길게 뻗으면 지주를 세울 것"},{"name":"왜성 완두콩","cat":"채소","qty":"5알","vendor":"나눔 (출처 미상)","priceText":"700원","kind":"direct","months":{"nursery":[],"sow":[2,3,10,11],"harvest":[5,6],"fert":[]},"plan":{"sow":"봄 2월 중순~3월 상순 직파 · 가을 월동 10월 하순~11월 중순","nursery":"직파 — 육묘 없음 (솜발아 후 직파)","harvest":"5월 중순~6월 상순 (파종 후 70~90일, 월동은 5월 초)","fert":"질소 불필요 — 완숙퇴비 밑거름, 개화기~꼬투리 인산·칼륨 소량"},"refH":"","refF":"웃거름은 개화기~꼬투리 살이 때(약 4월 하순~5월) 인산·칼륨 소량.","sow":"· 제주(제주시 영평동) 기준 봄: 2월 중순~3월 상순 직파(발아 최저 5℃, 15~20℃에서 가장 좋음)\n· 가을 월동: 10월 하순~11월 중순 파종 → 겨울 짚·부직포 덮어 월동 → 5월 초 수확(제주는 월동 재배 가능)\n· 5알은 솜발아(물에 12시간 불린 뒤 젖은 키친타월) 후 싹이 보이면 직파하면 안전\n· 왜성(키 40~60cm)이라 60~80cm 지주·끈만 있으면 됨","nurseryFull":"","harvest":"· 파종 후 70~90일 — 제주 봄 파종은 5월 중순~6월 상순 수확\n· 꼬투리 살이 오르고 안의 콩알이 보이기 시작할 때(어린 꼬투리)가 가장 달고 부드러움\n· 3~4일 간격으로 따 주면 계속 열림. 너무 늦으면 꼬투리가 질겨짐\n· 마른 완두콩은 꼬투리가 갈색이 되고 흔들면 소리 날 때","fert":"· 콩과라 질소 고정 — 밑거름은 완숙퇴비 위주(1평당 5~8kg), 질소 비료는 거의 주지 않음\n· 개화기~꼬투리 살이 때 인산·칼륨 소량(1평당 20g 내외)\n· 질소 과다 시 덩굴만 무성하고 꼬투리가 적고 도복\n· 물은 개화·결실기에 고르게 — 건조하면 꼬투리가 떨어짐","caution":"· 완두는 자가수분 위주 — 채종 시 다른 완두와 3~5m만 격리해도 충분\n· 콩과 연작 피하기 — 밭의 히카마(콩과 아님)·강낭콩·렌틸콩과 같은 자리 반복 재배 금지, 2~3년 돌려짓기\n· 콩과 연작 시 뿌리썩음·선충이 늘고 생육이 급격히 떨어짐\n· 새(비둘기·까치)가 꼬투리를 쪼아 먹으므로 결실기 새 방지망 고려","note":"나눔 (출처 미상) · 5알\n· 왜성 완두콩(키 40~60cm) — 큰 지주 없이 제주 바람에도 재배 가능한 소형 완두\n· 5알이면 1m 줄 한 줄 — 수확량은 적지만 아이와 함께 키우기 좋은 양\n· 꽃이 피면 완두꽃 특유의 향이 좋고, 꼬투리째 데쳐 먹거나 콩만 넣어 밥에 넣어도 좋음"},{"name":"적아스파라거스","cat":"채소","qty":"4알","vendor":"나눔 (출처 미상)","priceText":"700원","kind":"nursery","months":{"nursery":[3,4,5],"sow":[3,4],"harvest":[4,5,8,9,10],"fert":[4,5,9]},"plan":{"sow":"파종 3월 하순~5월 중순 → 이듬해 3월 하순~4월 상순 정식 (가을 정식 10월 하~11월 상)","nursery":"상토 1~2cm, 20~25℃에서 2~3주 발아 → 3~4개월~1년 육묘 (지상경 3~4본)","harvest":"정식 3년차부터 4~5월 (8~10월 억제 수확 가능)","fert":"4~5월 새 잎 자랄 때 · 9월 질소·칼리 — 최종 시비 9월 말"},"refH":"","refF":"","sow":"· 제주(제주시 영평동) 기준 — 파종: 3월 하순~5월 중순(발아적온 25~30℃). 미지근한 물에 24~48시간 불린 뒤 상토에 1~2cm 깊이로 심고 20~25℃ 유지 → 2~3주 발아\n· 육묘: 상자·포트에서 3~4개월~1년 키워 지상경 3~4본·뿌리 5~6개인 묘로 정식 (다년생이라 정식 첫해는 수확 안 함)\n· 정식: 이듬해 3월 하순~4월 상순(제주는 10월 하순~11월 상순도 가능) — 늦가을 경엽이 마른 뒤나 새순 나기 전\n· 4알이면 4포기 — 발아율을 고려해 4알을 모두 육묘해 3~4포기를 남김","nurseryFull":"· 육묘: 상자·포트에서 3~4개월~1년 키워 지상경 3~4본·뿌리 5~6개인 묘로 정식 (다년생이라 정식 첫해는 수확 안 함)\n· 정식: 이듬해 3월 하순~4월 상순(제주는 10월 하순~11월 상순도 가능) — 늦가을 경엽이 마른 뒤나 새순 나기 전\n· 4알이면 4포기 — 발아율을 고려해 4알을 모두 육묘해 3~4포기를 남김","harvest":"· 제주 노지 기준 3년차 봄부터 — 4월 중~5월(제주는 4월 상·중순부터). 첫해는 2주간만 수확하고 해마다 수확 기간을 늘림\n· 순이 지상으로 25~27cm 자랐을 때 땅속 1~2cm 깊이에서 자름 — 아침·저녁으로 수확\n· 이듬해 여름·가을(8~10월)에도 억제 수확 가능. 적아스파라거스는 자색이 짙을 때(순 길이 20cm 내외)가 가장 단맛이 강함\n· 수확 후에는 7~10개 좋은 줄기만 남기고 나머지를 솎아 그루를 키움. 한 그루에서 10~15년 수확","fert":"· 밑거름: 정식 1개월 전 1평당 석회 300~400g, 2주 전 완숙퇴비 4~6kg + 질소 20kg/10a 상당량\n· 봄·가을 웃거름: 새 잎이 자라기 시작할 때(4~5월)와 9월에 질소·칼리 중심 — 1평당 요소·복합비료 소량\n· 봄 수확 중에는 비료를 거의 주지 않고 석회·미량요소만(저장 양분으로 순이 나옴)\n· 최종 시비는 9월 말 — 늦가을 질소는 동해·웃자람 유발. 물은 생육기 충분히, 평소 배수 중요","caution":"· 백합과(아스파라거스속) 다년생 — 한 자리에서 10~15년 자라 정식 자리를 잘 골라야 함. 같은 자리 연작 금지(2~3년 다른 작물 후 재식)\n· 알뿌리(다년근) 번식 — 종자는 암그루에만 열림. 채종 시 다른 아스파라거스와 3~5m 이상 격리\n· 장마철 과습·배수 불량 시 뿌리썩음병 — 높은 두둑과 배수로 필수\n· 아스파라거스 잎벌레·잎마름병 주의, 겨울에는 짚·낙엽으로 덮어 언피해 방지","note":"차비 700원 나눔 (출처 미상) · 4알\n· 봉투 표기: ‘적아스파라거스’ 인쇄 라벨 · 씨앗이 검고 주름짐 — 적색(보라색) 아스파라거스, 안토시아닌이 있어 일반 녹색종보다 단맛이 강하고 부드러움\n· 4알이면 4포기, 약 4~6평. 다년생이라 첫 수확은 정식 3년차 봄부터\n· 구입처·가격은 차비 700원 나눔 기준 임시 기입 — 실제와 다르면 수정"},{"name":"적오크상추","cat":"채소","qty":"2봉 (약 500~600알, 흑색 종자)","vendor":"나눔 (출처 미상)","priceText":"700원","kind":"nursery","months":{"nursery":[2,3,8,9],"sow":[3,4,9,10],"harvest":[5,6,10,11,12],"fert":[4,5,10,11]},"plan":{"sow":"봄 2월 하순~4월 · 가을 8월 하순~9월 하순","nursery":"25~30일 후 본잎 4~5매 정식 (광발아 — 2~3mm)","harvest":"봄 5~6월 · 가을 10~12월 중순 (파종 후 40~60일)","fert":"정식 15~20일 1차 · 겉잎 수확 시작 후 2주 간격 액비 1~2회"},"refH":"","refF":"추비 시기: 정식 15~20일 후 1차(약 4월·10월), 이후 2주 간격 1~2회.","sow":"· 제주(제주시 영평동) 기준 봄: 2월 하순~4월 파종(발아적온 15~20℃, 25℃ 이상이면 발아 불량). 육묘 25~30일 후 본잎 4~5매 정식\n· 가을: 8월 하순~9월 하순 파종 → 9~10월 정식 → 11~12월 수확(제주는 12월 중순까지 노지 수확 가능)\n· 광발아 종자 — 흙을 2~3mm 아주 얇게만 덮고(덮지 않아도 됨) 물을 분무로. 25℃ 이상 고온기에는 저온최아 후 파종\n· 2봉 500~600알이면 2~3주 간격 4~5회 나눠 파종해 계속 수확","nurseryFull":"· 제주(제주시 영평동) 기준 봄: 2월 하순~4월 파종(발아적온 15~20℃, 25℃ 이상이면 발아 불량). 육묘 25~30일 후 본잎 4~5매 정식\n· 가을: 8월 하순~9월 하순 파종 → 9~10월 정식 → 11~12월 수확(제주는 12월 중순까지 노지 수확 가능)","harvest":"· 파종 후 40~60일부터 겉잎 수확(정식 후 약 3주~, 잎 길이 10~15cm 이상)\n· 제주 기준 봄 5~6월, 가을 10~12월 중순까지. 가운데 생장점을 남기고 바깥잎부터 뜯으면 계속 새 잎이 나옴\n· 포기째 수확은 추대 전(정식 후 70~80일)\n· 고온기에는 추대가 빨라 잎이 질기고 쓴맛이 강해지므로 추대 전에 수확","fert":"· 밑거름: 1평당 완숙퇴비 8~10kg + 복합비료 60~80g(질소는 적게 — 과다하면 잎이 물러지고 병에 약함)\n· 정식 후 15~20일 1차, 겉잎 수확 시작 후 2주 간격으로 묽은 액비 1~2회\n· 칼슘 결핍(잎 끝마름)이 잘 생기므로 석회를 밑거름에 넣고 건조를 피할 것\n· 상추는 뿌리가 얕아 건조에 약함 — 물은 아침에 충분히","caution":"· 국화과(Lactuca sativa) — 밭의 모둠 상추·적치커리·모둠 치커리와 연작 피하고 2~3년 돌려짓기\n· 채종 시 모둠 상추와 5~10m 이상 격리(개화기가 겹치면 망사·봉지 격리). 상추는 자가수분 위주지만 개화기에 벌이 오면 교잡됨\n· 연작 시 무름병·노균병·뿌리썩음이 늘고, 상추는 특히 여름 고온다습에 무름병이 심함\n· 잎이 흙에 닿지 않게 멀칭하고, 비 온 뒤 통풍을 확보","note":"나눔 (출처 미상) · 2봉 (약 500~600알, 흑색 종자)\n· 적오크리프(참나무잎 모양 붉은 상추) — 붉은색은 햇빛과 서늘한 온도에서 진해지고, 여름 고온·차광에서는 녹색으로 돌아감\n· 2봉이면 3~4차례 나눠 파종 가능, 겉잎 수확으로 한 포기에서 3~4번 딸 수 있음\n· 쌈·샐러드 겸용, 잎이 부드러워 아이들도 먹기 좋음"},{"name":"적치커리","cat":"채소","qty":"2봉 (약 500~600알)","vendor":"나눔 (출처 미상)","priceText":"700원","kind":"nursery","months":{"nursery":[3,4,8,9],"sow":[4,5,9,10],"harvest":[5,6,10,11],"fert":[4,5,9,10]},"plan":{"sow":"봄 3월 상순~4월 중순 · 가을 8월 하순~9월 중순","nursery":"25~30일 → 본잎 4~5매 정식 (결구종은 육묘 이식)","harvest":"봄 5~6월 · 가을 10~11월 (파종 후 60~80일, 서리 전)","fert":"정식 후 20일 질소 소량 · 결구 전 칼리·붕소"},"refH":"","refF":"추비 시기: 정식 약 20일 후(약 5월·10월) 질소 소량, 결구 전(약 10월) 칼리·붕소.","sow":"· 제주(제주시 영평동) 기준 봄: 3월 상순~4월 중순 파종(발아적온 20~25℃), 육묘 25~30일 후 본잎 4~5매 정식\n· 가을: 8월 하순~9월 중순 파종 → 9~10월 정식 → 10~12월 수확. 서늘할수록 붉은색과 결구가 좋아짐\n· 직파도 가능(2~3mm 복토, 3~4알 점파 후 솎음)하지만 결구종은 육묘 이식이 균일\n· 2봉 500~600알이면 3~4평에 충분, 3주 간격으로 나눠 파종","nurseryFull":"· 제주(제주시 영평동) 기준 봄: 3월 상순~4월 중순 파종(발아적온 20~25℃), 육묘 25~30일 후 본잎 4~5매 정식\n· 가을: 8월 하순~9월 중순 파종 → 9~10월 정식 → 10~12월 수확. 서늘할수록 붉은색과 결구가 좋아짐\n· 직파도 가능(2~3mm 복토, 3~4알 점파 후 솎음)하지만 결구종은 육묘 이식이 균일","harvest":"· 제주 기준 파종 후 60~80일 — 결구가 단단해지고 가운데가 붉게 물들 때 수확(가을 10~11월, 봄 5~6월)\n· 잎 수확은 결구 전에도 가능(겉잎 2~3장씩)\n· 서리 전에 모두 수확 — 얼면 속이 물러짐\n· 추대(꽃대)가 올라오면 잎이 질겨지므로 그 전에 수확","fert":"· 밑거름: 1평당 완숙퇴비 10kg + 복합비료 60~80g\n· 정식 후 20일 1회 질소 소량 웃거름, 결구 시작 전 칼리·붕소 보충\n· 질소 과다는 잎만 무성하고 결구가 안 됨 — 1회 1평당 요소 15~20g 이내\n· 건조하면 쓴맛이 강해지므로 물을 고르게","caution":"· 국화과(Cichorium intybus) — 밭의 모둠 치커리·청치커리와 같은 종이라 타가수분(곤충) 교잡 위험이 매우 높음\n· 채종하려면 다른 치커리와 500m 이상 격리(장애물·울타리 있으면 250m까지 가능). 쌈용으로 함께 심는 것은 무방하나 꽃이 피면 서로 수분됨\n· 국화과(모둠 상추·적오크상추·모둠 치커리) 연작 피하고 2~3년 돌려짓기\n· 무름병·점무늬병 예방 — 배수와 통풍, 잎이 흙에 닿지 않게","note":"나눔 (출처 미상) · 2봉 (약 500~600알)\n· 적치커리(라디치오 계열) — 붉은 잎에 흰 잎맥, 쓴맛이 특징. 결구종은 샐러드, 잎은 쌈\n· 2봉이면 3~4평, 3주 간격 파종으로 10~12월까지 수확\n· 쓴맛(치코린)은 찬물에 10~20분 담그거나 데치면 순해짐"},{"name":"제주긴단호박","cat":"채소","qty":"2봉 (각 5알, 총 10알)","vendor":"나눔 (출처 미상)","priceText":"700원","kind":"nursery","months":{"nursery":[3],"sow":[4,5],"harvest":[7,8,9],"fert":[5,6,7]},"plan":{"sow":"육묘 3월 상~중순 · 정식 4월 중~하순 · 직파 4월 중~5월 초","nursery":"3월 상~중순 파종(4~6시간 불림) → 25~30일 육묘","harvest":"7월 하순~9월 (착과 후 40~50일)","fert":"1차 덩굴 뻗을 때 · 2차 첫 착과 후 칼리·칼슘"},"refH":"","refF":"추비 시기: 1차는 정식 20~25일 후(약 5월), 2차는 첫 착과 후(약 7월).","sow":"· 제주(제주시 영평동) 기준 — 육묘: 3월 상~중순 실내·비가림 파종(발아적온 25~30℃). 씨앗을 미지근한 물에 4~6시간 불린 뒤 2~3cm 깊이로 심고, 25~30일 육묘\n· 노지 정식: 4월 중~하순(늦서리 끝나고 최저기온 10℃ 이상). 제주는 육지보다 봄이 2주가량 빨라 비닐 터널을 쓰면 4월 상순 정식도 가능\n· 직파: 4월 중순~5월 초, 1구덩이 2~3알씩 3~4cm 깊이로 심고 본잎 2~3매 때 1포기만 남김\n· 10알이면 5~8포기 — 5월 상순 1차, 5월 하순 2차로 나눠 파종하면 장마 전후 착과 실패를 메울 수 있음","nurseryFull":"· 제주(제주시 영평동) 기준 — 육묘: 3월 상~중순 실내·비가림 파종(발아적온 25~30℃). 씨앗을 미지근한 물에 4~6시간 불린 뒤 2~3cm 깊이로 심고, 25~30일 육묘\n· 노지 정식: 4월 중~하순(늦서리 끝나고 최저기온 10℃ 이상). 제주는 육지보다 봄이 2주가량 빨라 비닐 터널을 쓰면 4월 상순 정식도 가능","harvest":"· 제주 기준 파종 후 100~120일 — 7월 하순~9월 수확. 착과 후 40~50일\n· 완숙 신호: 길쭉한 항아리형 열매의 과피가 짙은 녹색에서 단단하게 경화되고 꼭지(과경)가 갈색으로 말라 코르크처럼 됨\n· 너무 일찍 따면 단맛·전분이 부족 — 수확 후 서늘하고 통풍 좋은 곳에서 1~2주 큐어링하면 당도가 오르고 2~3개월 저장\n· 풋호박(어린 열매)으로 먹을 때는 착과 후 20~25일에 이르게 수확","fert":"· 밑거름: 1평당 완숙퇴비 15~20kg + 복합비료 100g. 질소 과다는 덩굴만 무성하고 착과가 적으므로 질소는 절반만\n· 1차 웃거름: 덩굴이 뻗기 시작할 때(정식 20~25일 후) 질소·칼리 중심으로 포기에서 20cm 떨어진 곳에\n· 2차 웃거름: 첫 착과 후(과실 비대기) 칼리·칼슘 중심으로 1~2회 — 당도와 저장성에 중요\n· 물: 착과 후 20일부터 충분히, 수확 1주 전에 줄이면 당도가 올라감. 장마철 배수로 필수","caution":"· 박과 호박속(Cucurbita) 1년생 덩굴 — 연작 장해가 크므로 호박·오이·참외·수박을 심었던 자리를 피하고 2~3년 돌려짓기\n· 밭의 맷돌호박·곡성애호박과 같은 시기(5~6월)에 꽃이 피면 꿀벌·바람으로 서로 교잡됨 → 내년용 씨앗을 받으려면 개화 전 암꽃·수꽃에 봉지를 씌워 인공수분하거나 한 품종만 채종\n· 다른 호박 품종과 채종 시 500m~1km 이상 격리 필요. 그냥 먹는 열매는 교잡돼도 맛에 큰 영향 없음\n· 장마철 과실썩음병·탄저병·덩굴마름병 주의 — 높은 두둑과 배수로, 잎에 물이 오래 남지 않게","note":"차비 700원 나눔 (출처 미상) · 2봉 (각 5알, 총 10알)\n· 봉투 표기: ‘토종제주긴…’(초록 글씨 라벨) 5알 + ‘제주긴단호박’(인쇄 라벨) 5알 — 두 봉을 합쳐 10알\n· 제주 재래 긴단호박 — 길쭉한 타원형에 육질이 진한 주황색이고 단맛이 강한 토종 단호박. 공개 품종 자료가 없어 일반 단호박(서양계) 재배법을 기준으로 작성함 — 실제 과형·당도는 첫 수확 때 확인 필요\n· 10알이면 5~8포기, 약 6~10평(덩굴 포함). 구입처·가격은 차비 700원 나눔 기준 임시 기입 — 실제와 다르면 수정"},{"name":"청양고추","cat":"채소","qty":"2봉 (약 22알)","vendor":"나눔 (출처 미상)","priceText":"700원","kind":"nursery","months":{"nursery":[2,3],"sow":[4],"harvest":[6,7,8,9,10,11],"fert":[5,6,7,8,9]},"plan":{"sow":"육묘 2월 중~하순 · 정식 4월 중~하순","nursery":"2월 중~하순 파종 (2봉을 2월 하순·3월 상순 나눠) → 본잎 10~12매·첫 꽃 필 때 정식","harvest":"6월 말~11월 (풋고추 꽃 후 20~25일, 서리 전까지)","fert":"정식 후 25~30일 간격 웃거름 3~4회 (질소·칼리), 밑거름에 석회 200g"},"refH":"","refF":"","sow":"· 제주(제주시 영평동) 기준 — 육묘 2월 중~하순(발아적온 25~30℃, 야간 15℃ 이상 유지. 저온이면 3~4주 걸림)\n· 본잎 10~12매 되고 첫 꽃이 필 때(4월 중~하순) 정식 — 제주 노지 정식은 4월 중~하순으로 육지보다 10일~2주 빠름(늦서리 주의)\n· 비닐 터널 재배 시 3월 하순 정식도 가능하나, 꽃 필 때 저온(13℃ 이하)이면 기형과가 생김\n· 22알이면 18~20주 육묘 — 1~2주 여유를 두고 파종","nurseryFull":"· 제주(제주시 영평동) 기준 — 육묘 2월 중~하순(발아적온 25~30℃, 야간 15℃ 이상 유지. 저온이면 3~4주 걸림)\n· 본잎 10~12매 되고 첫 꽃이 필 때(4월 중~하순) 정식 — 제주 노지 정식은 4월 중~하순으로 육지보다 10일~2주 빠름(늦서리 주의)\n· 비닐 터널 재배 시 3월 하순 정식도 가능하나, 꽃 필 때 저온(13℃ 이하)이면 기형과가 생김\n· 22알이면 18~20주 육묘 — 1~2주 여유를 두고 파종","harvest":"· 제주 기준 6월 말~11월(서리 전까지) 수확\n· 풋고추는 꽃 핀 후 20~25일, 붉은고추는 완숙까지 40~50일. 청양고추는 풋고추로도 매운맛이 충분\n· 3~5일 간격으로 따 주면 계속 새 꽃이 피어 서리 전까지 수확 지속\n· 10월 하순 이후 붉은 것은 건고추용으로 마지막 수확","fert":"· 밑거름: 1평당 완숙퇴비 10~15kg + 복합비료 80~100g, 석회(칼슘) 200g — 고추는 칼슘 결핍에 약함\n· 정식 후 25~30일 간격으로 웃거름 3~4회(질소·칼리), 포기에서 15cm 떨어져 구멍비료\n· 장마철 탄저병·역병 예방: 배수로 정비, 비가림 터널·아인산 엽면시비, 아래쪽 잎 따 통풍\n· 칼슘 부족으로 배꼽썩음·잎 끝마름이 보이면 염화칼슘 0.3% 엽면시비","caution":"· 가지과 — 감자, 가지와 같은 자리에 연작 금지. 3~4년 돌려짓기(가지과 → 배추과·콩과 등). 밭의 가지과는 청양고추 한 블록뿐이라 관리하기 쉬움\n· 고추류는 곤충(벌·파리) 타가수분이 활발 — 채종 시 다른 고추·단고추·파프리카 품종과 50m 이상 격리하거나 개화기에 망 씌우기\n· 가까이 심으면 매운맛·모양이 섞이고, 단고추가 매워지는 교잡이 실제로 생김\n· 연작 시 뿌리혹선충·청고병(풋마름병)이 누적되므로 토양 소독·윤작 필수","note":"나눔 (출처 미상) · 2봉 (약 22알)\n· 청양고추는 캡사이신 함량이 높은 국산 품종군 — 22알이면 약 20주, 건고추 0.5~1근 정도 기대\n· 2봉을 나눠 2월 하순·3월 상순 두 차례로 파종하면 육묘 실패 대비\n· 제주는 여름 장마 뒤에도 고온일수가 길어 11월까지 수확 가능하므로 웃거름을 끊지 말 것"},{"name":"청치커리","cat":"채소","qty":"1봉 (약 250~300알, 적색 코팅 종자)","vendor":"나눔 (출처 미상)","priceText":"700원","kind":"nursery","months":{"nursery":[3,4,8,9],"sow":[4,5,9,10],"harvest":[5,6,10,11,12],"fert":[4,5,9,10]},"plan":{"sow":"봄 3월 상순~4월 중순 · 가을 8월 하순~9월 중순","nursery":"25~30일 → 본잎 4~5매 정식 (직파 가능)","harvest":"봄 5~6월 · 가을 10~12월 (파종 후 50~70일)","fert":"정식 후 20일 1회 · 겉잎 수확 후 2주 간격 액비 1~2회"},"refH":"","refF":"추비 시기: 정식 20일 후 1차(약 5월·10월), 겉잎 수확 후 2주 간격.","sow":"· 제주(제주시 영평동) 기준 봄: 3월 상순~4월 중순 파종(발아적온 20~25℃), 가을: 8월 하순~9월 중순\n· 육묘 25~30일 후 본잎 4~5매 정식, 직파(2~3mm 복토, 3~4알 점파)도 가능\n· 모둠 치커리·적치커리와 같은 시기·같은 방법으로 재배 가능\n· 적색 코팅 종자라 발아가 균일 — 코팅이 마르지 않게 파종 후 물을 충분히","nurseryFull":"· 육묘 25~30일 후 본잎 4~5매 정식, 직파(2~3mm 복토, 3~4알 점파)도 가능","harvest":"· 파종 후 50~70일부터 겉잎 수확, 제주 봄 5~6월 / 가을 10~12월\n· 가운데 생장점을 남기고 바깥잎부터 뜯으면 계속 새 잎이 올라옴\n· 추대 전에 수확 — 꽃대가 오르면 잎이 질기고 쓴맛이 강해짐\n· 서리 전 마지막 수확, 겨울 월동은 부직포로 덮으면 이듬해 봄 잎 수확 가능","fert":"· 밑거름: 1평당 완숙퇴비 8~10kg + 복합비료 60~80g\n· 정식 후 20일 1회, 겉잎 수확 후 2주 간격 묽은 액비 1~2회\n· 질소 과다는 잎이 무르고 쓴맛이 강해짐 — 소량씩\n· 건조 시 잎이 질겨지므로 물 고르게","caution":"· 국화과(Cichorium intybus) — 모둠 치커리·적치커리와 같은 종이라 타가수분 교잡 위험 매우 높음\n· 채종 시 다른 치커리와 500m 이상 격리(울타리·장애물 있으면 250m). 쌈용 수확은 함께 심어도 무방\n· 국화과(모둠 상추·적오크상추·모둠 치커리) 연작 피하고 2~3년 돌려짓기\n· 무름병·노균병 예방 — 배수·통풍, 잎이 흙에 닿지 않게","note":"나눔 (출처 미상) · 1봉 (약 250~300알, 적색 코팅 종자)\n· 청치커리(쌈용 치커리) — 연한 녹색 잎에 쌉싸름한 맛, 삼겹살 쌈으로 인기\n· 코팅 종자는 발아·초기 생육이 균일하고 병해 방제에 유리\n· 250~300알이면 3~4평 — 겉잎 수확으로 오래 먹을 수 있음"},{"name":"초당옥수수","cat":"채소","qty":"약 100알","vendor":"구매","priceText":"5,000원","kind":"nursery","months":{"nursery":[3],"sow":[4],"harvest":[7,8],"fert":[5,6]},"plan":{"sow":"육묘 3월 중·하순 · 직파 4월 상순 (3월 하·4월 중순 나눠, 2기작 6월 하순)","nursery":"3월 중·하순 파종 (발아 25~30℃) — 꼬마흰찰옥수수보다 먼저","harvest":"7~8월 (수염 후 20~23일 · 파종 후 75~85일, 2기작 9월 중·하순)","fert":"본잎 5~6매 1차 질소 · 수꽃 나오기 전 2차 + 북주기"},"refH":"수확 시기: 파종 후 75~85일을 4월 파종에 맞춘 것(7~8월). 2기작은 9월 중·하순.","refF":"추비 시기: 1차 본잎 5~6매(약 5월), 2차 수꽃 나오기 전(약 6월).","sow":"· 제주(제주시 영평동) 기준 — 육묘 3월 중·하순(발아적온 25~30℃), 노지 직파 4월 상순(지온 13~15℃ 이상)\n· 꼬마흰찰옥수수보다 먼저 1차로 심는 것이 좋음 — 두 품종의 꽃이 동시에 피면 교잡으로 당도가 떨어짐\n· 100알이면 3월 하순 / 4월 중순 2~3회로 나눠 파종해 수확을 분산(같은 밭이라도 20일 이상 간격)\n· 2기작: 6월 하순 파종 → 9월 중·하순 수확 가능. 제주는 7월 초가 마지막 파종 한계","nurseryFull":"· 제주(제주시 영평동) 기준 — 육묘 3월 중·하순(발아적온 25~30℃), 노지 직파 4월 상순(지온 13~15℃ 이상)","harvest":"· 제주 기준 수염이 나온 뒤 20~23일, 파종 후 75~85일 — 초당옥수수는 찰옥수수보다 3~5일 이르게 익음\n· 수염이 갈색으로 마르고 이삭 끝을 눌러 우유빛 즙이 나오면 적기(너무 늦으면 당도 급락·알 주름)\n· 당도 유지를 위해 수확 직후 냉장(3~5℃) 보관, 2~3일 안에 먹기. 더운 낮보다 서늘한 아침에 수확\n· 2기작은 9월 중·하순 수확, 첫 서리 전에 마칠 것","fert":"· 밑거름: 1평당 완숙퇴비 10~15kg + 복합비료 100g\n· 본잎 5~6매 때 1차 웃거름(질소), 수꽃이 나오기 전 2차 웃거름 + 북주기\n· 초당옥수수는 질소를 찰옥수수보다 조금 더 요구하지만 과다하면 도복·늦 익음 → 1평당 요소 20~30g씩 2회\n· 물은 수염 나올 때부터 알이 차는 3주간 가장 중요 — 건조하면 알이 덜 참","caution":"· 가장 중요: 단당(sugary) 계통이라 다른 옥수수 꽃가루를 받으면 제니아(xenia) 현상으로 당도가 떨어지고 알이 질겨짐\n· 밭에 있는 꼬마흰찰옥수수와는 반드시 3~4주 이상 파종 시기를 띄우거나 한 품종만 재배. 주변 200~300m 안에 다른 옥수수 밭이 있는지도 확인\n· 같은 이유로 초당옥수수끼리도 다른 품종(supersweet 계통이 다르면) 섞어 심지 않는 것이 안전\n· 연작 시 깜부기병·조명나방·뿌리썩음이 늘어 2~3년 돌려짓기","note":"구매 · 5,000원 · 약 100알\n· 100알 중 70~80주가 자라면 약 5~6평 — 3인 가족이 여름 내내 삶아 먹을 양\n· 초당옥수수는 수확 후 24시간이면 당도가 크게 떨어지므로 냉장고 젖은 키친타월에 싸 보관, 삶을 때는 껍질을 남겨 쪄야 단맛 유지\n· 제주 바람·태풍 대비 북주기와 줄 묶기, 배수로 정비"},{"name":"히카마","cat":"채소","qty":"약 30알","vendor":"곤이와정이님·숫돌바위농장님 나눔","priceText":"700원","kind":"nursery","months":{"nursery":[3,4],"sow":[4,5],"harvest":[9,10,11],"fert":[6,7,8]},"plan":{"sow":"육묘 3월 말~4월 초 · 직파·정식 4월 하순~5월 상순 (늦어도 6월 초)","nursery":"3월 말~4월 중순 트레이 → 25~30일 육묘 → 본잎 2~3장 정식","harvest":"9월 말~11월 중순 (서리 전, 파종 후 120~150일)","fert":"1차 6월 말(본잎 5~6장) 인산·칼륨 · 2차 8월 말 구근 비대기 칼륨·칼슘"},"refH":"","refF":"","sow":"· 제주(제주시 영평동) 기후 기준: 육지보다 봄이 2~3주 빨라 육묘는 3월 말~4월 초, 노지 직파·정식은 4월 하순~5월 상순(지온 18~20℃ 이상 확인 후). 늦어도 6월 초까지\n· 육묘: 4월 초~중순 트레이 파종(발아 20~25℃, 25~30일 육묘) → 본잎 2~3장 때 정식. 하우스는 4월 하순~5월 초 파종\n· 팁: 미지근한 물(20~25℃)에 8~12시간 불렸다가 1~2cm 깊이로 심으면 발아가 빠르고 고름. 직파가 구근 모양이 좋고(모종은 구근이 갈라지기 쉬움), 검정 비닐 멀칭이 보온·잡초 억제에 좋음","nurseryFull":"· 제주(제주시 영평동) 기후 기준: 육지보다 봄이 2~3주 빨라 육묘는 3월 말~4월 초, 노지 직파·정식은 4월 하순~5월 상순(지온 18~20℃ 이상 확인 후). 늦어도 6월 초까지\n· 육묘: 4월 초~중순 트레이 파종(발아 20~25℃, 25~30일 육묘) → 본잎 2~3장 때 정식. 하우스는 4월 하순~5월 초 파종","harvest":"· 제주 기준 첫서리 전(11월 중순~하순)까지 수확. 파종 후 약 120~150일 → 9월 말~11월 중순(조생종 100~130일, 중생종 130~150일; 자료에 따라 150~180일)\n· 덩이뿌리가 굵어져 두둑이 갈라지고 잎·줄기가 누렇게 시드는 때가 적기. 너무 늦으면 땅속에서 터지고, 서리 맞으면 상하므로 주의\n· 수확 후 통풍 잘되는 곳에서 5~7일 말린 뒤 12~16℃ 어두운 곳에 보관하면 2개월 이상 저장 가능","fert":"· 밑거름: 파종 2주 전 퇴비·유기질비료 적당히(300평 기준 가축분퇴비 20kg 30포+복합비료 2포). 콩과 작물이라 질소질 비료는 거의 불필요 — 질소 과다 시 잎만 무성해지고 덩이뿌리가 안 굵어짐\n· 웃거름: 1차 본잎 5~6장 때(6월 말) 인산·칼륨 중심 복합비료, 2차 8월 말 구근 비대기 때 칼륨·칼슘 비료\n· 꽃·꼬투리 제거: 꽃이 보이면 바로 따고(8월 중순~9월), 7월 하순~8월에 줄기를 1.2~1.5m(무지주 30~50cm)에서 적심. 꽃 제거만으로 수확량 30% 이상 증가","caution":"· 콩과(Fabaceae) 1년생 덩굴작물. 자가수정 위주이나 곤충에 의한 타가수분 가능 → 채종 시 다른 히카마·얌빈 품종과 3~5m 이상(가급적 멀리) 격리하거나 한 품종만 채종. 씨앗은 꼬투리가 갈색으로 익으면(하우스에서 10~12월) 채취\n· 연작: 콩과 작물이므로 콩과 연작은 피하고 벼·옥수수·잎채소 등으로 돌려짓기. 과습·배수 불량 시 뿌리썩음병이 생기니 높은 두둑과 배수로 필수","note":"· 덩이뿌리(껍질 벗긴 흰 속)만 식용 가능. 잎·줄기·꼬투리·씨앗·뿌리 껍질에는 로테논 성분이 있어 먹으면 안 됨\n· 30알 기준 예상 면적: 약 2~3평(약 6.6~10㎡). 이랑 100cm·포기 30cm 1줄 약 7~9m 또는 2줄 밀식 약 3~4.5m\n· 제주는 바람·태풍이 강하므로 7~8월 적심 후에도 덩굴이 흔들리지 않게 지주·유인을 튼튼히. 배수 잘 되는 사질양토·햇볕 좋은 곳, 흑색 비닐 멀칭 권장. 병충해 적음. 껍질이 얇아 수확 시 상처 주의"},{"name":"바질","cat":"허브·기타","qty":"1봉 (다량, 약 100알 내외)","vendor":"나눔 (출처 미상)","priceText":"700원","kind":"nursery","months":{"nursery":[3,4,7,8],"sow":[4,5,8,9],"harvest":[6,7,8,9,10],"fert":[5,6,7,8,9]},"plan":{"sow":"3월 하순~5월 초 · 가을 7월 중순~8월 초 (4월 중순 이후 직파 가능)","nursery":"30~40일 → 본잎 4매 정식 (흙 3~5mm 얇게)","harvest":"6~10월 서리 전 (파종 후 50~70일부터 잎 수확)","fert":"수확할 때마다 2~3주 간격 묽은 액비·질소 소량"},"refH":"","refF":"","sow":"· 제주(제주시 영평동) 기준 — 파종: 3월 하순~5월 초 실내·비가림(발아적온 20~25℃, 10℃ 이하 발아 불량). 씨앗이 작아 흙을 3~5mm 얇게 덮고 수분 유지\n· 육묘 30~40일, 본잎 4매 때 정식. 4월 중순 이후에는 노지 직파도 가능(제주는 4월 초부터)\n· 가을재배(선택): 7월 중순~8월 초 파종 → 9~10월 수확. 바질은 저온에 약해 서리 전에 마침\n· 100알이면 20~30포기 — 2~3주 간격으로 나눠 파종하면 여름 내내 신선한 잎을 먹을 수 있음","nurseryFull":"· 육묘 30~40일, 본잎 4매 때 정식. 4월 중순 이후에는 노지 직파도 가능(제주는 4월 초부터)","harvest":"· 제주 기준 6월~10월(서리 전) — 파종 후 50~70일부터 잎 수확\n· 줄기 끝 10~15cm를 베거나, 아래 2~3쌍 마디를 남기고 가지치듯 수확 — 계속 새로운 잎이 자라남\n· 아침 이슬이 마른 뒤 잎의 향이 가장 좋음. 꽃이 피기 전에 수확해야 잎이 쓴맛 없이 달고 향이 진함\n· 필요할 때마다 조금씩 — 냉장 보관은 1주, 말려 보관도 가능","fert":"· 밑거름: 1평당 완숙퇴비 5~8kg + 복합비료 60~80g. 질소가 많으면 잎만 무성해지고 향이 약해짐\n· 웃거름: 수확할 때마다 2~3주 간격으로 묽은 액비·질소 소량 — 1평당 요소 10~15g 이내\n· 물은 겉흙이 마르면 충분히 — 건조하면 잎이 작고 얇아짐, 과습은 뿌리썩음\n· 질소·물 과다 시 웃자라 향이 옅어짐","caution":"· 꿀풀과(Ocimum basilicum) 1년생 — 같은 꿀풀과(들깨·깻잎·박하·페퍼민트)와 연작 시 병해가 늘어 2~3년 돌려짓기\n· 채종 시 다른 바질 품종(홀리바질·레몬바질 등)과 50m 이상 격리 — 벌로 교잡되기 쉬움. 한 품종만 키우면 채종 쉬움\n· 진딧물·달팽이·쥐며느리가 좋아함 — 자주 확인하고 잎 수확 전에는 약제 사용 주의\n· 꽃이 피면 잎이 질기고 향이 줄어드니 꽃대를 계속 제거","note":"차비 700원 나눔 (출처 미상) · 1봉 (다량, 약 100알 내외)\n· 봉투 표기: 손글씨 ‘바질’ — 검은 작은 씨앗\n· 100알이면 20~30포기, 약 2~3평. 구입처·가격은 차비 700원 나눔 기준 임시 기입 — 실제와 다르면 수정"},{"name":"무화과","cat":"과수","qty":"약 20그루","vendor":"개인 보유 (봄 삽목 예정)","priceText":"0원","kind":"direct","months":{"nursery":[],"sow":[3,4],"harvest":[8,9,10,11],"fert":[3,6,8]},"plan":{"sow":"3~4월 삽목·정식 (봄 삽목 예정)","nursery":"없음 — 삽목 (20~25cm, 물 1시간 담갔다 꽂이)","harvest":"8월 중순~11월 초 (여름과 8~9월 · 가을과 9~11월)","fert":"2월 말~3월 밑거름 · 6월·8월 소량 웃거름 (질소·칼리)"},"refH":"","refF":"","sow":"· 제주(제주시 영평동) 기준 — 봄 3~4월 삽목·정식. 제주는 노지 월동이 가능한 지역\n· 삽수는 20~25cm(2~3눈)로 잘라 아래쪽을 비스듬히, 물에 1시간 담갔다 꽂으면 발근이 좋음\n· 밭의 북쪽 가장자리에 배치 — 키가 커지면 다른 작물에 그늘을 만들기 때문에 북쪽이 유리하고, 동시에 제주 북서풍 방풍 역할\n· 12월~이듬해 2월 동해가 심한 해에는 어린 나무 줄기를 짚·부직포로 감아 보호","nurseryFull":"· 제주(제주시 영평동) 기준 — 봄 3~4월 삽목·정식. 제주는 노지 월동이 가능한 지역","harvest":"· 제주 기준 8월 중순~11월 초 — 여름과(8~9월)와 가을과(9~11월)로 두 번 열림\n· 열매 꼭지가 아래로 숙여지고 표면에 당분이 맺히며 손으로 살짝 들면 떨어질 때 수확\n· 제주는 11월 초까지 익지만 11월 중순 이후는 기온이 낮아 익지 않으므로 일찍 따서 익혀 먹기\n· 새·말벌·개미가 잘 먹으므로 익은 열매는 자주 확인해 수확","fert":"· 이른 봄(2월 말~3월) 밑거름으로 완숙퇴비 + 복합비료(그루당 퇴비 5~10kg, 복합비료 100g)\n· 6월·8월에 소량 웃거름(질소·칼리) — 과습·질소 과다 시 열과·잎만 무성\n· 여름 장마철에는 배수로를 정비하고 웃거름을 줄일 것\n· 칼슘 결핍 시 잎 끝마름이 생기므로 석회를 겨울에 뿌려 두면 좋음","caution":"· 꺾꽂이(삽목) 번식이라 모수와 같은 품종 — 접목이 아닌 이상 교잡 없음\n· 무화과 심었던 자리는 기지현상(토양 피로)과 선충이 남아 연작을 피하고, 다른 과수·작물로 3~4년 돌려짓기\n· 뿌리가 얕게 퍼져 건조에 약하고, 물 빠짐이 나쁘면 뿌리썩음 → 두둑을 만들어 심을 것\n· 열매가 익을 때 비가 많으면 열과·무름이 생기므로 수확기 배수 관리","note":"개인 보유 (봄 삽목 예정) · 기존 보유 · 약 20그루\n· 20그루 기준 약 100~120㎡(30~36평), 주간 2m × 열간 2.5~3m\n· 밭 북쪽 가장자리 배치 추천 — ① 다른 작물 그늘 최소화 ② 제주 북서풍 방풍 ③ 수확 동선 확보\n· 사진은 대표 공개 이미지(열매·잎)이며 실제 보유 품종 사진은 봄 삽목 후 추가 예정"},{"name":"금화규","cat":"다알리아·꽃","qty":"1봉 (다량, 약 100알 내외)","vendor":"나눔 (출처 미상)","priceText":"700원","kind":"nursery","months":{"nursery":[3,4],"sow":[5],"harvest":[5,6,7,8,9,10,11],"fert":[5,6]},"plan":{"sow":"육묘 3월 하순~4월 상순 · 정식 5월 상~하순 (직파 4월 하순~5월 중순)","nursery":"3월 하순~4월 상순 파종 → 40일 안팎 육묘 → 본잎 3~4매 정식","harvest":"개화 7~11월 (서리 전) · 잎 5~6월 · 뿌리 11월","fert":"정식 2주 후 1차 · 꽃봉오리 생기기 전 2차"},"refH":"","refF":"","sow":"· 제주(제주시 영평동) 기준 — 육묘: 3월 하순~4월 상순 실내·비가림 파종(발아적온 25~28℃). 씨앗이 작아 상토에 2~3mm 얇게 덮고 물을 뿌려 줌\n· 발아 팁: 50℃ 온탕에 30분 담갔다가 3~4시간 찬물에 불린 뒤 25~28℃에 두면 1~2주 내 발아\n· 노지 정식: 5월 상~하순(최저기온 15℃ 이상, 고추 모종 심는 시기). 육묘 40일 안팎, 본잎 3~4매 때\n· 직파: 5월 중순 노지에 2~3알씩 1cm 깊이로 — 제주는 4월 하순부터 가능. 5월 정식이면 7월부터 꽃","nurseryFull":"· 제주(제주시 영평동) 기준 — 육묘: 3월 하순~4월 상순 실내·비가림 파종(발아적온 25~28℃). 씨앗이 작아 상토에 2~3mm 얇게 덮고 물을 뿌려 줌\n· 노지 정식: 5월 상~하순(최저기온 15℃ 이상, 고추 모종 심는 시기). 육묘 40일 안팎, 본잎 3~4매 때\n· 직파: 5월 중순 노지에 2~3알씩 1cm 깊이로 — 제주는 4월 하순부터 가능. 5월 정식이면 7월부터 꽃","harvest":"· 제주 기준 꽃: 7월~서리 전(11월)까지 계속 개화 — 아침 9시 전에 활짝 핀 꽃을 따서 꽃술 제거 후 그늘에 말림(꽃차)\n· 잎: 꽃봉오리 맺기 전 5~6월부터 20일 간격으로 어린 잎·줄기 끝을 수확(식용은 잎만 식약처 등록)\n· 뿌리: 11월 서리 후 지상부가 마르면 캐서 세척·건조(한지 재료·약용)\n· 꽃은 오후가 되면 오므라들므로 반드시 아침에 수확","fert":"· 밑거름: 정식 2주 전 1평당 완숙퇴비 3~4kg + 인산·칼리 소량. 질소는 50%만 밑거름\n· 웃거름: 정식 2주 후 1차(질소 50%), 꽃봉오리 생기기 전 2차 — 10a당 질소 12kg 기준으로 나눠 시비\n· 2m 가까이 크면 비료보다 물 관리가 중요 — 장마철 배수, 가뭄에는 충분히\n· 농약은 쓰지 않음(잎·꽃을 먹으므로). 진딧물·총채벌레는 망사·끈끈이로","caution":"· 아욱과(Abelmoschus manihot) 1년생 — 오크라·무궁화와 같은 과. 오크라를 심었던 자리는 피하고 2~3년 돌려짓기\n· 꽃은 크고 벌·나비가 잘 오지만 자가수분 위주 — 서로 다른 금화규 품종이 없으면 채종 걱정 적음. 채종은 꼬투리가 갈색으로 마르면\n· 냉해에 약해 15℃ 이하면 생육이 멈춤 — 제주에서도 10월 하순 이후 꽃은 줄어듦\n· 키가 크고 바람에 잘 넘어지므로 지주 필수. 그늘지면 꽃이 적어짐","note":"차비 700원 나눔 (출처 미상) · 1봉 (다량, 약 100알 내외)\n· 봉투 표기: ‘6-32’ + ‘금화규’ 인쇄 라벨. 금화규(金花葵) — 식물성 콜라겐으로 불리는 아욱과 꽃 작물. 식용은 잎만, 꽃은 꽃차·화장품용\n· 다량이라 4~6포기만 남기고 솎음. 구입처·가격은 차비 700원 나눔 기준 임시 기입 — 실제와 다르면 수정"},{"name":"다알리아","cat":"다알리아·꽃","qty":"약 300주","vendor":"자파리여왕 보유목록 및 개인 보유","priceText":"0원","kind":"direct","months":{"nursery":[],"sow":[3,4],"harvest":[6,7,8,9,10,11],"fert":[6,7,8]},"plan":{"sow":"구근 정식 3월 말~4월 중순 (300주는 3월 하순~4월 상순 분산)","nursery":"없음 — 구근 정식 (깊이 10~15cm, 눈 2~3개)","harvest":"개화 6~11월 (6월 하~7월 첫 개화, 9~10월 절정) · 11월 말~12월 구근 굴취","fert":"밑거름 + 7~8월 액비 2~3회(인산·칼리) · 8월 하순부터 칼리"},"refH":"","refF":"","sow":"· 제주(제주시 영평동) 기준 — 구근 정식 3월 말~4월 중순(지온 15℃ 이상, 늦서리가 끝난 뒤). 제주는 3월 하순부터 가능하나 싹이 올라온 뒤 서리를 맞으면 상함\n· 심는 깊이 10~15cm, 구근목(작년 줄기 자국)을 위로, 눈(싹) 2~3개만 남기고 심기\n· 4월 중순 이후 정식은 개화가 2~3주 늦어짐 — 300주는 3월 하순~4월 상순에 나눠 심으면 개화가 분산됨\n· 11월 말~12월 서리 뒤 줄기를 10~15cm 남기고 자르고 구근을 굴취. 제주는 두껍게 멀칭하면 노지 월동도 가능하지만 굴취·저장이 안전","nurseryFull":"· 제주(제주시 영평동) 기준 — 구근 정식 3월 말~4월 중순(지온 15℃ 이상, 늦서리가 끝난 뒤). 제주는 3월 하순부터 가능하나 싹이 올라온 뒤 서리를 맞으면 상함\n· 4월 중순 이후 정식은 개화가 2~3주 늦어짐 — 300주는 3월 하순~4월 상순에 나눠 심으면 개화가 분산됨","harvest":"· 개화 6~11월(제주는 11월 중순까지), 6월 하순~7월 첫 개화 후 8월에 잠시 쉬고 9~10월에 다시 절정\n· 시든 꽃과 꽃대는 바로 잘라 주어야 다음 꽃이 계속 올라옴(300주면 주 1회 순회)\n· 11월 말~12월 서리로 지상부가 검게 되면 줄기를 10~15cm 남기고 자르고 구근 굴취\n· 굴취한 구근은 흙을 털고 5~10℃ 건조·통풍되는 곳에 저장(비닐 밀봉 금지)","fert":"· 밑거름: 완숙퇴비 + 골분·복합비료(1주당 퇴비 2~3kg, 복합비료 30~50g)\n· 개화기에는 인산·칼륨 중심으로 — 질소 과다는 잎만 무성하고 꽃이 작아지고 줄기가 무름\n· 7~8월에 액비(인산·칼리) 2~3회, 8월 하순부터는 질소를 줄이고 칼리를 보충해 가을 꽃을 굵게\n· 물은 아침에 뿌리 주변으로 — 잎에 물이 오래 남으면 흰가루병·잿빛곰팡이 발생","caution":"· 괴근(구근) 분구 번식 — 모주와 유전적으로 같은 품종이 그대로 늘어남(교잡 없음)\n· 씨앗을 채종하면 곤충 타가수분으로 새로운 형질(신품종)이 나옴 — 품종을 지키려면 채종하지 말고 분구로 늘릴 것\n· 채종 실험 시 다른 품종과 30~50m 격리하거나 개화기에 봉지·망사로 격리\n· 연작 시 뿌리혹선충·뿌리썩음·바이러스가 누적되므로 2~3년 돌려짓기 또는 토양 살균·배수 개선","note":"자파리여왕 보유목록 및 개인 보유 · 기존 보유 · 약 300주\n· 300주 기준 약 125~145㎡(38~45평) — 포기 40cm·2줄 기준\n· 제주 바람이 강해 1~1.5m 지주가 필수(특히 대형종). 지주를 3~4m 간격으로 세우고 줄을 매어 두면 꽃대가 꺾이지 않음\n· 보유 품종·사진 목록: https://zqzwzq.github.io/dahlia-dogam/my/ — 여기 사진은 대표 공개 이미지(꽃·괴근)이며 실제 보유 품종 사진은 보유목록 참고"},{"name":"유럽붓꽃","cat":"다알리아·꽃","qty":"1봉 (다량, 약 40~50알)","vendor":"나눔 (출처 미상)","priceText":"700원","kind":"direct","months":{"nursery":[],"sow":[2,3,9,10],"harvest":[4,5,6],"fert":[3,7]},"plan":{"sow":"9~10월 또는 2~3월 파종 (흙 1cm, 추위 처리)","nursery":"포트 1개 2~3알 → 본잎 3~4매 정식 (2~3년차 개화)","harvest":"개화 4월 하순~5월 (2~3년차부터) · 9~10월 분주","fert":"2월 하순~3월 싹 틀 때 · 7월 꽃 직후 복합비료·액비"},"refH":"","refF":"","sow":"· 제주(제주시 영평동) 기준 — 씨앗 파종: 9~10월(가을) 또는 2~3월 실내. 흙에 1cm 깊이로 심고 겨울 추위를 겪게 하거나(또는 냉장고 4℃ 6~8주) 봄에 발아\n· 발아적온 20~25℃, 파종 후 2~4주(추위 처리 뒤에는 봄에 발아). 뿌리줄기 나누기(분주)는 가을 9~10월이나 봄 3~4월\n· 4~5월에 파종해도 당년에 발아해 이듬해 봄에 꽃. 포트 1개에 2~3알, 본잎 3~4매 때 정식\n· 유럽붓꽃(저먼아이리스)은 씨앗보다 뿌리줄기 나누기(분주)가 빠름 — 2~3년 뒤 분주","nurseryFull":"· 4~5월에 파종해도 당년에 발아해 이듬해 봄에 꽃. 포트 1개에 2~3알, 본잎 3~4매 때 정식","harvest":"· 파종 후 2~3년차부터 개화 — 꽃 5~6월(제주는 4월 하순~5월). 꽃 지름 6~8cm, 흰·노랑·보라·분홍 등\n· 꽃이 진 뒤 꽃대를 기부에서 잘라 영양분을 아끼고, 잎이 시들면 정리\n· 9~10월에 분주(뿌리줄기를 2~3눈씩 쪼개 심기) — 2~3년마다 분주하면 꽃이 계속 잘 핌\n· 꽃은 이른 아침에 피어 오후까지 유지 — 절화로도 좋음","fert":"· 밑거름: 정식 전 완숙퇴비·부엽토 + 인산·칼리 소량, 석회로 pH 6.5~7.0의 약알칼리성으로\n· 봄 싹이 틀 때(2월 하순~3월)와 꽃 직후(7월) 복합비료 또는 묽은 액비 2~3회\n· 질소 과다는 잎만 무성하고 꽃이 적음 — 소량씩만\n· 장마철 배수가 관건 — 습하면 뿌리줄기 썩음병","caution":"· 붓꽃과(Iris) 다년생 뿌리줄기 식물 — 한 자리에서 여러 해 자라므로 습하지 않은 배수 좋은 자리에 심기\n· 종류가 다른 붓꽃(토종붓꽃·꽃창포 등)이 가까이 있으면 벌로 교잡될 수 있음 — 채종 시 다른 붓꽃과 20~30m 이상 띄우거나 한 종류만 채종\n· 같은 밭의 토종흰붓꽃·토종보라붓꽃과도 교잡될 수 있으므로 꽃이 피면 서로 거리를 두거나 봉지로 격리\n· 뿌리줄기 분주 시 칼은 소독하고 상처를 말려 심어야 썩지 않음. 장마철 과습·응애·총채벌레 주의","note":"차비 700원 나눔 (출처 미상) · 1봉 (다량, 약 40~50알)\n· 봉투 표기: ‘6-32’ + ‘유럽붓꽃’ 인쇄 라벨. 갈색의 납작한 둥근 씨앗 — 큰 꽃이 피는 유럽 계통(저먼아이리스, Iris × germanica)\n· 1봉이면 10~15포기, 약 2~3평. 다년생이라 파종 2~3년 뒤 꽃을 봄\n· 구입처·가격은 차비 700원 나눔 기준 임시 기입 — 실제와 다르면 수정"},{"name":"자란","cat":"다알리아·꽃","qty":"소량 (동쪽 끝 경계 칸나 사이 식재)","vendor":"개인 보유","priceText":"0원","kind":"direct","months":{"nursery":[],"sow":[3,9,10],"harvest":[5,6],"fert":[3,6]},"plan":{"sow":"위구경 정식 3월 상~중순 · 9~10월 (깊이 5~7cm)","nursery":"없음 — 알뿌리 정식 (동쪽 끝 칸나 사이 반그늘)","harvest":"개화 5~6월 (제주 5월 초부터) · 9~10월 분구","fert":"봄 싹 틀 때 완효성 비료 · 꽃 진 뒤(6월 하순) 인산·칼리"},"refH":"","refF":"","sow":"· 제주(제주시 영평동) 기준 — 위구경(알뿌리) 정식 3월 상~중순 또는 9~10월\n· 제주는 노지 월동이 가능 — 겨울에 짚·낙엽으로 덮어 주면 이듬해 봄 다시 싹이 오름\n· 심는 깊이 5~7cm, 눈이 위로. 물 빠짐이 좋은 흙에 심고 마사·부엽토를 섞으면 좋음\n· 칸나 사이 반그늘 자리에 심으면 여름철 강한 직사광선을 피할 수 있음","nurseryFull":"· 제주(제주시 영평동) 기준 — 위구경(알뿌리) 정식 3월 상~중순 또는 9~10월","harvest":"· 개화 5~6월(제주는 5월 초부터), 잎은 가을까지 유지\n· 꽃이 진 뒤 꽃대를 자르면 다음 해 생육이 좋아짐\n· 9~10월에 분구하거나 이식 — 잎이 마르기 시작할 때가 적기\n· 2~3년에 한 번씩 캐서 나누면 꽃이 계속 잘 핌","fert":"· 봄 싹이 틀 때 완효성 비료 또는 묽은 액비 소량\n· 꽃이 진 뒤(6월 하순) 인산·칼리 중심으로 한 번 더\n· 질소 과다는 잎만 무성하고 꽃이 적음 — 소량씩만\n· 물은 봄 생육기에는 충분히, 여름 장마철에는 배수 확인","caution":"· 구근(위구경) 분구 번식 — 모주와 같은 품종\n· 배수 불량 시 구근이 썩음 — 물 빠짐이 가장 중요\n· 연작해도 큰 문제는 없으나 2~3년마다 분구해 통풍·영양 공간 확보\n· 칸나와 함께 동쪽 끝 경계에 두면 여름 직사광선·건조로부터 보호됨","note":"개인 보유 · 소량 (동쪽 끝 경계 칸나 사이 식재)\n· 자란(白及, Bletilla striata) — 5~6월 보라색 난초 모양 꽃, 키 30~50cm\n· 한여름 강한 직사광선에 잎이 타므로 칸나 사이 반그늘 배치가 적합\n· 사진은 대표 공개 이미지(꽃·위구경)"},{"name":"칸나","cat":"다알리아·꽃","qty":"미정 (동쪽 끝 경계 식재)","vendor":"당근","priceText":"10,000원","kind":"direct","months":{"nursery":[],"sow":[3,4],"harvest":[6,7,8,9,10,11],"fert":[6,7,8]},"plan":{"sow":"구근(근경) 정식 3월 말~4월 중순 (깊이 10cm)","nursery":"없음 — 근경 정식 (동쪽 끝 경계)","harvest":"개화 6~11월 (11월 중순까지) · 11월 말~12월 지상부 정리","fert":"6~8월 한 달 간격 복합비료·액비 소량"},"refH":"","refF":"","sow":"· 제주(제주시 영평동) 기준 — 구근(근경) 정식 3월 말~4월 중순, 지온 15℃ 이상\n· 제주는 온난해 겨울에 지상부를 자르고 두껍게 멀칭하면 노지 월동도 가능(강한 한파 해에는 굴취가 안전)\n· 정식 깊이 10cm 내외, 눈(싹)이 위로 오게. 4월 중순 이후에는 개화가 늦어짐\n· 11월 서리 뒤 지상부를 자르고, 겨울철 마른 잎·짚으로 20cm 두껍게 덮어 주기","nurseryFull":"· 제주(제주시 영평동) 기준 — 구근(근경) 정식 3월 말~4월 중순, 지온 15℃ 이상\n· 정식 깊이 10cm 내외, 눈(싹)이 위로 오게. 4월 중순 이후에는 개화가 늦어짐","harvest":"· 개화 6~11월(제주는 11월 중순까지) — 여름 내내 계속 핌\n· 시든 꽃과 꽃대는 바로 잘라 주어 다음 꽃대가 올라오게 함\n· 11월 말~12월 서리로 잎이 검게 되면 지상부를 10cm 남기고 자르고 멀칭\n· 구근을 캐서 보관할 경우 흙을 털고 5~10℃ 건조한 곳에","fert":"· 밑거름: 완숙퇴비 + 복합비료(포기당 퇴비 1~2kg, 복합비료 20~30g)\n· 6~8월에 한 달 간격으로 복합비료 또는 액비 소량 — 잎이 크고 생장이 왕성해 비료 요구가 많음\n· 질소 과다는 잎만 무성하고 꽃이 적어짐 — 인산·칼리를 함께\n· 물은 충분히, 그러나 배수가 안 되면 근경이 썩으므로 두둑을 높일 것","caution":"· 근경(구근) 분구 번식 — 모주와 동일한 품종(교잡 없음)\n· 연작 장해는 적은 편이나 과습·배수 불량 시 근경 썩음·무름병 발생\n· 같은 자리에 계속 심으면 근경이 빽빽해져 꽃이 작아지므로 2~3년마다 캐서 나눠 심기\n· 칸나 사이에 자란을 심으면 여름 직사광선을 잎이 가려 자란에 유리","note":"당근 · 미정 (동쪽 끝 경계 식재)\n· 키 1~1.5m 이상 자라 제주 바람을 막는 방풍·경계 역할 — 밭 안쪽 그늘을 만들지 않도록 동쪽 끝 경계에 한정 (기존 대추나무 5그루는 동쪽 안쪽)\n· 칸나 사이사이에 자란을 배치하면 6월 이후 강한 햇빛을 칸나 잎이 가려 줌\n· 사진은 대표 공개 이미지(꽃·근경)"},{"name":"토종보라붓꽃","cat":"다알리아·꽃","qty":"1봉 (다량, 약 150~200알)","vendor":"나눔 (출처 미상)","priceText":"700원","kind":"direct","months":{"nursery":[],"sow":[3,9,10],"harvest":[5,6],"fert":[3,6,7]},"plan":{"sow":"3월 또는 9~10월 파종 (1cm, 발아 25℃)","nursery":"본잎 3~4매(약 10주) 때 정식 (2년차 개화)","harvest":"개화 5~6월 (2년차부터, 제주 5월 초부터)","fert":"3월 싹 틀 때 · 6~7월 꽃 직후 묽은 액비·복합비료"},"refH":"","refF":"","sow":"· 제주(제주시 영평동) 기준 — 씨앗 휴면성이 없어 성숙한 씨앗을 곧바로 파종하거나 봄 3월에 플러그판·포트에 1cm 깊이로 심음(발아적온 25℃, 2~3주 발아)\n· 9~10월 가을 파종도 가능 — 겨울을 거친 뒤 봄에 발아. 4~5월에 파종해도 당년 발아\n· 본잎 3~4매(약 10주) 때 정식. 파종 2년차부터 꽃\n· 토종 붓꽃(Iris sanguinea, 진보라붓꽃 포함)은 내한·내서성이 모두 강해 제주 노지에서 그대로 월동","nurseryFull":"· 본잎 3~4매(약 10주) 때 정식. 파종 2년차부터 꽃","harvest":"· 파종 후 2년차부터 개화 — 제주 5~6월(제주는 5월 초부터). 꽃 지름 5~6cm, 자주·보라색 꽃\n· 꽃이 진 뒤 꽃대를 기부에서 자르고, 늦가을 마른 잎은 정리\n· 7~8월 씨앗 꼬투리가 갈색으로 익으면 채종해 바로 파종 가능\n· 봄·가을 분주로 증식 — 한 포기에서 여러 해 꽃을 봄","fert":"· 밑거름: 정식 전 완숙퇴비·부엽토, 질소·인산·칼리 각 10a당 6kg 수준(1평당 소량)\n· 봄 싹이 틀 때(3월)와 꽃 직후(6~7월) 묽은 액비 또는 복합비료 소량 2회\n· 질소 과다 시 잎만 무성해 꽃이 적고 도복 — 소량씩\n· 물은 봄 생육기 충분히, 여름 장마철 배수 확인","caution":"· 붓꽃과(Iris sanguinea) 토종 다년생 — 전국 들과 산기슭에 자라는 기본종, 강건함\n· 같은 밭의 토종흰붓꽃·유럽붓꽃과 가까이 두면 벌로 교잡될 수 있음 → 채종 시 20~30m 이상 띄우거나 꽃봉오리 봉지\n· 씨앗은 꽃 색이 섞일 수 있어 보라색을 그대로 유지하려면 분주로 번식\n· 연작 문제는 적지만 2~3년마다 분주해 통풍·영양 공간 확보","note":"차비 700원 나눔 (출처 미상) · 1봉 (다량, 약 150~200알)\n· 봉투 표기: ‘6-32’ + ‘토종보라붓’ 인쇄 라벨. 검고 동그란 씨앗\n· 토종 붓꽃(Iris sanguinea) — 5~6월 보라색 꽃, 우리나라 전역 자생\n· 1봉이면 15~20포기, 약 2~3평. 구입처·가격은 차비 700원 나눔 기준 임시 기입 — 실제와 다르면 수정"},{"name":"토종흰붓꽃","cat":"다알리아·꽃","qty":"1봉 (다량, 약 150~200알)","vendor":"나눔 (출처 미상)","priceText":"700원","kind":"direct","months":{"nursery":[],"sow":[3,9,10],"harvest":[5,6],"fert":[3,6,7]},"plan":{"sow":"3월 또는 9~10월 파종 (1cm, 발아 25℃)","nursery":"본잎 3~4매(약 10주) 때 정식 (2년차 개화)","harvest":"개화 5~6월 (2년차부터, 제주 5월 초부터)","fert":"3월 싹 틀 때 · 6~7월 꽃 직후 묽은 액비·복합비료"},"refH":"","refF":"","sow":"· 제주(제주시 영평동) 기준 — 붓꽃은 씨앗 휴면성이 없어 성숙한 씨앗을 곧바로 파종하거나 봄 3월에 플러그판·포트에 1cm 깊이로 심음(발아적온 25℃, 2~3주 발아)\n· 9~10월 가을 파종도 가능 — 겨울을 거친 뒤 봄에 발아. 4~5월에 파종해도 당년 발아\n· 본잎 3~4매(약 10주) 때 정식. 파종 2년차부터 꽃\n· 흰붓꽃은 토종 붓꽃의 흰 꽃 변이(Iris sanguinea for. albiflora) — 뿌리줄기 나누기로 번식하면 흰 꽃 색이 그대로 유지됨","nurseryFull":"· 본잎 3~4매(약 10주) 때 정식. 파종 2년차부터 꽃","harvest":"· 파종 후 2년차부터 개화 — 제주 5~6월(제주는 5월 초부터). 꽃 지름 5~6cm, 흰 꽃잎에 노란 무늬\n· 꽃이 진 뒤 꽃대를 기부에서 자르고, 늦가을 마른 잎은 정리\n· 7~8월 씨앗 꼬투리가 갈색으로 익으면 채종해 바로 파종 가능\n· 봄·가을 분주로 증식 — 한 포기에서 여러 해 꽃을 봄","fert":"· 밑거름: 정식 전 완숙퇴비·부엽토, 질소·인산·칼리 각 10a당 6kg 수준(1평당 소량)\n· 봄 싹이 틀 때(3월)와 꽃 직후(6~7월) 묽은 액비 또는 복합비료 소량 2회\n· 질소 과다 시 잎만 무성해 꽃이 적고 도복 — 소량씩\n· 물은 봄 생육기 충분히, 여름 장마철 배수 확인","caution":"· 붓꽃과(Iris sanguinea) 토종 다년생 — 자생지처럼 양지 바른 들판·산기슭 어디서나 강함\n· 같은 밭의 토종보라붓꽃·유럽붓꽃과 가까이 두면 벌로 교잡돼 흰 꽃의 색이 다음 세대에 섞일 수 있음 → 채종 시 20~30m 이상 띄우거나 꽃봉오리 봉지\n· 뿌리줄기 번식이 확실 — 씨앗은 꽃 색이 섞일 수 있어 흰 꽃을 그대로 보려면 분주로\n· 연작 문제는 적지만 2~3년마다 분주해 통풍·영양 공간 확보","note":"차비 700원 나눔 (출처 미상) · 1봉 (다량, 약 150~200알)\n· 봉투 표기: ‘6-32’ + ‘토종흰붓’ 인쇄 라벨. 작고 적갈색인 납작한 씨앗\n· 토종 붓꽃(Iris sanguinea)의 흰 꽃 변이(흰붓꽃) — 흰 꽃잎에 노란 무늬, 5~6월 개화\n· 1봉이면 15~20포기, 약 2~3평. 구입처·가격은 차비 700원 나눔 기준 임시 기입 — 실제와 다르면 수정"},{"name":"패션칸나","cat":"다알리아·꽃","qty":"미정","vendor":"당근","priceText":"10,000원","kind":"direct","months":{"nursery":[],"sow":[3,4],"harvest":[6,7,8,9,10,11],"fert":[6,7,8]},"plan":{"sow":"구근(근경) 정식 3월 말~4월 중순 (깊이 10cm)","nursery":"없음 — 근경 정식","harvest":"개화 6~11월 (11월 중순까지) · 11월 말~12월 지상부 정리","fert":"6~8월 한 달 간격 복합비료·액비 소량"},"refH":"","refF":"","sow":"· 제주(제주시 영평동) 기준 — 구근(근경) 정식 3월 말~4월 중순, 지온 15℃ 이상\n· 제주는 온난해 겨울에 지상부를 자르고 두껍게 멀칭하면 노지 월동도 가능(강한 한파 해에는 굴취가 안전)\n· 정식 깊이 10cm 내외, 눈(싹)이 위로 오게. 4월 중순 이후에는 개화가 늦어짐\n· 11월 서리 뒤 지상부를 자르고, 겨울철 마른 잎·짚으로 20cm 두껍게 덮어 주기","nurseryFull":"· 제주(제주시 영평동) 기준 — 구근(근경) 정식 3월 말~4월 중순, 지온 15℃ 이상\n· 정식 깊이 10cm 내외, 눈(싹)이 위로 오게. 4월 중순 이후에는 개화가 늦어짐","harvest":"· 개화 6~11월(제주는 11월 중순까지) — 여름 내내 계속 핌. 노란 바탕에 빨강·주황 무늬가 든 이색 꽃\n· 시든 꽃과 꽃대는 바로 잘라 주어 다음 꽃대가 올라오게 함\n· 씨앗(열매)은 꽃이 진 자리에 달리지만 채종은 거의 하지 않음 — 번식은 근경 분구로\n· 11월 말~12월 서리로 잎이 검게 되면 지상부를 10cm 남기고 자르고 멀칭\n· 구근을 캐서 보관할 경우 흙을 털고 5~10℃ 건조한 곳에","fert":"· 밑거름: 완숙퇴비 + 복합비료(포기당 퇴비 1~2kg, 복합비료 20~30g)\n· 6~8월에 한 달 간격으로 복합비료 또는 액비 소량 — 잎이 크고 생장이 왕성해 비료 요구가 많음\n· 질소 과다는 잎만 무성하고 꽃이 적어짐 — 인산·칼리를 함께\n· 물은 충분히, 그러나 배수가 안 되면 근경이 썩으므로 두둑을 높일 것","caution":"· 근경(구근) 분구 번식 — 패션칸나(이색종)는 씨앗을 받으면 꽃색이 갈라지므로 분구로만 같은 무늬를 유지\n· ‘Cleopatra’ 계열은 꽃색이 불안정해 한 포기에서 노랑·빨강·혼합이 섞여 핌 — 색이 순수한 꽃을 남기려면 그 근경만 나눠 심기\n· 연작 장해는 적은 편이나 과습·배수 불량 시 근경 썩음·무름병 발생\n· 같은 자리에 계속 심으면 근경이 빽빽해져 꽃이 작아지므로 2~3년마다 캐서 나눠 심기","note":"당근 · 미정\n· 패션칸나(Canna 'Cleopatra' 계열 이색종) — 노란 바탕에 빨강·주황 반점, 한 송이 안에서도 색이 나뉘는 ‘할리퀸 칸나’\n· 잎은 녹색~청동색 줄무늬, 키 1~1.2m로 칸나보다 약간 작고 꽃색이 불안정해 꽃마다 무늬가 다름\n· 2026-12-24 사용자 확인 — 당근마켓에서 한 주(개) 1만 원씩 구입\n· 사진은 사용자가 직접 촬영한 실물 꽃 사진(2026-12-24)"}]}</script>
+<script>
+(function(){
+  'use strict';
+  var DATA = JSON.parse(document.getElementById('cal-data').textContent);
+  var ITEMS = DATA.items || [];
+  var AS_OF = DATA.asOf || '';
+  var ST = [
+    {k:'nursery', label:'육묘', col:'var(--c-nursery)', cl:'nursery'},
+    {k:'sow', label:'파종·정식', col:'var(--c-sow)', cl:'sow'},
+    {k:'harvest', label:'수확·개화', col:'var(--c-harvest)', cl:'harvest'},
+    {k:'fert', label:'추비·시비', col:'var(--c-fert)', cl:'fert'}
+  ];
+  // 카드 열 순서(사용자 요청 순): 파종 · 육묘 · 수확 · 추비시비
+  var COLS = [
+    {k:'sow', label:'파종', cl:'sow', cls:'k-sow'},
+    {k:'nursery', label:'육묘', cl:'nursery', cls:'k-nursery'},
+    {k:'harvest', label:'수확·개화', cl:'harvest', cls:'k-harvest'},
+    {k:'fert', label:'추비·시비', cl:'fert', cls:'k-fert'}
+  ];
+  var GROUPS = [
+    {id:'all', label:'전체'},
+    {id:'seed', label:'씨앗·채소·곡물'},
+    {id:'nursery', label:'육묘 필요'},
+    {id:'direct', label:'직파'},
+    {id:'flowerfruit', label:'다알리아·꽃·과수'}
+  ];
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function norm(s){ return String(s || '').replace(/\s+/g, '').toLowerCase(); }
+  function mList(arr){ return mShort(arr) || '—'; }
+  function mShort(arr){
+    if (!arr || !arr.length) return '';
+    var a = arr.slice().sort(function(x,y){ return x-y; });
+    var runs = [], s = a[0], p = a[0];
+    for (var i = 1; i < a.length; i++){
+      if (a[i] === p + 1) { p = a[i]; continue; }
+      runs.push(s === p ? String(s) : (s + '~' + p)); s = p = a[i];
+    }
+    runs.push(s === p ? String(s) : (s + '~' + p));
+    return runs.join(', ') + '월';
+  }
+  function inGroup(it, g){
+    if (g === 'all') return true;
+    if (g === 'seed') return it.cat === '채소' || it.cat === '허브·기타';
+    if (g === 'nursery') return it.kind === 'nursery';
+    if (g === 'direct') return it.kind === 'direct';
+    if (g === 'flowerfruit') return it.cat === '다알리아·꽃' || it.cat === '과수';
+    return true;
+  }
+  ITEMS.forEach(function(it){
+    it._hay = norm([it.name, it.cat, it.qty, it.vendor, it.kind === 'nursery' ? '육묘' : '직파',
+      it.plan.sow, it.plan.nursery, it.plan.harvest, it.plan.fert, it.refH, it.refF,
+      it.sow, it.harvest, it.fert, it.caution, it.note,
+      (it.months.sow||[]).join(' '), (it.months.nursery||[]).join(' '),
+      (it.months.harvest||[]).join(' '), (it.months.fert||[]).join(' ')].join(' '));
+  });
+
+  var state = { q:'', grp:'all', month:0 };
+  var grid = document.getElementById('tl-grid');
+
+  // ── 타임라인 ──
+  function activeMonths(it){
+    var s = {};
+    ST.forEach(function(st){ (it.months[st.k] || []).forEach(function(m){ s[m] = 1; }); });
+    return s;
+  }
+  function renderTimeline(){
+    var h = ['<div class="tl-row tl-head"><div class="tl-name" style="cursor:default;visibility:hidden">작물</div><div class="tl-months">'];
+    for (var m = 1; m <= 12; m++) h.push('<span data-m="' + m + '">' + m + '</span>');
+    h.push('</div></div>');
+    ITEMS.forEach(function(it, idx){
+      h.push('<div class="tl-row" data-idx="' + idx + '">');
+      h.push('<button type="button" class="tl-name" data-idx="' + idx + '" title="' + esc(it.name) + '">' + esc(it.name) + '</button>');
+      h.push('<div class="tl-lanes">');
+      for (var m = 1; m <= 12; m++){
+        for (var s = 0; s < ST.length; s++){
+          var st = ST[s], on = (it.months[st.k] || []).indexOf(m) >= 0;
+          h.push('<i class="tl-cell ' + st.cl + (on ? ' on' : '') + '" data-m="' + m + '"></i>');
+        }
+      }
+      h.push('</div></div>');
+    });
+    grid.innerHTML = h.join('');
+    // 선택한 달 칸 테두리용 스타일
+    var stEl = document.getElementById('hl-style') || document.createElement('style');
+    stEl.id = 'hl-style';
+    var css = '';
+    for (var m2 = 1; m2 <= 12; m2++){
+      css += '.tl-grid[data-hl="' + m2 + '"] .tl-cell[data-m="' + m2 + '"]{box-shadow:inset 0 0 0 1px var(--ink)}\n';
+    }
+    stEl.textContent = css;
+    document.head.appendChild(stEl);
+  }
+
+  // ── 칩 ──
+  var grpEl = document.getElementById('grp-chips');
+  var gh = ['<span class="lab">빠른 필터</span>'];
+  GROUPS.forEach(function(g){
+    var n = ITEMS.filter(function(it){ return inGroup(it, g.id); }).length;
+    gh.push('<button type="button" class="chip" data-grp="' + g.id + '" aria-pressed="' + (g.id === state.grp) + '">' +
+      esc(g.label) + '<span class="n">' + n + '</span></button>');
+  });
+  grpEl.innerHTML = gh.join('');
+
+  var monthEl = document.getElementById('month-chips');
+  var mh = ['<span class="lab">월별 보기</span>'];
+  for (var m = 1; m <= 12; m++){
+    var cnt = ITEMS.filter(function(it){ return activeMonths(it)[m]; }).length;
+    mh.push('<button type="button" class="chip mchip' + (cnt ? '' : ' zero') + '" data-month="' + m + '" aria-pressed="false"' +
+      (cnt ? '' : ' disabled') + ' aria-label="' + m + '월 ' + cnt + '종">' + m + '월<span class="n">' + cnt + '</span></button>');
+  }
+  monthEl.innerHTML = mh.join('');
+
+  // ── 다음 시작 안내(가장 이른 달) ──
+  (function(){
+    var firstBy = {};
+    ITEMS.forEach(function(it){
+      var ms = Object.keys(activeMonths(it)).map(Number).sort(function(a,b){ return a-b; });
+      if (!ms.length) return;
+      var fm = ms[0];
+      (firstBy[fm] = firstBy[fm] || []).push(it.name);
+    });
+    var fm = Math.min.apply(null, Object.keys(firstBy).map(Number));
+    var fEl = document.getElementById('first-month');
+    if (fEl) fEl.textContent = fm + '월';
+    var box = document.getElementById('nextbox');
+    var names = firstBy[fm];
+    var rows = [];
+    ST.forEach(function(st){
+      var who = ITEMS.filter(function(it){ return (it.months[st.k] || []).indexOf(fm) >= 0; }).map(function(it){ return it.name; });
+      if (who.length) rows.push('<div class="nb-row"><b>' + st.label + ' ' + who.length + '종</b> — ' + esc(who.join(', ')) + '</div>');
+    });
+    box.innerHTML = '<div class="nb-t">🌱 ' + fm + '월에 가장 먼저 시작해요 <span>' + names.length + '종</span></div>' +
+      rows.join('') +
+      '<button type="button" class="nb-btn" id="nb-go">' + fm + '월 일정만 보기 →</button>';
+    box.hidden = false;
+    document.getElementById('nb-go').addEventListener('click', function(){
+      state.month = (state.month === fm ? 0 : fm);
+      apply();
+      var tools = document.getElementById('q');
+      if (state.month) { document.getElementById('month-chips').scrollIntoView({behavior:'smooth', block:'center'}); }
+    });
+  })();
+
+  // ── 카드 ──
+  var cardsEl = document.getElementById('cards');
+  function renderCards(list){
+    cardsEl.innerHTML = list.map(function(it){
+      var am = activeMonths(it);
+      var cells = COLS.map(function(c){
+        var hit = state.month && (it.months[c.k] || []).indexOf(state.month) >= 0;
+        var val = it.plan[c.k] || '—';
+        if (c.k === 'nursery' && it.kind === 'direct' && (!it.months.nursery || !it.months.nursery.length)) val = it.plan.nursery;
+        return '<div class="c-cell" data-k="' + c.k + '">' +
+          '<span class="c-lab ' + c.cls + '">' + c.label + '</span>' +
+          '<div class="c-val">' + (hit ? '<span class="c-hit">' + state.month + '월</span>' : '') +
+          (c.k === 'fert' && it.months.fert.length ? '<em>' + esc(mShort(it.months.fert)) + '</em> ' : '') +
+          esc(val) +
+          (c.k === 'fert' && it.refF ? '<span class="c-ref">(참고) ' + esc(it.refF) + '</span>' : '') +
+          (c.k === 'harvest' && it.refH ? '<span class="c-ref">(참고) ' + esc(it.refH) + '</span>' : '') +
+          '</div></div>';
+      }).join('');
+      return '<div class="crop' + (state.month ? ' mon' : '') + '" data-idx="' + ITEMS.indexOf(it) + '" role="button" tabindex="0" aria-label="' + esc(it.name) + ' 자세히 보기">' +
+        '<div class="c-meta"><div class="c-head"><span class="c-name">' + esc(it.name) + '</span>' +
+        '<span class="c-tag ' + it.kind + '">' + (it.kind === 'nursery' ? '육묘' : '직파') + '</span>' +
+        '<span class="c-qty">' + esc(it.qty) + '</span></div>' +
+        '<span class="c-cat">' + esc(it.cat) + '</span></div>' +
+        '<div class="c-grid">' + cells + '</div></div>';
+    }).join('');
+  }
+
+  function apply(){
+    var q = norm(state.q);
+    var list = ITEMS.filter(function(it){
+      if (!inGroup(it, state.grp)) return false;
+      if (state.month && !activeMonths(it)[state.month]) return false;
+      if (q && it._hay.indexOf(q) < 0) return false;
+      return true;
+    });
+    renderCards(list);
+    document.getElementById('empty').hidden = list.length > 0;
+    var rc = document.getElementById('result-count');
+    rc.innerHTML = '전체 <b>' + ITEMS.length + '</b>종 중 <b>' + list.length + '</b>종 표시' +
+      (state.month ? ' · ' + state.month + '월에 하는 일이 있는 작물' : '');
+    // 칩 상태
+    Array.prototype.forEach.call(grpEl.querySelectorAll('.chip'), function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-grp') === state.grp ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(monthEl.querySelectorAll('.chip'), function(b){
+      b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-month')) === state.month));
+    });
+    // 타임라인 강조
+    grid.setAttribute('data-hl', state.month ? String(state.month) : '');
+    Array.prototype.forEach.call(grid.querySelectorAll('.tl-months span'), function(s){
+      s.className = Number(s.getAttribute('data-m')) === state.month ? 'on' : '';
+    });
+    // 보이는 작물만 타임라인 강조(검색/그룹 필터 시)
+    var visible = {};
+    list.forEach(function(it){ visible[ITEMS.indexOf(it)] = 1; });
+    Array.prototype.forEach.call(grid.querySelectorAll('.tl-row[data-idx]'), function(r){
+      var i = Number(r.getAttribute('data-idx'));
+      r.className = 'tl-row' + (visible[i] ? '' : ' dim');
+      var nm = r.querySelector('.tl-name');
+      if (nm) nm.className = 'tl-name' + (visible[i] ? '' : ' dim');
+    });
+    // 월별 할 일 패널
+    var mp = document.getElementById('mplan');
+    if (state.month){
+      var h = ['<h3>' + state.month + '월 할 일</h3>'];
+      ST.forEach(function(st){
+        var who = ITEMS.filter(function(it){ return (it.months[st.k] || []).indexOf(state.month) >= 0; });
+        if (!who.length) return;
+        h.push('<div class="mp-group"><span class="mp-k"><i style="background:' + st.col + '"></i>' + st.label + '</span><span class="mp-v">' +
+          who.map(function(it){ return '<button type="button" class="nbtn" data-idx="' + ITEMS.indexOf(it) + '">' + esc(it.name) + '</button>'; }).join('') +
+          '</span></div>');
+      });
+      mp.innerHTML = h.join('');
+      mp.hidden = false;
+    } else {
+      mp.hidden = true; mp.innerHTML = '';
+    }
+  }
+
+  // ── 이벤트 ──
+  document.getElementById('q').addEventListener('input', function(e){ state.q = e.target.value; apply(); });
+  grpEl.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.chip') : null;
+    if (!b) return;
+    state.grp = b.getAttribute('data-grp'); apply();
+  });
+  monthEl.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.chip') : null;
+    if (!b || b.disabled) return;
+    var m = Number(b.getAttribute('data-month'));
+    state.month = (state.month === m ? 0 : m);
+    apply();
+  });
+
+  function openByIdx(idx){ if (ITEMS[idx]) openSheet(ITEMS[idx]); }
+
+  cardsEl.addEventListener('click', function(e){
+    var c = e.target.closest ? e.target.closest('.crop') : null;
+    if (c) openByIdx(Number(c.getAttribute('data-idx')));
+  });
+  cardsEl.addEventListener('keydown', function(e){
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var c = e.target.closest ? e.target.closest('.crop') : null;
+    if (c) { e.preventDefault(); openByIdx(Number(c.getAttribute('data-idx'))); }
+  });
+  grid.addEventListener('click', function(e){
+    if (e.target.closest && e.target.closest('.tl-name')) openByIdx(Number(e.target.closest('.tl-name').getAttribute('data-idx')));
+  });
+  document.getElementById('mplan').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.nbtn') : null;
+    if (b) openByIdx(Number(b.getAttribute('data-idx')));
+  });
+
+  // ── 시트 ──
+  var sheet = document.getElementById('sheet');
+  var sheetBody = document.getElementById('sheet-body');
+  var lastFocus = null;
+  function secHtml(st, it){
+    var sum = it.plan[st.k] || '';
+    var full = st.k === 'sow' ? it.sow : st.k === 'nursery' ? (it.nurseryFull || '') : st.k === 'harvest' ? it.harvest : st.k === 'fert' ? it.fert : '';
+    var refTxt = st.k === 'fert' ? it.refF : st.k === 'harvest' ? it.refH : '';
+    var ref = refTxt ? '<div class="sh-ref"><b>(참고)</b> ' + esc(refTxt) + '</div>' : '';
+    var h = '<div class="sh-sec"><h3><i style="background:' + st.col + '"></i>' + st.label + ' <span style="font-weight:400;font-size:11.5px;color:var(--ink-3)">' + esc(mList(it.months[st.k])) + '</span></h3>';
+    if (sum) h += '<div class="sh-sum">' + esc(sum) + '</div>';
+    h += ref;
+    if (full) h += '<div class="sh-full">' + esc(full) + '</div>';
+    if (st.k === 'nursery' && it.kind === 'direct' && !(it.months.nursery || []).length){
+      h += '<div class="sh-full">육묘 없이 밭에 바로 파종·정식하는 작물이에요.</div>';
+    }
+    h += '</div>';
+    return h;
+  }
+  function openSheet(it){
+    lastFocus = document.activeElement;
+    var ms = ST.map(function(st){
+      return '<span class="sh-m"><i style="background:' + st.col + '"></i>' + st.label + ' ' + esc(mShort(it.months[st.k]) || '—') + '</span>';
+    }).join('');
+    var h = '<div class="sh-cat">' + esc(it.cat) + ' · ' + (it.kind === 'nursery' ? '육묘 필요' : '직파') + '</div>' +
+      '<h2 class="sh-title" id="sheet-title">' + esc(it.name) + '</h2>' +
+      '<div class="sh-meta">' + esc(it.qty || '') + (it.vendor ? ' · ' + esc(it.vendor) : '') + (it.priceText ? ' · ' + esc(it.priceText) : '') + '</div>' +
+      '<div class="sh-months">' + ms + '</div>' +
+      ST.map(function(st){ return secHtml(st, it); }).join('');
+    if (it.caution) h += '<div class="sh-sec"><h3>⚠️ 교잡·연작 주의</h3><div class="sh-full">' + esc(it.caution) + '</div></div>';
+    if (it.note) h += '<div class="sh-sec"><h3>📝 비고</h3><div class="sh-full">' + esc(it.note) + '</div></div>';
+    h += '<div class="sh-note">노션 ‘2027 텃밭 작물 목록’ 원문 기준(' + esc(AS_OF) + ') · ‘(참고)’는 제주시 기준 일반 재배 상식 보충 · 자세히 보기: <a href="../" style="color:var(--accent-2)">작물 목록으로</a></div>';
+    sheetBody.innerHTML = h;
+    sheet.classList.add('open');
+    sheet.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    var xb = document.getElementById('sheet-x');
+    if (xb) xb.focus();
+  }
+  function closeSheet(){
+    sheet.classList.remove('open');
+    sheet.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) { try{ lastFocus.focus(); }catch(e){} }
+  }
+  sheet.addEventListener('click', function(e){ if (e.target.getAttribute && e.target.getAttribute('data-close')) closeSheet(); });
+  document.getElementById('sheet-x').addEventListener('click', closeSheet);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && sheet.classList.contains('open')) closeSheet(); });
+
+  document.getElementById('total-count').textContent = String(ITEMS.length);
+  renderTimeline();
+  apply();
+})();
+</script>
+</body>
+</html>
